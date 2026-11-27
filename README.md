@@ -9,6 +9,20 @@ LaTeX 是**唯一数据源**。改菜谱只动 `.tex`，再跑脚本同步给小
 
 > 🚀 **要发布上线？** 看 [DEPLOY.md](DEPLOY.md) —— 云集合、云函数部署、隐私协议、提审的完整清单。
 
+## 从 Overleaf 导入（日常改食谱的推荐流程）
+
+你在 Overleaf 编辑 LaTeX，导出 ZIP 后一条命令导入——**只覆盖 LaTeX 文件，绝不碰小程序/脚本**：
+
+```sh
+./import-overleaf.sh ~/Downloads/CookBook.zip    # 直接吃 Overleaf 下载的 zip
+# 或已解压的目录:
+./import-overleaf.sh /path/to/unzipped/folder
+```
+
+它会：定位 LaTeX 根 → 只覆盖 `main.tex/mainmatter/appendix/frontmatter/references.bib/resource` → 跑 `./sync.sh` → **对比菜谱数，骤降会告警**（多半是 `.tex` 结构被改动了）。
+
+> ⚠️ 导入后只是**本地**更新。要让手机上的正式版变化，仍需在开发者工具「上传」+ 公众平台「提审发布」。
+
 ## 快速上手：`./sync.sh`
 
 ```sh

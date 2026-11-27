@@ -30,6 +30,8 @@ Output is `main.pdf`. The README (`项目需使用Xlatex进行构建`) refers to
 
 `./sync.sh` (no args) runs `python3 scripts/parse_tex.py`. Reads `mainmatter/*.tex` + `appendix/*.tex`, writes `miniprogram/data/recipes.js` (and `.json` for debugging). Must be re-run after **any** recipe `.tex` edit. The script is the only place that knows the LaTeX→data mapping; keep both in sync when changing recipe structure. `sync.sh` requires `bash` + `python3`; PDF step needs `xelatex` but the sync/open steps work without it.
 
+**Importing from Overleaf**: `./import-overleaf.sh <zip-or-dir>` locates the LaTeX root (handles the extra nesting folder Overleaf zips add), copies **only** a whitelist (`main.tex`, `mainmatter/`, `appendix/`, `frontmatter/`, `references.bib`, `resource/`) — never touches `miniprogram/`, `scripts/`, `.git/` — then runs `./sync.sh` and warns if the recipe count drops >20% (usually a structural `.tex` change breaking the parser). Safe to point at a raw Overleaf download.
+
 Output shape (`module.exports = { version, categories, recipes[], references[] }`):
 - `recipes[]`: `{id, category, categoryName, name, variant, materials:[{name, amount}], steps:[{text, subs:[...]}], note, source}` — one entry per `\section`; a `\subsection` becomes a `variant` (e.g. 红烧肉 传统/创新).
 - `references[]`: 速查 material (酱汁/奶酪/小技巧) kept as raw `{title, subtitle, text}`.
