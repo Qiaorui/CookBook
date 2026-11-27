@@ -1,0 +1,68 @@
+<!-- 启动加载门：校验未完成前显示，避免未授权者闪现主页 -->
+<view wx:if="{{booting}}" class="boot-layer">
+  <view class="boot-emoji">🍳</view>
+  <view class="boot-title">食谱</view>
+  <view class="boot-dot-wrap"><view class="boot-dot"></view><view class="boot-dot"></view><view class="boot-dot"></view></view>
+</view>
+
+<view wx:else class="page">
+  <view class="hero">
+    <view class="hero-top">
+      <view class="hero-title">今天吃点什么？</view>
+      <text wx:if="{{isAdmin}}" class="admin-entry" bindtap="goAdmin">管理</text>
+    </view>
+    <view class="hero-sub">{{activeCatName}} {{total}} 道 · 点菜清单 {{wishCount}} 道</view>
+  </view>
+
+  <view class="search">
+    <input class="search-input" placeholder="搜菜名 / 食材" value="{{keyword}}"
+           bindinput="onSearch" confirm-type="search" />
+  </view>
+
+  <scroll-view class="cats" scroll-x>
+    <view wx:for="{{categories}}" wx:key="key"
+          class="cat {{activeCat === item.key ? 'active' : ''}}"
+          data-key="{{item.key}}" bindtap="onCat">
+      {{item.name}}<text class="cat-n">{{item.n}}</text>
+    </view>
+  </scroll-view>
+
+  <!-- 最近浏览（无搜索、在全部分类时才显示，避免干扰） -->
+  <view wx:if="{{recent.length && !keyword && activeCat === 'all'}}" class="recent">
+    <view class="recent-title">最近看过</view>
+    <scroll-view class="recent-scroll" scroll-x>
+      <view wx:for="{{recent}}" wx:key="id" class="recent-item"
+            hover-class="card-hover" data-id="{{item.id}}" bindtap="goDetail">
+        <view class="recent-thumb" style="{{item.coverStyle}}">
+          <image wx:if="{{item.cover}}" class="thumb-img" src="{{item.cover}}" mode="aspectFill" />
+          <text wx:else class="recent-emoji">{{item.emoji}}</text>
+        </view>
+        <view class="recent-name">{{item.name}}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view wx:if="{{list.length === 0}}" class="empty">
+    <view class="empty-emoji">🍳</view>
+    <view>没有找到相关菜谱</view>
+    <view class="empty-hint">换个关键词，或去「找菜」按食材搜</view>
+  </view>
+
+  <view wx:for="{{list}}" wx:key="id" class="card recipe-card" hover-class="card-hover"
+        data-id="{{item.id}}" bindtap="goDetail">
+    <view class="thumb" style="{{item.coverStyle}}">
+      <image wx:if="{{item.cover}}" class="thumb-img" src="{{item.cover}}" mode="aspectFill" />
+      <text wx:else class="thumb-emoji">{{item.emoji}}</text>
+    </view>
+    <view class="recipe-main">
+      <view class="recipe-name">
+        {{item.name}}<text wx:if="{{item.variant}}" class="variant-inline">· {{item.variant}}</text>
+      </view>
+      <view class="recipe-meta">
+        <text class="cat-tag">{{item.categoryName}}</text>
+        <text class="muted">{{item.materialCount}} 种材料</text>
+      </view>
+    </view>
+    <view class="arrow">›</view>
+  </view>
+</view>

@@ -1,0 +1,50 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-title">采购清单</view>
+    <view class="hero-sub"><text wx:if="{{tableName}}" class="table-chip">{{tableName}}</text>{{dishCount}} 道菜 · {{itemCount}} 种食材</view>
+
+    <view wx:if="{{itemCount}}" class="progress">
+      <view class="progress-bar"><view class="progress-fill" style="width:{{percent}}%"></view></view>
+      <text class="progress-text">{{doneCount}}/{{itemCount}} 已购</text>
+    </view>
+
+    <view wx:if="{{itemCount}}" class="hero-actions">
+      <text class="act" bindtap="copyAll">复制清单</text>
+      <text wx:if="{{doneCount > 0}}" class="act" bindtap="reset">取消已购</text>
+    </view>
+  </view>
+
+  <view wx:if="{{itemCount === 0}}" class="empty">
+    <view class="empty-emoji">🛒</view>
+    <view>采购清单是空的</view>
+    <view class="empty-hint">先去「点菜」页加入想吃的菜</view>
+  </view>
+
+  <view wx:for="{{groups}}" wx:key="name" wx:for-item="group" wx:for-index="gi" class="group">
+    <view class="group-head">
+      <view class="group-title-wrap" data-group="{{gi}}" bindtap="toggleCollapse">
+        <text class="caret {{group.collapsed ? '' : 'open'}}">›</text>
+        <text class="group-title">{{group.name}}</text>
+        <text class="group-count">{{group.done}}/{{group.total}}</text>
+      </view>
+      <text class="group-all" data-group="{{gi}}" bindtap="toggleGroup">
+        {{group.done === group.total ? '取消全选' : '全选'}}
+      </text>
+    </view>
+
+    <view wx:if="{{!group.collapsed}}" class="card group-card">
+      <view wx:for="{{group.items}}" wx:key="name" wx:for-item="it" wx:for-index="ii"
+            class="shop-row {{it.checked ? 'done' : ''}}"
+            data-group="{{gi}}" data-index="{{ii}}" bindtap="toggle">
+        <view class="check {{it.checked ? 'on' : ''}}">{{it.checked ? '✓' : ''}}</view>
+        <view class="shop-main">
+          <view class="shop-name">{{it.name}}</view>
+          <view class="shop-from">{{it.from.join('、')}}</view>
+        </view>
+        <view class="shop-amount">{{it.amountText || '—'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{itemCount}}" class="tip">勾选的食材来自你点过的菜 · 用量相同的已自动合并</view>
+</view>

@@ -1,0 +1,232 @@
+<view class="page">
+  <!-- 当前桌 banner（客人未加入任何局时不显示） -->
+  <view wx:if="{{!noTable}}" class="table-card {{isParty ? 'party' : 'family'}} {{closed ? 'closed' : ''}}">
+    <view class="tc-glow"></view>
+    <view class="tc-main">
+      <view class="tc-icon">{{closed ? '🏁' : (isParty ? '🎉' : '🏠')}}</view>
+      <view class="tc-text">
+        <view class="tc-title">
+          {{table.name}}
+          <text wx:if="{{closed}}" class="tc-closed-badge">已结束</text>
+        </view>
+        <view class="tc-sub">
+          <text wx:if="{{items.length}}">共 {{items.length}} 道菜</text>
+          <text wx:else>没点菜</text>
+          <text class="tc-sub-sep">·</text>
+          <text>{{closed ? '仅查看' : (isParty ? '实时同步' : '点菜清单')}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="tc-actions">
+      <block wx:if="{{isParty}}">
+        <button wx:if="{{allowFamily && !closed}}" class="tc-btn ghost" bindtap="backToFamily" hover-class="btn-hover">回家庭</button>
+        <button wx:if="{{allowFamily && !closed}}" class="tc-btn solid" bindtap="archiveParty" hover-class="btn-hover">结束</button>
+        <button wx:if="{{closed || !allowFamily}}" class="tc-btn ghost" bindtap="goHistory" hover-class="btn-hover">历史</button>
+      </block>
+      <block wx:else>
+        <button class="tc-btn ghost" bindtap="goHistory" hover-class="btn-hover">历史</button>
+        <button class="tc-btn solid" bindtap="openPartyPicker" hover-class="btn-hover">开一局聚餐</button>
+      </block>
+    </view>
+  </view>
+
+  <!-- 分段切换 -->
+  <view class="seg">
+    <view class="seg-item {{tab === 'ordered' ? 'active' : ''}}" data-tab="ordered" bindtap="switchTab">
+      已点<text wx:if="{{items.length}}" class="seg-badge">{{items.length}}</text>
+    </view>
+    <view class="seg-item {{tab === 'wish' ? 'active' : ''}}" data-tab="wish" bindtap="switchTab">
+      心愿单<text wx:if="{{wishes.length}}" class="seg-badge">{{wishes.length}}</text>
+    </view>
+  </view>
+
+  <!-- 客人未加入任何聚餐局：引导 -->
+  <block wx:if="{{noTable && tab === 'ordered'}}">
+    <view class="empty">
+      <view class="empty-emoji">🎉</view>
+      <view>还没有加入聚餐</view>
+      <view class="empty-hint">请让主人家发「分享卡片」给你，点开即可进入一起点菜</view>
+      <view wx:if="{{allowFamily}}" class="notable-actions">
+        <text class="t-act-lg" bindtap="openPartyPicker">开一局聚餐</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- ================= 已点 ================= -->
+  <block wx:if="{{tab === 'ordered' && !noTable}}">
+    <view class="hero">
+      <view class="hero-row">
+        <view>
+          <view class="hero-title">点菜</view>
+          <view class="hero-sub">{{isParty ? '聚餐局' : '家庭日常'}} · {{closed ? '共' : '已点'}} {{items.length}} 道</view>
+        </view>
+        <view wx:if="{{items.length && !closed}}" class="clear" bindtap="clearAll">清空</view>
+      </view>
+    </view>
+
+    <!-- 聚餐局：分享邀请（未结束时） -->
+    <view wx:if="{{isParty && !closed}}" class="share-row">
+      <button class="share-btn" open-type="share" hover-class="btn-hover">邀请朋友一起点这桌</button>
+    </view>
+
+    <view wx:if="{{items.length === 0}}" class="empty">
+      <view class="empty-emoji">{{closed ? '🏁' : '🍽️'}}</view>
+      <view>{{closed ? '这桌已结束，当时没点菜' : '这桌还没点菜'}}</view>
+      <view wx:if="{{!closed}}" class="empty-hint">点右下「＋ 加菜」，或去「心愿单」写想吃的</view>
+    </view>
+
+    <view wx:for="{{items}}" wx:key="id" class="card dish-card {{closed ? 'readonly' : ''}}">
+      <view class="dish-inner" hover-class="card-hover" data-id="{{item.id}}" bindtap="goDetail">
+        <view class="thumb" style="{{item.coverStyle}}">
+          <image wx:if="{{item.cover}}" class="thumb-img" src="{{item.cover}}" mode="aspectFill" />
+          <text wx:else class="thumb-emoji">{{item.emoji}}</text>
+        </view>
+        <view class="dish-main">
+          <view class="dish-name">{{item.name}}</view>
+          <view class="dish-meta">
+            <text wx:if="{{item.variant}}" class="variant">{{item.variant}}</text>
+            <text class="cat-tag">{{item.categoryName}}</text>
+            <text class="dish-look">看做法 ›</text>
+          </view>
+        </view>
+      </view>
+      <view wx:if="{{!closed}}" class="remove" data-id="{{item.id}}" catchtap="remove">✕</view>
+    </view>
+
+    <view wx:if="{{items.length}}" class="to-shop" bindtap="goShopping">去采购清单 →</view>
+
+    <!-- 加菜 CTA（已结束的桌不加菜） -->
+    <view wx:if="{{!closed}}" class="add-bar">
+      <view class="add-btn" bindtap="openPicker">＋ 加菜</view>
+    </view>
+  </block>
+
+  <!-- ================= 心愿单 ================= -->
+  <block wx:if="{{tab === 'wish'}}">
+    <view class="hero">
+      <view class="hero-row">
+        <view>
+          <view class="hero-title">心愿单</view>
+          <view class="hero-sub">想吃但菜单里没有的，写下来</view>
+        </view>
+        <view wx:if="{{wishes.length}}" class="clear" bindtap="clearWishes">清空</view>
+      </view>
+    </view>
+
+    <!-- 新增输入 -->
+    <view class="wish-form card">
+      <input class="wish-input" placeholder="想吃什么？比如：糖醋小排、火锅…" value="{{newWish}}"
+             bindinput="onWishInput" confirm-type="done" bindconfirm="addWish" />
+      <input class="wish-note" placeholder="备注（可选）：少辣 / 周末做 / 买什么食材" value="{{newNote}}"
+             bindinput="onNoteInput" />
+      <view class="wish-add" bindtap="addWish">加入心愿单</view>
+    </view>
+
+    <view wx:if="{{wishes.length === 0}}" class="empty">
+      <view class="empty-emoji">💭</view>
+      <view>心愿单是空的</view>
+      <view class="empty-hint">写下你想吃的，做饭的人就能看到</view>
+    </view>
+
+    <!-- 心愿列表 -->
+    <view wx:for="{{wishes}}" wx:key="id" class="card wish-card {{item.done ? 'done' : ''}}">
+      <view class="wish-check" data-id="{{item.id}}" catchtap="toggleWishDone">
+        <view class="check-box {{item.done ? 'on' : ''}}">{{item.done ? '✓' : ''}}</view>
+      </view>
+      <view class="wish-body">
+        <view class="wish-text">{{item.text}}</view>
+        <view wx:if="{{item.note}}" class="wish-note-text">{{item.note}}</view>
+      </view>
+      <view class="remove" data-id="{{item.id}}" catchtap="deleteWish">✕</view>
+    </view>
+
+    <view wx:if="{{wishes.length}}" class="wish-tip">勾选 = 已经做啦 · 给做饭的人看的点单板</view>
+  </block>
+</view>
+
+<!-- 加菜选择器 -->
+<view wx:if="{{pickerOpen}}" class="mask" bindtap="closePicker">
+  <view class="sheet" catchtap="noop">
+    <view class="sheet-head">
+      <text class="sheet-title">加菜</text>
+      <text class="sheet-close" bindtap="closePicker">✕</text>
+    </view>
+
+    <view class="search">
+      <input class="search-input" placeholder="搜菜名 / 食材" value="{{keyword}}"
+             bindinput="onPickerSearch" confirm-type="search" />
+    </view>
+
+    <scroll-view class="cats" scroll-x>
+      <view wx:for="{{cats}}" wx:key="key"
+            class="cat {{activeCat === item.key ? 'active' : ''}}"
+            data-key="{{item.key}}" bindtap="onPickerCat">{{item.name}}</view>
+    </scroll-view>
+
+    <scroll-view class="picker-list" scroll-y>
+      <view wx:if="{{pickerList.length === 0}}" class="picker-empty">没有找到相关菜谱</view>
+      <view wx:for="{{pickerList}}" wx:key="id" class="pick-row">
+        <view class="thumb thumb-sm" style="{{item.coverStyle}}">
+          <image wx:if="{{item.cover}}" class="thumb-img" src="{{item.cover}}" mode="aspectFill" />
+          <text wx:else class="thumb-emoji thumb-emoji-sm">{{item.emoji}}</text>
+        </view>
+        <view class="pick-main">
+          <view class="pick-name">{{item.name}}</view>
+          <view class="pick-meta">
+            <text wx:if="{{item.variant}}" class="variant">{{item.variant}}</text>
+            <text class="cat-tag">{{item.categoryName}}</text>
+          </view>
+        </view>
+        <view class="pick-btn {{item.wished ? 'on' : ''}}"
+              data-id="{{item.id}}" bindtap="togglePick">
+          {{item.wished ? '✓ 已点' : '＋ 点'}}
+        </view>
+      </view>
+      <view class="picker-pad"></view>
+    </scroll-view>
+
+    <!-- 底部完成条：结束加菜 + 计数反馈 -->
+    <view class="picker-foot">
+      <view class="picker-count">
+        <text wx:if="{{items.length}}">已加 <text class="picker-count-num">{{items.length}}</text> 道</text>
+        <text wx:else>还没加菜</text>
+      </view>
+      <view class="picker-done" bindtap="closePicker" hover-class="btn-hover">完成</view>
+    </view>
+  </view>
+</view>
+
+<!-- 聚餐选择：列进行中的局 + 新开 -->
+<view wx:if="{{partyPickerOpen}}" class="mask" bindtap="closePartyPicker">
+  <view class="sheet pp-sheet" catchtap="noop">
+    <view class="sheet-head">
+      <text class="sheet-title">聚餐</text>
+      <text class="sheet-close" bindtap="closePartyPicker">关闭</text>
+    </view>
+
+    <scroll-view class="pp-list" scroll-y>
+      <!-- 进行中的局 -->
+      <view wx:if="{{partyListLoading}}" class="pp-tip">加载中…</view>
+      <block wx:else>
+        <view wx:if="{{openParties.length}}" class="pp-section-title">进行中的聚餐</view>
+        <view wx:for="{{openParties}}" wx:key="id" class="pp-row"
+              data-id="{{item.id}}" data-name="{{item.name}}" bindtap="enterParty" hover-class="card-hover">
+          <view class="pp-emoji">🎉</view>
+          <view class="pp-main">
+            <view class="pp-name">{{item.name}}</view>
+            <view class="pp-meta">{{item.count ? '共 ' + item.count + ' 道菜' : '还没点菜'}}</view>
+          </view>
+          <view class="pp-enter">进入 ›</view>
+        </view>
+      </block>
+    </scroll-view>
+
+    <!-- 新开一局 -->
+    <view class="pp-new">
+      <input class="pp-input" placeholder="新开一局：起个名，如「周日烤肉」" value="{{newPartyName}}"
+             bindinput="onNewPartyName" confirm-type="done" bindconfirm="createParty" />
+      <view class="pp-create" bindtap="createParty">＋ 新开一局</view>
+    </view>
+  </view>
+</view>
+

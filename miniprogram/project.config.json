@@ -1,0 +1,29 @@
+{
+  "description": "家庭食谱小程序",
+  "packOptions": {
+    "ignore": [
+      { "type": "file", "value": "data/recipes.json" }
+    ],
+    "include": []
+  },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "newFeature": true,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    },
+    "minifyWXML": true
+  },
+  "compileType": "miniprogram",
+  "cloudfunctionRoot": "cloudfunctions/",
+  "libVersion": "3.5.0",
+  "appid": "wxb2ce8cb4a1bdd6c5",
+  "projectname": "cookbook",
+  "condition": {}
+}

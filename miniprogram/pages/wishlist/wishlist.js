@@ -1,0 +1,335 @@
+const app = getApp()
+const store = require('../../utils/store.js')
+const tables = require('../../utils/tables.js')
+const guard = require('../../utils/guard.js')
+
+Page({
+  data: {
+    tab: 'ordered', // 'ordered' 已点 | 'wish' 心愿单
+    items: [],
+    wishes: [],
+    wishCount: 0,
+    // 当前桌
+    table: null,         // { id, name, type }
+    isParty: false,
+    // 加菜选择器
+    pickerOpen: false,
+    keyword: '',
+    activeCat: 'all',
+    cats: [],
+    pickerList: [],
+    // 心愿单输入
+    newWish: '',
+    newNote: '',
+    // 聚餐选择弹层
+    partyPickerOpen: false,
+    partyListLoading: false,
+    openParties: [],
+    newPartyName: '',
+  },
+
+  onLoad(query) {
+    // 经分享链接进入某一局：?joinTable=xxx
+    if (query && query.joinTable) {
+      this._joinId = query.joinTable
+    }
+  },
+
+  onShow() {
+    guard.ensureAuthorized()
+    this.refresh()
+    if (app.cloudReady) app.cloudReady.then(() => this.startWatch())
+    const afterCloud = () => {
+      if (this._joinId) {
+        return tables.joinParty(this._joinId).then((ptr) => {
+          this._joinId = null
+          if (ptr) wx.showToast({ title: '已加入「' + ptr.name + '」', icon: 'none' })
+          return tables.pullCurrent()
+        }).then(() => { this.refresh(); return this.startWatch() })
+      }
+      return Promise.all([
+        tables.pullCurrent(),
+        store.syncWishesFromCloud(), // 每次进入都刷心愿单，别人加的你也能看到
+      ]).then(() => { this.refresh(); this.startWatch() })
+    }
+    if (app.cloudReady) {
+      app.cloudReady.then(afterCloud).catch(() => this.refresh())
+    }
+  },
+
+  onHide() {
+    tables.unwatch()
+  },
+
+  onUnload() {
+    tables.unwatch()
+  },
+
+  // 实时监听当前桌：别人点菜，这里自动刷新
+  startWatch() {
+    tables.watchCurrent(() => this.refresh())
+  },
+
+  onPullDownRefresh() {
+    const done = () => { this.refresh(); wx.stopPullDownRefresh() }
+    Promise.all([tables.pullCurrent(), store.syncWishesFromCloud()])
+      .then(done).catch(done)
+  },
+
+  refresh() {
+    const ids = store.getWishlist()
+    const items = ids.map(id => app.getRecipe(id)).filter(Boolean).map(r => app.decorate(r))
+    const wishes = store.getWishes()
+    const cur = tables.getCurrent()
+    this.setData({
+      items,
+      wishes,
+      wishCount: items.length,
+      table: cur,
+      isParty: cur && cur.type === 'party',
+      closed: !!(cur && cur.closed),       // 当前局已结束 -> 只读
+      noTable: !cur,                       // 客人且未加入任何聚餐局
+      allowFamily: app.canUseFamily(),     // 能否用家庭日常
+    })
+    if (this.data.pickerOpen) this.buildPicker()
+  },
+
+  // 切换桌后统一处理：拉新桌菜品 + 刷新 + 重绑 watch
+  switchTableContext() {
+    return tables.pullCurrent()
+      .then(() => { this.refresh(); this.startWatch() })
+      .catch(() => { this.refresh(); this.startWatch() })
+  },
+
+  // ---- 桌子：开一局 / 回家庭 / 归档 ----
+  // 打开「聚餐选择」弹层：先列进行中的局，再新开
+  openPartyPicker() {
+    // 仅家人/管理员能发起聚餐（宾客只能经分享加入）
+    if (!app.canUseFamily()) {
+      wx.showToast({ title: '宾客不能发起聚餐，请让主人家邀请你', icon: 'none', duration: 2500 })
+      return
+    }
+    this.setData({ partyPickerOpen: true, partyListLoading: true, openParties: [], newPartyName: '' })
+    tables.listOpenParties().then((list) => {
+      // 排除当前正在的局（不必重复显示给自己）
+      const cur = tables.getCurrent()
+      const curId = cur ? cur.id : ''
+      const filtered = list.filter(p => p.id !== curId)
+      this.setData({ openParties: filtered, partyListLoading: false })
+    }).catch(() => this.setData({ partyListLoading: false }))
+  },
+
+  closePartyPicker() {
+    this.setData({ partyPickerOpen: false })
+  },
+
+  noop() {},
+
+  onNewPartyName(e) {
+    this.setData({ newPartyName: e.detail.value })
+  },
+
+  // 点进行中的局 -> 切换进入
+  enterParty(e) {
+    const { id, name } = e.currentTarget.dataset
+    this.setData({ partyPickerOpen: false })
+    tables.switchTo({ id, name, type: 'party' }).then(() => {
+      this.setData({ tab: 'ordered' }, () => this.switchTableContext())
+      wx.showToast({ title: '已进入「' + name + '」', icon: 'none' })
+    })
+  },
+
+  // 新开一局
+  createParty() {
+    const name = (this.data.newPartyName || '').trim() || '聚餐'
+    wx.showLoading({ title: '创建中', mask: true })
+    tables.createParty(name).then((ptr) => {
+      wx.hideLoading()
+      this.setData({ partyPickerOpen: false, newPartyName: '', tab: 'ordered' }, () => this.switchTableContext())
+      if (ptr && ptr.localOnly) {
+        wx.showToast({ title: '已开本机局（云未通，不可共享）', icon: 'none', duration: 3000 })
+      } else {
+        wx.showToast({ title: '已开「' + ptr.name + '」', icon: 'none' })
+      }
+    }).catch((e) => {
+      wx.hideLoading()
+      console.error('[party] 创建失败:', e)
+      wx.showToast({ title: '创建失败，请重试', icon: 'none' })
+    })
+  },
+
+  backToFamily() {
+    const allow = app.canUseFamily()
+    tables.backToFamily(allow).then((p) => {
+      this.switchTableContext()
+      if (p) wx.showToast({ title: '已回到家庭日常', icon: 'none' })
+    })
+  },
+
+  goHistory() {
+    wx.navigateTo({ url: '/pages/history/history' })
+  },
+
+  archiveParty() {
+    wx.showModal({
+      title: '结束这顿饭',
+      content: '归档后这桌会保存但不再显示。',
+      success: (res) => {
+        if (!res.confirm) return
+        tables.archiveCurrent(app.canUseFamily()).then((r) => {
+          if (r && r.ok === false) {
+            wx.showToast({ title: '只有发起人或家人能结束这桌', icon: 'none' })
+            return
+          }
+          this.switchTableContext()
+          wx.showToast({ title: '已结束这桌', icon: 'none' })
+        })
+      },
+    })
+  },
+
+  // 分享当前聚餐局（onShareAppMessage 由 button open-type=share 触发）
+  onShareAppMessage() {
+    const cur = tables.getCurrent()
+    if (cur && cur.type === 'party') {
+      return {
+        title: '来一起点菜：' + cur.name,
+        path: '/pages/wishlist/wishlist?joinTable=' + cur.id,
+      }
+    }
+    return { title: '家庭食谱 · 一起点菜', path: '/pages/index/index' }
+  },
+
+  // 分段切换
+  switchTab(e) {
+    this.setData({ tab: e.currentTarget.dataset.tab })
+  },
+
+  // ---- 心愿单 ----
+  onWishInput(e) {
+    this.setData({ newWish: e.detail.value })
+  },
+
+  onNoteInput(e) {
+    this.setData({ newNote: e.detail.value })
+  },
+
+  addWish() {
+    const text = this.data.newWish.trim()
+    if (!text) {
+      wx.showToast({ title: '写点想吃的吧', icon: 'none' })
+      return
+    }
+    store.addWish(text, this.data.newNote).then(() => {
+      this.setData({ newWish: '', newNote: '' })
+      this.refresh()
+      wx.showToast({ title: '已加入心愿单', icon: 'none' })
+    })
+  },
+
+  deleteWish(e) {
+    store.deleteWish(e.currentTarget.dataset.id).then(() => this.refresh())
+  },
+
+  toggleWishDone(e) {
+    store.toggleWishDone(e.currentTarget.dataset.id).then(() => this.refresh())
+  },
+
+  clearWishes() {
+    if (this.data.wishes.length === 0) return
+    wx.showModal({
+      title: '清空心愿单',
+      content: '确定清空所有心愿吗？',
+      success: (res) => {
+        if (res.confirm) {
+          store.clearWishes().then(() => this.refresh())
+        }
+      },
+    })
+  },
+
+  // 点开看做法（从点菜场景进入详情）
+  goDetail(e) {
+    wx.navigateTo({ url: '/pages/recipe/recipe?id=' + e.currentTarget.dataset.id + '&from=wishlist' })
+  },
+
+  remove(e) {
+    if (this.data.closed) {
+      wx.showToast({ title: '这桌已结束，只能查看', icon: 'none' })
+      return
+    }
+    store.removeWish(e.currentTarget.dataset.id)
+    this.refresh()
+  },
+
+  clearAll() {
+    if (this.data.closed) {
+      wx.showToast({ title: '这桌已结束，只能查看', icon: 'none' })
+      return
+    }
+    if (this.data.items.length === 0) return
+    wx.showModal({
+      title: '清空点菜清单',
+      content: '确定要清空这桌所有已点的菜吗？',
+      success: (res) => {
+        if (res.confirm) {
+          store.clearWishlist()
+          this.refresh()
+        }
+      },
+    })
+  },
+
+  goShopping() {
+    if (this.data.items.length === 0) return
+    wx.switchTab({ url: '/pages/shopping/shopping' })
+  },
+
+  // ---- 加菜选择器 ----
+  openPicker() {
+    if (this.data.closed) {
+      wx.showToast({ title: '这桌已结束，只能查看', icon: 'none' })
+      return
+    }
+    const cats = [{ key: 'all', name: '全部' }].concat(app.recipeCategories())
+    this.setData({ pickerOpen: true, cats }, () => this.buildPicker())
+  },
+
+  closePicker() {
+    this.setData({ pickerOpen: false, keyword: '' })
+  },
+
+  noop() {},
+
+  buildPicker() {
+    const kw = this.data.keyword.trim()
+    const active = this.data.activeCat
+    const wished = store.getWishlist()
+    const list = app.globalData.recipes
+      .filter(r => active === 'all' || r.category === active)
+      .filter(r => {
+        if (!kw) return true
+        return r.name.indexOf(kw) >= 0 || r.materials.some(m => m.name.indexOf(kw) >= 0)
+      })
+      .map(r => Object.assign(app.decorate(r), {
+        wished: wished.indexOf(r.id) >= 0,
+      }))
+    this.setData({ pickerList: list })
+  },
+
+  onPickerSearch(e) {
+    this.setData({ keyword: e.detail.value }, () => this.buildPicker())
+  },
+
+  onPickerCat(e) {
+    this.setData({ activeCat: e.currentTarget.dataset.key }, () => this.buildPicker())
+  },
+
+  togglePick(e) {
+    store.toggleWish(e.currentTarget.dataset.id)
+    this.buildPicker()
+    this.setData({
+      items: store.getWishlist().map(id => app.getRecipe(id)).filter(Boolean).map(r => app.decorate(r)),
+    })
+  },
+})

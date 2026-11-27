@@ -1,0 +1,196 @@
+.hero {
+  padding: 12rpx 6rpx 26rpx;
+}
+.hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.admin-entry {
+  font-size: 24rpx;
+  color: var(--muted);
+  padding: 8rpx 22rpx;
+  border: 1rpx solid var(--line);
+  border-radius: var(--r-pill);
+  background: #fff;
+}
+.hero-title {
+  font-size: var(--fs-title);
+  font-weight: 700;
+  color: var(--ink);
+}
+.hero-sub {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  margin-top: 8rpx;
+}
+
+.search {
+  margin-bottom: 20rpx;
+}
+.search-input {
+  background: #fff;
+  border-radius: var(--r-pill);
+  padding: 22rpx 32rpx;
+  font-size: var(--fs-base);
+  box-shadow: var(--shadow-sm);
+}
+
+.cats {
+  white-space: nowrap;
+  margin-bottom: 20rpx;
+}
+.cat {
+  display: inline-block;
+  padding: 12rpx 30rpx;
+  margin-right: 16rpx;
+  border-radius: var(--r-pill);
+  background: #fff;
+  color: var(--muted);
+  font-size: 27rpx;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.cat.active {
+  background: var(--primary);
+  color: #fff;
+}
+.cat-n {
+  margin-left: 8rpx;
+  font-size: 21rpx;
+  opacity: 0.7;
+}
+
+/* 最近看过 */
+.recent {
+  margin-bottom: 22rpx;
+}
+.recent-title {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  font-weight: 600;
+  margin: 4rpx 6rpx 14rpx;
+}
+.recent-scroll {
+  white-space: nowrap;
+}
+.recent-item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  width: 140rpx;
+  margin-right: 18rpx;
+  vertical-align: top;
+}
+.recent-thumb {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: var(--r-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.recent-emoji {
+  font-size: 64rpx;
+}
+.recent-name {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: var(--ink-2);
+  width: 140rpx;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recipe-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18rpx 22rpx;
+}
+.recipe-card .thumb {
+  width: 110rpx;
+  height: 110rpx;
+  border-radius: var(--r-md);
+  margin-right: 20rpx;
+}
+.thumb-emoji {
+  font-size: 56rpx;
+}
+.recipe-main {
+  flex: 1;
+  min-width: 0;
+}
+.recipe-name {
+  font-size: var(--fs-xl);
+  font-weight: 600;
+}
+.recipe-meta {
+  margin-top: 10rpx;
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+.variant-inline {
+  font-size: var(--fs-base);
+  font-weight: 400;
+  color: var(--variant);
+}
+.muted {
+  font-size: 23rpx;
+  color: var(--muted);
+}
+.arrow {
+  font-size: 44rpx;
+  color: var(--faint-2);
+  padding-left: 16rpx;
+}
+
+
+/* 启动加载门 */
+.boot-layer {
+  position: fixed;
+  inset: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.boot-emoji {
+  font-size: 110rpx;
+  animation: boot-pop 1.2s ease-in-out infinite;
+}
+.boot-title {
+  margin-top: 18rpx;
+  font-size: 40rpx;
+  font-weight: 700;
+  letter-spacing: 8rpx;
+  color: var(--primary);
+}
+.boot-dot-wrap {
+  margin-top: 30rpx;
+  display: flex;
+  gap: 14rpx;
+}
+.boot-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  animation: boot-blink 1.2s ease-in-out infinite;
+}
+.boot-dot:nth-child(2) { animation-delay: 0.2s; }
+.boot-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes boot-pop {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+@keyframes boot-blink {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}

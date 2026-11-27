@@ -1,0 +1,22 @@
+# ---- 系统 ----
+.DS_Store
+Thumbs.db
+
+# ---- LaTeX 构建产物 ----
+*.aux
+*.log
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+main.pdf
+
+# ---- 依赖 ----
+node_modules/
+**/cloudfunctions/**/node_modules/
+
+# ---- 小程序本地私有配置（开发者工具生成，含本机路径/个人设置）----
+miniprogram/project.private.config.json

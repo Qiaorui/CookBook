@@ -1,0 +1,451 @@
+// 桌子（局）领域逻辑：家庭日常（常设）+ 聚餐局（临时、可分享）
+//
+// 数据模型（云模式）：
+//   tables      集合：每张桌一条 { name, type:'family'|'party', status:'open'|'archived', createdAt }
+//   table_items 集合：每点一道一条 { tableId, recipeId, createdAt }
+// 本机模式（未开云）：current_table 指向本地家庭桌，items 存本地缓存，行为一致。
+//
+// 设计要点：
+//   - 菜品按 tableId 隔离 => 聚餐局与家庭日常天然不冲突。
+//   - 本地按 tableId 缓存一份菜品 id 列表，页面同步读缓存；云操作后刷新缓存。
+//   - 无登录体系时，客户端可读全部数据；此处仅做 UX 层隔离（见 README 说明）。
+const cloud = require('./cloud.js')
+
+const TABLES_COL = 'tables'
+const ITEMS_COL = 'table_items'
+const KEY_CURRENT = 'current_table'
+const CACHE_PREFIX = 'tbl_items_'
+
+const LOCAL_FAMILY = { id: 'local-family', name: '家庭日常', type: 'family' }
+
+function _db() {
+  return wx.cloud.database()
+}
+// 数据库命令（where 里做 in 查询等）
+function _cmd() {
+  return wx.cloud.database().command
+}
+function _col(name) {
+  return _db().collection(name)
+}
+
+// ---------- 当前桌指针 ----------
+// 返回已选定的桌；未初始化/客人无桌时返回 null。
+// （本机模式在 onLaunch 会 ensureCurrent(true) 落本地家庭桌，所以本地用户不会为 null。）
+function getCurrent() {
+  return wx.getStorageSync(KEY_CURRENT) || null
+}
+function setCurrent(t) {
+  wx.setStorageSync(KEY_CURRENT, t)
+}
+
+// ---------- 菜品缓存 ----------
+function getItems(tableId) {
+  if (!tableId) return []
+  return wx.getStorageSync(CACHE_PREFIX + tableId) || []
+}
+function _setItems(tableId, ids) {
+  if (!tableId) return
+  wx.setStorageSync(CACHE_PREFIX + tableId, ids)
+}
+function _addCache(tableId, recipeId) {
+  const ids = getItems(tableId).filter(x => x !== recipeId)
+  ids.unshift(recipeId)
+  _setItems(tableId, ids)
+}
+function _removeCache(tableId, recipeId) {
+  _setItems(tableId, getItems(tableId).filter(x => x !== recipeId))
+}
+
+// ---------- 家庭日常 ----------
+async function ensureFamily() {
+  if (!cloud.enabled()) {
+    setCurrent(LOCAL_FAMILY)
+    return LOCAL_FAMILY
+  }
+  try {
+    const res = await _col(TABLES_COL).where({ type: 'family' }).limit(1).get()
+    let t = res.data && res.data[0]
+    if (!t) {
+      const add = await _col(TABLES_COL).add({
+        data: { name: '家庭日常', type: 'family', status: 'open', createdAt: Date.now() },
+      })
+      t = { _id: add._id, name: '家庭日常', type: 'family', status: 'open' }
+    }
+    const ptr = { id: t._id, name: t.name, type: 'family' }
+    setCurrent(ptr)
+    return ptr
+  } catch (e) {
+    console.error('[tables] 取家庭桌失败，回退本机:', e)
+    setCurrent(LOCAL_FAMILY)
+    return LOCAL_FAMILY
+  }
+}
+
+// 当前用户 openid（来自 login），用于记录发起人/参与者
+function myOpenid() {
+  try {
+    const app = getApp()
+    return (app && app.globalData && app.globalData.auth && app.globalData.auth.openid) || ''
+  } catch (e) { return '' }
+}
+
+// 校验一局是否仍然有效（存在且 status==='open'）。云模式下联网确认；查不到则视为失效。
+async function isPartyOpen(tableId) {
+  if (!cloud.enabled()) return true // 本机模式无法校验，按有效处理
+  try {
+    const res = await _col(TABLES_COL).doc(tableId).get()
+    return !!(res.data && res.data.status === 'open')
+  } catch (e) {
+    return true // 查询异常（离线等）不误杀，交给后续操作
+  }
+}
+
+// 确保有当前桌（默认家庭日常）。
+// allowFamily=false（客人）时：不自动落到家庭桌，返回 null（需经分享链接加入聚餐局）。
+// 若当前停在「已结束(archived)」的聚餐局：不清空，保留并标记 closed:true（页面据此只读）。
+async function ensureCurrent(allowFamily) {
+  const cur = getCurrent()
+  if (cur && cur.id && cur.id !== LOCAL_FAMILY.id) {
+    // 家庭桌但无权用 -> 清
+    if (cur.type === 'family' && allowFamily === false) {
+      wx.removeStorageSync(KEY_CURRENT)
+      return null
+    }
+    // 聚餐局：校验状态，回写 closed 标记（保留当前桌，不踢人）
+    if (cur.type === 'party') {
+      const open = await isPartyOpen(cur.id)
+      const updated = { id: cur.id, name: cur.name, type: 'party', closed: !open }
+      setCurrent(updated)
+      return updated
+    }
+    return cur
+  }
+  if (allowFamily === false) {
+    wx.removeStorageSync(KEY_CURRENT)
+    return null
+  }
+  return ensureFamily()
+}
+
+// ---------- 聚餐局 ----------
+function _uid() {
+  return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)
+}
+
+// 开一局；返回桌指针。云失败时降级为「本机局」（仍可用，只是不共享）。
+async function createParty(name) {
+  const nm = (name || '').trim() || '聚餐'
+  if (!cloud.enabled()) {
+    const ptr = { id: 'local-party-' + _uid(), name: nm, type: 'party' }
+    setCurrent(ptr)
+    return ptr
+  }
+  try {
+    const add = await _col(TABLES_COL).add({
+      data: {
+        name: nm, type: 'party', status: 'open', createdAt: Date.now(),
+        creator: myOpenid(),                       // 发起人
+        participants: [myOpenid()].filter(Boolean), // 参与者（发起人先计入）
+      },
+    })
+    const ptr = { id: add._id, name: nm, type: 'party' }
+    setCurrent(ptr)
+    return ptr
+  } catch (e) {
+    // 多半是 tables 集合未创建 / 无权限。降级为本机局，并抛出标记让页面提示。
+    console.error('[tables] 开聚餐局上云失败，降级本机局:', e)
+    const ptr = { id: 'local-party-' + _uid(), name: nm, type: 'party', localOnly: true }
+    setCurrent(ptr)
+    return ptr
+  }
+}
+
+// 加入一局（经分享链接进入）；返回桌指针或 null。同时把本人记入 participants。
+async function joinParty(tableId) {
+  if (!tableId) return null
+  if (!cloud.enabled()) {
+    // 本机模式无真正的"分享加入"，忽略
+    return null
+  }
+  try {
+    const res = await _col(TABLES_COL).doc(tableId).get()
+    const t = res.data
+    if (!t || t.status === 'archived') return null
+    // 记录参与者（用于历史可见性）
+    const me = myOpenid()
+    if (me) {
+      const parts = Array.isArray(t.participants) ? t.participants : []
+      if (parts.indexOf(me) < 0) {
+        await _col(TABLES_COL).doc(tableId).update({
+          data: { participants: _cmd().push(me) },
+        }).catch(() => {})
+      }
+    }
+    const ptr = { id: t._id, name: t.name, type: t.type || 'party' }
+    setCurrent(ptr)
+    return ptr
+  } catch (e) {
+    console.error('[tables] 加入聚餐失败:', e)
+    return null
+  }
+}
+
+// 回到家庭日常（仅家人/管理员可调；客人调用返回 null）
+async function backToFamily(allowFamily) {
+  if (allowFamily === false) return null
+  return ensureFamily()
+}
+
+// 归档当前聚餐局（吃完）。
+// 权限：只有「发起人」或「家人/管理员」能结束。宾客（非发起人）调用返回 { ok:false }。
+// 归档后：家人回家庭桌，客人则清空当前桌（回到"未加入"状态）。
+async function archiveCurrent(allowFamily) {
+  const cur = getCurrent()
+  if (cur && cur.type === 'party' && cloud.enabled()) {
+    // 校验权限：发起人 或 家人/管理员
+    try {
+      const res = await _col(TABLES_COL).doc(cur.id).get()
+      const t = res.data || {}
+      const me = myOpenid()
+      const isCreator = t.creator && t.creator === me
+      if (!isCreator && !allowFamily) {
+        return { ok: false, error: 'forbidden' } // 宾客且非发起人：不能结束
+      }
+    } catch (e) {
+      if (!allowFamily) return { ok: false, error: 'forbidden' }
+    }
+    try {
+      await _col(TABLES_COL).doc(cur.id).update({ data: { status: 'archived', archivedAt: Date.now() } })
+    } catch (e) { /* 忽略 */ }
+  }
+  if (allowFamily === false) {
+    wx.removeStorageSync(KEY_CURRENT)
+    return { ok: true }
+  }
+  await ensureFamily()
+  return { ok: true }
+}
+
+// 进行中的聚餐局列表（不含家庭桌）。带各自菜品数，便于选择弹层展示。
+async function listOpenParties() {
+  if (!cloud.enabled()) return []
+  try {
+    const res = await _col(TABLES_COL)
+      .where({ type: 'party', status: 'open' })
+      .orderBy('createdAt', 'desc')
+      .limit(20)
+      .get()
+    const tables = (res.data || []).map(t => ({ id: t._id, name: t.name, type: 'party', createdAt: t.createdAt }))
+    // 取每桌菜品数（一次查所有进行中局的 items 再本地计数）
+    const counts = {}
+    try {
+      const ids = tables.map(t => t.id)
+      if (ids.length) {
+        const r = await _col(ITEMS_COL).where({ tableId: _cmd().in(ids) }).limit(1000).get()
+        ;(r.data || []).forEach(d => { counts[d.tableId] = (counts[d.tableId] || 0) + 1 })
+      }
+    } catch (e) { /* 计数失败不影响列表 */ }
+    tables.forEach(t => { t.count = counts[t.id] || 0 })
+    return tables
+  } catch (e) {
+    return []
+  }
+}
+
+// 切换到指定的已有局（不新建），并重绑当前桌
+async function switchTo(ptr) {
+  if (!ptr || !ptr.id) return null
+  setCurrent(ptr)
+  await pullCurrent()
+  return ptr
+}
+
+// 已归档（历史）聚餐局列表。
+// scope='all'（家人/管理员）看全部；scope='mine'（宾客）只看自己参与过的。
+async function listArchivedParties(scope) {
+  if (!cloud.enabled()) return []
+  try {
+    const me = myOpenid()
+    let coll = _col(TABLES_COL).where({ type: 'party', status: 'archived' })
+    if (scope === 'mine') {
+      if (!me) return []
+      coll = _col(TABLES_COL).where({ type: 'party', status: 'archived', participants: _cmd().elemMatch(_cmd().eq(me)) })
+    }
+    const res = await coll.orderBy('createdAt', 'desc').limit(50).get()
+    return (res.data || []).map(t => ({ id: t._id, name: t.name, createdAt: t.createdAt, archivedAt: t.archivedAt }))
+  } catch (e) {
+    console.error('[tables] 拉历史失败:', e)
+    return []
+  }
+}
+
+// 读取某一桌的菜品 id（不切当前桌，用于历史回看）
+async function getTableItems(tableId) {
+  if (!tableId) return []
+  if (!cloud.enabled()) return getItems(tableId)
+  try {
+    const ids = []
+    let skip = 0
+    const PAGE = 100
+    for (;;) {
+      const res = await _col(ITEMS_COL)
+        .where({ tableId })
+        .orderBy('createdAt', 'desc')
+        .skip(skip).limit(PAGE).get()
+      ;(res.data || []).forEach(d => { if (d.recipeId && ids.indexOf(d.recipeId) < 0) ids.push(d.recipeId) })
+      if ((res.data || []).length < PAGE) break
+      skip += PAGE
+      if (skip > 2000) break
+    }
+    return ids
+  } catch (e) {
+    console.error('[tables] 读历史菜品失败:', e)
+    return []
+  }
+}
+
+// ---------- 菜品增删 ----------
+async function addItem(recipeId) {
+  const cur = getCurrent()
+  if (!cur) return
+  // 本地缓存优先更新（UI 立即响应）
+  _addCache(cur.id, recipeId)
+  if (!cloud.enabled()) return
+  try {
+    // 去重：同一道菜同一桌只留一条
+    const dup = await _col(ITEMS_COL).where({ tableId: cur.id, recipeId }).limit(1).get()
+    if (dup.data && dup.data.length) return
+    await _col(ITEMS_COL).add({ data: { tableId: cur.id, recipeId, createdAt: Date.now() } })
+  } catch (e) {
+    console.error('[tables] 加菜上云失败（保留本地）:', e)
+  }
+}
+
+async function removeItem(recipeId) {
+  const cur = getCurrent()
+  if (!cur) return
+  _removeCache(cur.id, recipeId)
+  if (!cloud.enabled()) return
+  try {
+    const res = await _col(ITEMS_COL).where({ tableId: cur.id, recipeId }).get()
+    await Promise.all((res.data || []).map(d => _col(ITEMS_COL).doc(d._id).remove().catch(() => {})))
+  } catch (e) {
+    console.error('[tables] 删菜上云失败:', e)
+  }
+}
+
+async function clearTable() {
+  const cur = getCurrent()
+  if (!cur) return
+  _setItems(cur.id, [])
+  if (!cloud.enabled()) return
+  try {
+    const res = await _col(ITEMS_COL).where({ tableId: cur.id }).limit(100).get()
+    await Promise.all((res.data || []).map(d => _col(ITEMS_COL).doc(d._id).remove().catch(() => {})))
+    // 若超过 100 条，递归再清一次
+    if ((res.data || []).length === 100) return clearTable()
+  } catch (e) {
+    console.error('[tables] 清空上云失败:', e)
+  }
+}
+
+// 拉取当前桌的菜品到本地缓存（云模式；以云端为准）
+async function pullCurrent() {
+  const cur = getCurrent()
+  if (!cur || !cloud.enabled()) return getItems(cur ? cur.id : '')
+  try {
+    const ids = []
+    let skip = 0
+    const PAGE = 100
+    for (;;) {
+      const res = await _col(ITEMS_COL)
+        .where({ tableId: cur.id })
+        .orderBy('createdAt', 'desc')
+        .skip(skip).limit(PAGE).get()
+      ;(res.data || []).forEach(d => { if (d.recipeId && ids.indexOf(d.recipeId) < 0) ids.push(d.recipeId) })
+      if ((res.data || []).length < PAGE) break
+      skip += PAGE
+      if (skip > 2000) break
+    }
+    _setItems(cur.id, ids)
+  } catch (e) {
+    console.error('[tables] 拉取菜品失败（保留缓存）:', e)
+  }
+  return getItems(cur.id)
+}
+
+// ---------- 实时监听当前桌 ----------
+// onChange(ids) 在桌面菜品变化时回调（携带最新 id 列表，已写入缓存）。
+// 返回一个 unwatch 函数；页面 onHide/onUnload 时调用以释放连接。
+let _watcher = null
+let _watchTableId = null
+
+function watchCurrent(onChange) {
+  if (!cloud.enabled()) return function noop() {}
+  const cur = getCurrent()
+  if (!cur || !cur.id) return function noop() {}
+
+  // 先解绑旧的
+  unwatch()
+
+  try {
+    _watchTableId = cur.id
+    _watcher = _col(ITEMS_COL).where({ tableId: cur.id }).watch({
+      onChange: (snapshot) => {
+        try {
+          const docs = snapshot.docs || []
+          const ids = []
+          docs.forEach(d => { if (d.recipeId && ids.indexOf(d.recipeId) < 0) ids.push(d.recipeId) })
+          // watch 返回的排序不保证与 createdAt 一致，这里按 createdAt 倒序兜底
+          docs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+          const ordered = []
+          docs.forEach(d => { if (d.recipeId && ordered.indexOf(d.recipeId) < 0) ordered.push(d.recipeId) })
+          _setItems(cur.id, ordered)
+          if (typeof onChange === 'function') onChange(ordered)
+        } catch (e) {
+          console.error('[tables] watch 回调异常:', e)
+        }
+      },
+      onError: (err) => {
+        console.error('[tables] watch 出错（将回退到手拉）:', err)
+      },
+    })
+  } catch (e) {
+    console.error('[tables] watch 建立失败（回退手拉）:', e)
+  }
+
+  return function unwatchFn() {
+    unwatch()
+  }
+}
+
+function unwatch() {
+  if (_watcher) {
+    try { _watcher.close() } catch (e) { /* 忽略 */ }
+    _watcher = null
+  }
+  _watchTableId = null
+}
+
+module.exports = {
+  getCurrent,
+  setCurrent,
+  ensureCurrent,
+  ensureFamily,
+  backToFamily,
+  createParty,
+  joinParty,
+  archiveCurrent,
+  listOpenParties,
+  switchTo,
+  listArchivedParties,
+  getTableItems,
+  getItems,
+  addItem,
+  removeItem,
+  clearTable,
+  pullCurrent,
+  watchCurrent,
+  unwatch,
+}

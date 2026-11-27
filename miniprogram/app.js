@@ -1,0 +1,153 @@
+const data = require('./data/recipes.js')
+const theme = require('./utils/theme.js')
+const photo = require('./utils/photo.js')
+const covers = require('./utils/covers.js')
+const cloud = require('./utils/cloud.js')
+const store = require('./utils/store.js')
+const tables = require('./utils/tables.js')
+
+// 菜谱类目（可在「菜谱」页筛选）；其余为「速查」参考资料
+const RECIPE_CATS = ['asia', 'western', 'baking', 'drinks']
+
+App({
+  onLaunch() {
+    // 配置了云开发环境才初始化（照片 + 心愿单 + 点菜都走云）。
+    // 用 try/catch 包住：即使云初始化失败（环境未开通/ID 有误），
+    // 也不能让 onLaunch 中断——否则整个小程序白屏。
+    this.cloudReady = Promise.resolve()
+    this.authReady = Promise.resolve({ status: 'approved', role: 'admin', isAdmin: true })
+    try {
+      if (cloud.enabled()) {
+        wx.cloud.init({ env: cloud.CLOUD_ENV, traceUser: true })
+        // 先做白名单校验，拿到 role 后再决定落哪张桌（客人不落家庭桌）
+        this.authReady = this.checkAuth()
+        this.cloudReady = Promise.all([
+          photo.syncFromCloud(),
+          store.syncWishesFromCloud(),
+          this.authReady.then(() => tables.ensureCurrent(this.canUseFamily()))
+            .then(() => { if (tables.getCurrent()) return tables.pullCurrent() }),
+        ]).catch(e => { console.error('[cloud] 启动同步失败:', e) })
+      } else {
+        // 本机模式：初始化本地家庭桌（幂等），不做白名单
+        tables.ensureCurrent(true)
+      }
+    } catch (e) {
+      console.error('[cloud] init failed, 回退本机模式:', e)
+    }
+  },
+
+  // 调用 login 云函数做白名单校验，结果写入 globalData.auth
+  checkAuth() {
+    return wx.cloud.callFunction({ name: 'login', data: { action: 'status' } })
+      .then(res => {
+        const r = (res && res.result) || {}
+        const auth = {
+          status: r.status || 'none',
+          role: r.role || (r.isAdmin ? 'admin' : ''), // 'admin' | 'family' | 'guest' | ''
+          isAdmin: !!r.isAdmin,
+          openid: r.openid || '',
+          name: r.name || '',
+        }
+        this.globalData.auth = auth
+        return auth
+      })
+      .catch(e => {
+        console.error('[auth] login 云函数失败:', e)
+        // 云函数未部署/出错：安全默认按 none（不放行）
+        const auth = { status: 'none', role: '', isAdmin: false, openid: '', error: String(e) }
+        this.globalData.auth = auth
+        return auth
+      })
+  },
+
+  // 是否可以用「家庭日常」桌：管理员和家人可以，客人不行
+  canUseFamily() {
+    const a = this.globalData.auth || {}
+    return a.isAdmin || a.role === 'family' || a.role === 'admin'
+  },
+
+  // 重新校验（管理页审批后、或申请后刷新用）
+  refreshAuth() {
+    if (!cloud.enabled()) return Promise.resolve({ status: 'approved', role: 'admin', isAdmin: true })
+    return this.checkAuth()
+  },
+
+  globalData: {
+    recipes: data.recipes,
+    references: data.references,
+    categories: data.categories,
+    ingredients: data.ingredients || {},
+    auth: { status: 'approved', isAdmin: false, openid: '' },
+  },
+
+  getRecipe(id) {
+    return this.globalData.recipes.find(r => r.id === id)
+  },
+
+  recipeCategories() {
+    return this.globalData.categories.filter(c => RECIPE_CATS.indexOf(c.key) >= 0)
+  },
+
+  // 食材反查：给定我有的食材关键词列表，返回能做的菜（按命中食材数降序）
+  findByIngredients(keywords) {
+    const idx = this.globalData.ingredients
+    const kws = (keywords || []).filter(Boolean)
+    if (kws.length === 0) return []
+
+    // 统计每道菜命中了几个所选食材
+    const hit = {} // recipeId -> { count, matched: [kw] }
+    kws.forEach(kw => {
+      const entry = idx[kw]
+      if (!entry) return
+      entry.recipes.forEach(id => {
+        if (!hit[id]) hit[id] = { count: 0, matched: [] }
+        hit[id].count++
+        hit[id].matched.push(kw)
+      })
+    })
+
+    const recipes = this.globalData.recipes
+    const byId = {}
+    recipes.forEach(x => { byId[x.id] = x })
+    return Object.keys(hit).map(id => {
+      const r = byId[id]
+      if (!r) return null
+      const d = this.decorateSummary(r)
+      d.matchedCount = hit[id].count
+      d.matched = hit[id].matched
+      d.totalKws = kws.length
+      d.missing = kws.filter(k => hit[id].matched.indexOf(k) < 0)
+      return d
+    }).filter(Boolean)
+      .sort((a, b) => b.matchedCount - a.matchedCount)
+  },
+
+  // 封面优先级：app 内上传的照片 > assets/covers 手绘图 > emoji 兜底
+  coverOf(id) {
+    return photo.getCover(id) || covers.assetFor(id) || ''
+  },
+
+  // 给列表项补上封面所需字段：真实照片(如有) + 渐变主题 + emoji
+  decorate(r) {
+    return Object.assign({}, r, {
+      cover: this.coverOf(r.id),
+      coverStyle: theme.coverStyle(r.category),
+      emoji: theme.emojiFor(r.name),
+    })
+  },
+
+  // 列表专用的「瘦身」版：只带列表要显示的字段，不带 materials/steps 全量。
+  // 详情页仍用完整 recipe（从 getRecipe 取），这里只服务于列表渲染性能。
+  decorateSummary(r) {
+    return {
+      id: r.id,
+      name: r.name,
+      variant: r.variant,
+      categoryName: r.categoryName,
+      materialCount: r.materials.length,
+      cover: this.coverOf(r.id),
+      coverStyle: theme.coverStyle(r.category),
+      emoji: theme.emojiFor(r.name),
+    }
+  },
+})

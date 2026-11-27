@@ -1,0 +1,179 @@
+/* ============================================================
+   设计令牌（Design Tokens）
+   —— 颜色 / 圆角 / 阴影 / 间距 / 字号 集中定义，全站复用。
+   改这里，全局生效。子页面 wxss 只引用 var(--xxx)，不要再硬编码色值。
+   ============================================================ */
+page {
+  /* 颜色 · 背景与表面 */
+  --bg: #FBF6EE;
+  --card: #FFFFFF;
+  --card-sunken: #F5EDE2;     /* 内嵌/次级表面 */
+  /* 颜色 · 品牌 */
+  --primary: #A24B2A;
+  --primary-soft: #F3E1D5;
+  --primary-deep: #7E3A1F;    /* 按下/强调 */
+  --primary-light: #C97A4A;   /* 渐变浅端 */
+  /* 颜色 · 文字 */
+  --ink: #3A2E26;
+  --ink-2: #6B5D51;           /* 次级正文 */
+  --muted: #9A8B7D;           /* 辅助说明 */
+  --faint: #C8B9A8;           /* 极弱提示 / 占位 */
+  /* 颜色 · 语义 */
+  --line: #EFE4D6;
+  --line-dashed: #E7DAC9;
+  --success: #6E9E5A;         /* 命中 / 完成 */
+  --warn: #C0836A;            /* 缺失 / 提醒 */
+  --danger: #C0392B;
+  /* 颜色 · 变体标签（做法版本等） */
+  --variant: #B07A3C;
+  --variant-soft: #FBEFDD;
+  --faint-2: #D9C9B8;         /* 比 --faint 再浅一档（边框/极弱） */
+
+  /* 圆角 */
+  --r-sm: 12rpx;
+  --r-md: 16rpx;
+  --r-lg: 22rpx;
+  --r-xl: 28rpx;
+  --r-pill: 999rpx;
+
+  /* 阴影 */
+  --shadow-sm: 0 4rpx 16rpx rgba(150, 110, 70, 0.06);
+  --shadow-md: 0 6rpx 22rpx rgba(150, 110, 70, 0.08);
+  --shadow-lg: 0 8rpx 28rpx rgba(162, 75, 42, 0.22);
+
+  /* 间距 */
+  --sp-1: 8rpx;
+  --sp-2: 16rpx;
+  --sp-3: 24rpx;
+  --sp-4: 32rpx;
+
+  /* 字号 */
+  --fs-xs: 22rpx;
+  --fs-sm: 24rpx;
+  --fs-base: 28rpx;
+  --fs-lg: 31rpx;
+  --fs-xl: 33rpx;
+  --fs-title: 46rpx;
+
+  /* 过渡 */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur: 0.18s;
+
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+  font-size: var(--fs-base);
+  line-height: 1.6;
+}
+
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: var(--sp-3) var(--sp-3) 48rpx;
+}
+
+/* 通用卡片 */
+.card {
+  background: var(--card);
+  border-radius: var(--r-lg);
+  padding: var(--sp-3);
+  margin-bottom: var(--sp-2);
+  box-shadow: var(--shadow-md);
+}
+
+/* 类目标签 */
+.cat-tag {
+  display: inline-block;
+  font-size: var(--fs-xs);
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 2rpx var(--sp-2);
+  border-radius: var(--r-pill);
+}
+
+/* 版本/变体标签 */
+.variant {
+  font-size: var(--fs-xs);
+  color: #b07a3c;
+  background: #FBEFDD;
+  padding: 2rpx 14rpx;
+  border-radius: var(--r-pill);
+}
+
+/* 空状态 */
+.empty {
+  padding: 160rpx var(--sp-4);
+  text-align: center;
+  color: var(--muted);
+  font-size: var(--fs-base);
+}
+.empty-emoji {
+  font-size: 90rpx;
+  margin-bottom: var(--sp-2);
+}
+.empty-hint {
+  font-size: var(--fs-sm);
+  margin-top: 10rpx;
+  margin-bottom: var(--sp-4);
+}
+
+/* 按钮 */
+.btn {
+  border-radius: var(--r-pill);
+  font-size: var(--fs-base);
+  padding: 22rpx 0;
+  margin-top: var(--sp-3);
+  border: none;
+  transition: transform var(--dur) var(--ease), opacity var(--dur) var(--ease);
+}
+.btn::after {
+  border: none;
+}
+.btn.primary {
+  background: var(--primary);
+  color: #fff;
+}
+.btn.ghost {
+  background: #fff;
+  color: var(--muted);
+  border: 1rpx solid var(--line);
+}
+.btn-hover {
+  transform: scale(0.97);
+  opacity: 0.9;
+}
+
+/* 卡片点按反馈（配合 hover-class） */
+.card-hover {
+  transform: scale(0.985);
+  box-shadow: var(--shadow-sm);
+}
+
+/* 首屏标题 */
+.hero-title {
+  font-size: var(--fs-title);
+  font-weight: 700;
+  color: var(--ink);
+}
+.hero-sub {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  margin-top: var(--sp-1);
+}
+
+/* 通用 thumb（列表缩略图，多页复用） */
+.thumb {
+  border-radius: var(--r-md);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.thumb-img {
+  width: 100%;
+  height: 100%;
+}
+.thumb-emoji {
+  filter: drop-shadow(0 2rpx 4rpx rgba(0, 0, 0, 0.15));
+}

@@ -1,0 +1,39 @@
+<view class="page auth-page">
+  <view class="auth-card">
+    <view class="auth-emoji">{{status === 'rejected' ? '🚫' : (status === 'pending' ? '⏳' : '🔒')}}</view>
+
+    <!-- 还没申请：填表申请 -->
+    <block wx:if="{{status === 'none' || status === 'error'}}">
+      <view class="auth-title">申请使用</view>
+      <view class="auth-desc">这是家庭私用的小程序。填个称呼方便管理员认出你，提交后等待通过。</view>
+      <view class="form">
+        <input class="form-input" placeholder="你的称呼（如：小王 / 妈妈）" value="{{name}}" bindinput="onName" maxlength="20" />
+        <input class="form-input" placeholder="备注（可选）：你是谁的朋友" value="{{note}}" bindinput="onNote" maxlength="100" />
+      </view>
+      <button class="btn primary {{submitting ? 'disabled' : ''}}" bindtap="submitApply" hover-class="btn-hover" disabled="{{submitting}}">
+        {{submitting ? '提交中…' : '提交申请'}}
+      </button>
+    </block>
+
+    <!-- 已申请待通过 -->
+    <block wx:elif="{{status === 'pending'}}">
+      <view class="auth-title">等待管理员通过</view>
+      <view class="auth-desc">申请已提交，管理员通过后即可使用。通过后点下方按钮进入。</view>
+      <button class="btn primary" bindtap="refresh" hover-class="btn-hover">已通过？点此进入</button>
+    </block>
+
+    <!-- 被拒 -->
+    <block wx:elif="{{status === 'rejected'}}">
+      <view class="auth-title">未获授权</view>
+      <view class="auth-desc">你的申请未通过。可以修改称呼/备注后重新申请，或联系管理员。</view>
+      <view class="form">
+        <input class="form-input" placeholder="你的称呼" value="{{name}}" bindinput="onName" maxlength="20" />
+        <input class="form-input" placeholder="备注（可选）" value="{{note}}" bindinput="onNote" maxlength="100" />
+      </view>
+      <button class="btn primary {{submitting ? 'disabled' : ''}}" bindtap="submitApply" hover-class="btn-hover" disabled="{{submitting}}">重新申请</button>
+    </block>
+
+    <view class="auth-id" wx:if="{{openid}}">你的 ID：{{openid}}</view>
+    <button wx:if="{{isAdmin}}" class="btn ghost" bindtap="goAdmin" hover-class="btn-hover">进入管理页</button>
+  </view>
+</view>

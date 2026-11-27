@@ -1,0 +1,62 @@
+<view class="page">
+  <!-- 已选食材 -->
+  <view class="picked-bar">
+    <view class="picked-head">
+      <text class="picked-title">我有的食材</text>
+      <text wx:if="{{picked.length}}" class="clear" bindtap="clearPicked">清空</text>
+    </view>
+    <view wx:if="{{picked.length}}" class="chips">
+      <view class="chip on" wx:for="{{picked}}" wx:key="*this"
+            data-kw="{{item}}" bindtap="removePicked">
+        {{item}}<text class="chip-x">✕</text>
+      </view>
+    </view>
+    <view wx:else class="picked-hint">选择或搜索食材，看看能做什么菜</view>
+  </view>
+
+  <!-- 搜索食材 -->
+  <view class="search">
+    <input class="search-input" placeholder="搜食材：土豆、鸡蛋、西红柿…" value="{{query}}"
+           bindinput="onQuery" confirm-type="search" />
+  </view>
+
+  <!-- 搜索结果 / 常用 -->
+  <view class="block">
+    <view class="block-title">{{query ? '搜索结果' : '常用食材'}}</view>
+    <view class="chips">
+      <view wx:if="{{!query}}" class="chip" wx:for="{{suggestions}}" wx:key="*this"
+            data-kw="{{item}}" bindtap="toggleIngredient">{{item}}</view>
+      <view wx:if="{{query}}" class="chip" wx:for="{{searchHits}}" wx:key="*this"
+            data-kw="{{item}}" bindtap="toggleIngredient">{{item}}</view>
+      <view wx:if="{{query && searchHits.length === 0}}" class="no-hit">没找到「{{query}}」</view>
+    </view>
+  </view>
+
+  <!-- 结果 -->
+  <view wx:if="{{hasSearched}}" class="results-head">
+    能做 {{total}} 道菜
+  </view>
+
+  <view wx:if="{{hasSearched && results.length === 0}}" class="empty">
+    <view class="empty-emoji">🤔</view>
+    <view>没找到能做的菜</view>
+    <view class="empty-hint">试试少选几个食材？</view>
+  </view>
+
+  <view wx:for="{{results}}" wx:key="id" class="card recipe-card" hover-class="card-hover"
+        data-id="{{item.id}}" bindtap="goDetail">
+    <view class="thumb" style="{{item.coverStyle}}">
+      <image wx:if="{{item.cover}}" class="thumb-img" src="{{item.cover}}" mode="aspectFill" />
+      <text wx:else class="thumb-emoji">{{item.emoji}}</text>
+    </view>
+    <view class="recipe-main">
+      <view class="recipe-name">{{item.name}}<text wx:if="{{item.variant}}" class="variant-inline">· {{item.variant}}</text></view>
+      <view class="recipe-meta">
+        <text class="match-badge">命中 {{item.matchedCount}}/{{item.totalKws}}</text>
+        <text class="muted">{{item.categoryName}}</text>
+      </view>
+      <view wx:if="{{item.missing.length}}" class="missing">还差：{{item.missing}}</view>
+    </view>
+    <view class="arrow">›</view>
+  </view>
+</view>

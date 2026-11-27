@@ -1,0 +1,49 @@
+<view class="page">
+  <view class="seg">
+    <view class="seg-item {{tab === 'pending' ? 'active' : ''}}" data-tab="pending" bindtap="switchTab">待授权</view>
+    <view class="seg-item {{tab === 'all' ? 'active' : ''}}" data-tab="all" bindtap="switchTab">全部用户</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="empty"><view>加载中…</view></view>
+
+  <view wx:if="{{error}}" class="card admin-err">
+    <view class="err-title">出错了</view>
+    <view class="err-text">{{error}}</view>
+    <view class="err-hint">检查：① login/admin 云函数是否已部署 ② users 集合是否已建 ③ ADMIN_OPENIDS 是否已填你的 openid</view>
+  </view>
+
+  <view wx:if="{{!loading && !error && users.length === 0}}" class="empty">
+    <view class="empty-emoji">✅</view>
+    <view>{{tab === 'pending' ? '没有待授权的申请' : '还没有用户'}}</view>
+  </view>
+
+  <view wx:for="{{users}}" wx:key="openid" class="card user-card">
+    <view class="user-main">
+      <view class="user-name">{{item.name}}
+        <text wx:if="{{item.roleLabel}}" class="role-badge {{item.role}}">{{item.roleLabel}}</text>
+      </view>
+      <view wx:if="{{item.note}}" class="user-note">{{item.note}}</view>
+      <view class="user-meta">
+        <text class="status {{item.status}}">{{item.status}}</text>
+        <text wx:if="{{item.createdAt}}" class="time">{{item.createdAt}}</text>
+      </view>
+      <view class="user-id">{{item.openid}}</view>
+    </view>
+    <view class="user-actions">
+      <block wx:if="{{item.status !== 'approved'}}">
+        <text class="u-act approve" data-openid="{{item.openid}}" data-op="approve" data-role="family" bindtap="act">设为家人</text>
+        <text class="u-act guest" data-openid="{{item.openid}}" data-op="approve" data-role="guest" bindtap="act">设为客人</text>
+        <text class="u-act reject" data-openid="{{item.openid}}" data-op="reject" bindtap="act">拒绝</text>
+      </block>
+      <block wx:else>
+        <text wx:if="{{item.role !== 'family'}}" class="u-act guest" data-openid="{{item.openid}}" data-op="setRole" data-role="family" bindtap="act">改为家人</text>
+        <text wx:if="{{item.role !== 'guest'}}" class="u-act guest" data-openid="{{item.openid}}" data-op="setRole" data-role="guest" bindtap="act">改为客人</text>
+        <text class="u-act reject" data-openid="{{item.openid}}" data-op="remove" bindtap="act">移除</text>
+      </block>
+    </view>
+  </view>
+
+  <view wx:if="{{users.length}}" class="admin-tip">
+    「家人」可用家庭日常并参与聚餐；「客人」只能进你分享的聚餐局。审批后对方在小程序里刷新即可进入。
+  </view>
+</view>

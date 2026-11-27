@@ -1,0 +1,66 @@
+<view class="page has-bar" wx:if="{{recipe}}">
+  <!-- 封面 hero：有照片显示照片，否则渐变 + emoji。点击/长按管理封面 -->
+  <view class="cover" style="{{coverStyle}}" bindtap="onCoverTap">
+    <image wx:if="{{cover}}" class="cover-img" src="{{cover}}" mode="aspectFill" />
+    <block wx:else>
+      <text class="cover-emoji">{{emoji}}</text>
+      <text class="cover-hint">点此添加照片</text>
+    </block>
+    <view wx:if="{{cover}}" class="cover-edit">换封面</view>
+  </view>
+
+  <view class="head">
+    <view class="title">{{recipe.name}}</view>
+    <view class="meta">
+      <text wx:if="{{recipe.variant}}" class="variant">{{recipe.variant}}</text>
+      <text class="cat-tag">{{recipe.categoryName}}</text>
+    </view>
+    <view wx:if="{{recipe.note}}" class="note">{{recipe.note}}</view>
+  </view>
+
+  <view class="block">
+    <view class="block-head" bindtap="toggleMaterials">
+      <view class="block-title-wrap">
+        <text class="block-title">材料</text>
+        <text class="mat-count">共 {{recipe.materials.length}} 项</text>
+        <text class="collapse-caret {{matCollapsed ? '' : 'open'}}">›</text>
+      </view>
+      <text class="copy" catchtap="copyMaterials">复制清单</text>
+    </view>
+    <view wx:if="{{!matCollapsed}}">
+      <view class="mat-row" wx:for="{{recipe.materials}}" wx:key="index">
+        <text class="mat-name">{{item.name}}</text>
+        <text class="mat-amount">{{item.amount || '—'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="block">
+    <view class="block-head">
+      <text class="block-title">步骤</text>
+    </view>
+    <view wx:if="{{recipe.steps.length === 0}}" class="step-empty">这道菜暂未录入步骤</view>
+    <view class="step" wx:for="{{recipe.steps}}" wx:key="index" wx:for-item="step" wx:for-index="si">
+      <view class="step-line">
+        <text class="step-no">{{si + 1}}</text>
+        <text class="step-text">{{step.text}}</text>
+      </view>
+      <view wx:if="{{step.subs.length}}" class="subs">
+        <view class="sub" wx:for="{{step.subs}}" wx:key="index" wx:for-item="sub">
+          <text class="sub-dot">·</text>
+          <text class="sub-text">{{sub.text}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="src">来源：{{recipe.source}}</view>
+</view>
+
+<!-- 底部固定操作栏 -->
+<view class="action-bar" wx:if="{{recipe}}">
+  <view wx:if="{{wished}}" class="bar-status" bindtap="goShopping">✓ 已加入点菜 · 去采购 →</view>
+  <button class="bar-btn {{wished ? 'ghost compact' : 'primary'}}" bindtap="onWish" hover-class="btn-hover">
+    {{wished ? '移除' : '＋ 加入点菜清单'}}
+  </button>
+</view>

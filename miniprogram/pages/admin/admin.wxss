@@ -1,0 +1,104 @@
+.seg {
+  display: flex;
+  background: #fff;
+  border-radius: var(--r-pill);
+  padding: 6rpx;
+  margin-bottom: 22rpx;
+  box-shadow: var(--shadow-sm);
+}
+.seg-item {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  font-size: 29rpx;
+  color: var(--muted);
+  border-radius: var(--r-pill);
+}
+.seg-item.active {
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+.user-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.user-main {
+  flex: 1;
+  min-width: 0;
+}
+.user-name {
+  font-size: 31rpx;
+  font-weight: 600;
+  color: var(--ink);
+}
+.user-note {
+  font-size: 24rpx;
+  color: var(--ink-2);
+  margin-top: 6rpx;
+  line-height: 1.5;
+}
+.user-id {
+  font-size: 20rpx;
+  color: var(--faint);
+  word-break: break-all;
+  margin-top: 8rpx;
+}
+.user-meta {
+  margin-top: 10rpx;
+  display: flex;
+  gap: 14rpx;
+  align-items: center;
+}
+.status {
+  font-size: 21rpx;
+  padding: 2rpx 14rpx;
+  border-radius: var(--r-pill);
+  background: var(--card-sunken);
+  color: var(--muted);
+}
+.status.approved { background: #E5F0DD; color: var(--success); }
+.status.pending { background: #FBEFDD; color: var(--variant); }
+.status.rejected { background: #F5DDD7; color: var(--danger); }
+.time { font-size: 21rpx; color: var(--faint); }
+
+.user-actions {
+  display: flex;
+  gap: 16rpx;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+.u-act {
+  font-size: 26rpx;
+  padding: 10rpx 24rpx;
+  border-radius: var(--r-pill);
+}
+.u-act.approve { background: var(--success); color: #fff; }
+.u-act.reject { background: var(--card-sunken); color: var(--ink-2); }
+
+.admin-err {
+  border-left: 6rpx solid var(--danger);
+}
+.err-title { font-weight: 700; color: var(--danger); margin-bottom: 8rpx; }
+.err-text { font-size: 24rpx; color: var(--ink-2); word-break: break-all; margin-bottom: 12rpx; }
+.err-hint { font-size: 22rpx; color: var(--muted); line-height: 1.6; }
+
+.admin-tip {
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--faint);
+  padding: 24rpx 20rpx;
+}
+
+.role-badge {
+  font-size: 20rpx;
+  padding: 2rpx 12rpx;
+  border-radius: var(--r-pill);
+  margin-left: 10rpx;
+  vertical-align: middle;
+}
+.role-badge.family { background: #E5F0DD; color: var(--success); }
+.role-badge.guest { background: #FBEFDD; color: var(--variant); }
+.u-act.guest { background: #FFF3DF; color: #B07A3C; }

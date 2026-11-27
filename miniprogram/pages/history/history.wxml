@@ -1,0 +1,51 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-title">聚餐历史</view>
+    <view class="hero-sub">结束的聚餐局会归档在这里，可回看吃了什么</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="empty"><view>加载中…</view></view>
+
+  <view wx:if="{{!loading && parties.length === 0}}" class="empty">
+    <view class="empty-emoji">📜</view>
+    <view>还没有历史聚餐</view>
+    <view class="empty-hint">开一局聚餐，吃完点「结束」后会归档到这里</view>
+  </view>
+
+  <view wx:for="{{parties}}" wx:key="id" class="card party-card" hover-class="card-hover"
+        data-id="{{item.id}}" data-name="{{item.name}}" data-date="{{item.date}}" bindtap="openParty">
+    <view class="party-emoji">🎉</view>
+    <view class="party-main">
+      <view class="party-name">{{item.name}}</view>
+      <view class="party-date">{{item.date}}</view>
+    </view>
+    <view class="arrow">›</view>
+  </view>
+</view>
+
+<!-- 某局详情弹层 -->
+<view wx:if="{{detail}}" class="mask" bindtap="closeDetail">
+  <view class="sheet" catchtap="noop">
+    <view class="sheet-head">
+      <view>
+        <text class="sheet-title">{{detail.name}}</text>
+        <text class="sheet-date">{{detail.date}}</text>
+      </view>
+      <text class="sheet-close" bindtap="closeDetail">关闭</text>
+    </view>
+    <scroll-view class="sheet-list" scroll-y>
+      <view wx:if="{{detail.dishes.length === 0}}" class="picker-empty">这局没有记录菜品</view>
+      <view wx:for="{{detail.dishes}}" wx:key="id" class="pick-row" data-id="{{item.id}}" bindtap="goRecipe">
+        <view class="who-thumb" style="{{item.coverStyle}}">
+          <image wx:if="{{item.cover}}" class="thumb-img" src="{{item.cover}}" mode="aspectFill" />
+          <text wx:else class="who-emoji">{{item.emoji}}</text>
+        </view>
+        <view class="pick-main">
+          <view class="pick-name">{{item.name}}</view>
+          <view class="pick-meta"><text class="cat-tag">{{item.categoryName}}</text></view>
+        </view>
+        <view class="arrow">›</view>
+      </view>
+    </scroll-view>
+  </view>
+</view>
