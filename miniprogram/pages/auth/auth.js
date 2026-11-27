@@ -51,7 +51,8 @@ Page({
         this.setData({ status: 'pending' })
         wx.showToast({ title: '申请已提交', icon: 'none' })
       } else if (r.status === 'approved') {
-        wx.switchTab({ url: '/pages/index/index' })
+        // 已是授权用户（如管理员）：刷新 authReady 再进，避免被 guard 回踢
+        app.refreshAuth().then(() => wx.switchTab({ url: '/pages/index/index' }))
       } else {
         wx.showToast({ title: '提交失败：' + (r.error || '未知'), icon: 'none' })
       }
@@ -73,6 +74,9 @@ Page({
         this.setData({ status: a.status || 'none', isAdmin: !!a.isAdmin, openid: a.openid || '' })
         wx.showToast({ title: a.status === 'pending' ? '还没通过，请稍后' : '尚未申请', icon: 'none' })
       }
+    }).catch(() => {
+      wx.hideLoading()
+      wx.showToast({ title: '检查失败，请重试', icon: 'none' })
     })
   },
 

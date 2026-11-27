@@ -11,7 +11,9 @@ Page({
 
   onShow() {
     guard.ensureAuthorized()
-    this.load()
+    // 等 auth 解析完再决定 scope（否则冷启动时 admin 会被当宾客，只看到 mine）
+    const ready = app.authReady || Promise.resolve()
+    ready.then(() => this.load()).catch(() => this.load())
   },
 
   load() {

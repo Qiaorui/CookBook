@@ -37,8 +37,8 @@ Page({
     const groups = {}
     const order = []
     raw.forEach(it => {
-      // 按第一个来源菜的类目分组
-      const r = wish.find(w => w.name === it.from[0])
+      // 按第一个来源菜的类目分组（用 id 查，避免同名菜误分组）
+      const r = app.getRecipe(it.fromIds && it.fromIds[0]) || wish.find(w => w.name === it.from[0])
       const gname = r ? r.categoryName : '其他'
       if (!groups[gname]) {
         groups[gname] = []

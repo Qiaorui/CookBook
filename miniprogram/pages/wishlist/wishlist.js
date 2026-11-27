@@ -36,37 +36,44 @@ Page({
   },
 
   onShow() {
+    this._visible = true
     guard.ensureAuthorized()
     this.refresh()
-    if (app.cloudReady) app.cloudReady.then(() => this.startWatch())
     const afterCloud = () => {
+      // 若页面在异步完成前已隐藏/卸载，不再开 watch（避免泄漏）
+      if (!this._visible) return Promise.resolve()
       if (this._joinId) {
         return tables.joinParty(this._joinId).then((ptr) => {
           this._joinId = null
           if (ptr) wx.showToast({ title: '已加入「' + ptr.name + '」', icon: 'none' })
           return tables.pullCurrent()
-        }).then(() => { this.refresh(); return this.startWatch() })
+        }).then(() => { if (!this._visible) return; this.refresh(); this.startWatch() })
       }
       return Promise.all([
         tables.pullCurrent(),
         store.syncWishesFromCloud(), // 每次进入都刷心愿单，别人加的你也能看到
-      ]).then(() => { this.refresh(); this.startWatch() })
+      ]).then(() => { if (!this._visible) return; this.refresh(); this.startWatch() })
     }
     if (app.cloudReady) {
       app.cloudReady.then(afterCloud).catch(() => this.refresh())
+    } else {
+      afterCloud()
     }
   },
 
   onHide() {
+    this._visible = false
     tables.unwatch()
   },
 
   onUnload() {
+    this._visible = false
     tables.unwatch()
   },
 
   // 实时监听当前桌：别人点菜，这里自动刷新
   startWatch() {
+    if (!this._visible) return
     tables.watchCurrent(() => this.refresh())
   },
 
@@ -220,10 +227,13 @@ Page({
       wx.showToast({ title: '写点想吃的吧', icon: 'none' })
       return
     }
-    store.addWish(text, this.data.newNote).then(() => {
+    store.addWish(text, this.data.newNote).then((item) => {
+      if (!item) return
       this.setData({ newWish: '', newNote: '' })
       this.refresh()
       wx.showToast({ title: '已加入心愿单', icon: 'none' })
+    }).catch(() => {
+      wx.showToast({ title: '添加失败，请重试', icon: 'none' })
     })
   },
 
@@ -299,8 +309,6 @@ Page({
     this.setData({ pickerOpen: false, keyword: '' })
   },
 
-  noop() {},
-
   buildPicker() {
     const kw = this.data.keyword.trim()
     const active = this.data.activeCat
@@ -326,7 +334,12 @@ Page({
   },
 
   togglePick(e) {
-    store.toggleWish(e.currentTarget.dataset.id)
+    const added = store.toggleWish(e.currentTarget.dataset.id)
+    if (added === null) {
+      wx.showToast({ title: '这桌已结束，不能点菜', icon: 'none' })
+      this.closePicker()
+      return
+    }
     this.buildPicker()
     this.setData({
       items: store.getWishlist().map(id => app.getRecipe(id)).filter(Boolean).map(r => app.decorate(r)),

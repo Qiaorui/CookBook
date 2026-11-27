@@ -90,14 +90,19 @@ function myOpenid() {
   } catch (e) { return '' }
 }
 
-// 校验一局是否仍然有效（存在且 status==='open'）。云模式下联网确认；查不到则视为失效。
+// 校验一局是否仍然有效（存在且 status==='open'）。
+// 注意区分：文档不存在 -> 视为已结束(false)；网络/其它异常 -> 不误杀(true)。
 async function isPartyOpen(tableId) {
-  if (!cloud.enabled()) return true // 本机模式无法校验，按有效处理
+  if (!cloud.enabled()) return true
   try {
     const res = await _col(TABLES_COL).doc(tableId).get()
+    // 查不到文档（res.data 为空）也要视为结束
     return !!(res.data && res.data.status === 'open')
   } catch (e) {
-    return true // 查询异常（离线等）不误杀，交给后续操作
+    const msg = (e && (e.errMsg || e.message)) || ''
+    // 文档不存在（被删）-> 结束；其余（离线/超时）-> 保持 true 不误杀
+    if (/not exist|does not exist|cannot find|DOCUMENT_NOT_FOUND/i.test(msg)) return false
+    return true
   }
 }
 
@@ -171,7 +176,9 @@ async function joinParty(tableId) {
   try {
     const res = await _col(TABLES_COL).doc(tableId).get()
     const t = res.data
-    if (!t || t.status === 'archived') return null
+    // 只允许加入"进行中的聚餐局"：必须是 party 类型且未结束
+    // （防止伪造 joinTable=<家庭桌id> 把宾客塞进家庭桌）
+    if (!t || t.type !== 'party' || t.status === 'archived') return null
     // 记录参与者（用于历史可见性）
     const me = myOpenid()
     if (me) {
@@ -182,7 +189,7 @@ async function joinParty(tableId) {
         }).catch(() => {})
       }
     }
-    const ptr = { id: t._id, name: t.name, type: t.type || 'party' }
+    const ptr = { id: t._id, name: t.name, type: 'party' }
     setCurrent(ptr)
     return ptr
   } catch (e) {
@@ -215,9 +222,13 @@ async function archiveCurrent(allowFamily) {
     } catch (e) {
       if (!allowFamily) return { ok: false, error: 'forbidden' }
     }
+    // 归档写入：失败要如实返回，不能假装成功
     try {
       await _col(TABLES_COL).doc(cur.id).update({ data: { status: 'archived', archivedAt: Date.now() } })
-    } catch (e) { /* 忽略 */ }
+    } catch (e) {
+      console.error('[tables] 归档写入失败:', e)
+      return { ok: false, error: 'archive failed' }
+    }
   }
   if (allowFamily === false) {
     wx.removeStorageSync(KEY_CURRENT)
@@ -242,7 +253,7 @@ async function listOpenParties() {
     try {
       const ids = tables.map(t => t.id)
       if (ids.length) {
-        const r = await _col(ITEMS_COL).where({ tableId: _cmd().in(ids) }).limit(1000).get()
+        const r = await _col(ITEMS_COL).where({ tableId: _cmd().in(ids) }).limit(100).get()
         ;(r.data || []).forEach(d => { counts[d.tableId] = (counts[d.tableId] || 0) + 1 })
       }
     } catch (e) { /* 计数失败不影响列表 */ }
@@ -254,11 +265,17 @@ async function listOpenParties() {
 }
 
 // 切换到指定的已有局（不新建），并重绑当前桌
+// 切换到指定的已有局。进入前校验状态：已结束的局标记 closed（只读），不再当可编辑。
 async function switchTo(ptr) {
   if (!ptr || !ptr.id) return null
-  setCurrent(ptr)
+  let closed = false
+  if (ptr.type === 'party' && cloud.enabled()) {
+    closed = !(await isPartyOpen(ptr.id))
+  }
+  const next = { id: ptr.id, name: ptr.name, type: ptr.type || 'party', closed }
+  setCurrent(next)
   await pullCurrent()
-  return ptr
+  return next
 }
 
 // 已归档（历史）聚餐局列表。
@@ -308,11 +325,16 @@ async function getTableItems(tableId) {
 // ---------- 菜品增删 ----------
 async function addItem(recipeId) {
   const cur = getCurrent()
-  if (!cur) return
+  if (!cur || cur.closed) return
   // 本地缓存优先更新（UI 立即响应）
   _addCache(cur.id, recipeId)
   if (!cloud.enabled()) return
   try {
+    // 防御：确认该局仍未结束（防止往已归档的桌写数据）
+    if (cur.type === 'party') {
+      const open = await isPartyOpen(cur.id)
+      if (!open) { _removeCache(cur.id, recipeId); return }
+    }
     // 去重：同一道菜同一桌只留一条
     const dup = await _col(ITEMS_COL).where({ tableId: cur.id, recipeId }).limit(1).get()
     if (dup.data && dup.data.length) return
@@ -328,7 +350,7 @@ async function removeItem(recipeId) {
   _removeCache(cur.id, recipeId)
   if (!cloud.enabled()) return
   try {
-    const res = await _col(ITEMS_COL).where({ tableId: cur.id, recipeId }).get()
+    const res = await _col(ITEMS_COL).where({ tableId: cur.id, recipeId }).limit(100).get()
     await Promise.all((res.data || []).map(d => _col(ITEMS_COL).doc(d._id).remove().catch(() => {})))
   } catch (e) {
     console.error('[tables] 删菜上云失败:', e)

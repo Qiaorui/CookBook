@@ -1,18 +1,27 @@
 .cover {
   position: relative;
   width: 100%;
-  height: 300rpx;
+  height: 420rpx;
   border-radius: var(--r-lg);
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
   margin-bottom: 24rpx;
+}
+.cover-swiper {
+  width: 100%;
+  height: 100%;
 }
 .cover-img {
   width: 100%;
   height: 100%;
+}
+/* 无照片时的渐变占位 */
+.cover-empty {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 .cover-emoji {
   font-size: 130rpx;
@@ -26,15 +35,41 @@
   padding: 6rpx 22rpx;
   border-radius: 999rpx;
 }
-.cover-edit {
+/* 封面角标 */
+.cover-badge {
+  position: absolute;
+  left: 18rpx;
+  top: 18rpx;
+  font-size: 22rpx;
+  color: #fff;
+  background: rgba(162, 75, 42, 0.85);
+  padding: 6rpx 20rpx;
+  border-radius: var(--r-pill);
+}
+/* 页码 */
+.cover-count {
   position: absolute;
   right: 18rpx;
   bottom: 18rpx;
   font-size: 22rpx;
   color: #fff;
+  background: rgba(0, 0, 0, 0.45);
+  padding: 4rpx 18rpx;
+  border-radius: var(--r-pill);
+}
+/* 加照片浮动按钮 */
+.cover-add {
+  position: absolute;
+  right: 18rpx;
+  top: 18rpx;
+  width: 60rpx;
+  height: 60rpx;
+  line-height: 56rpx;
+  text-align: center;
+  font-size: 40rpx;
+  color: #fff;
   background: rgba(0, 0, 0, 0.42);
-  padding: 8rpx 22rpx;
-  border-radius: 999rpx;
+  border-radius: 50%;
 }
 
 .head {

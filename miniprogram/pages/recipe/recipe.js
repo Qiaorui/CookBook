@@ -7,18 +7,21 @@ Page({
   data: {
     recipe: null,
     wished: false,
-    from: '', // 'wishlist' 表示从点菜场景进入
-    cover: '',
+    from: '',
+    photos: [],        // [{ fileID, by, createdAt }] 相册
+    photoUrls: [],     // swiper 用的 src 列表
+    coverFileID: '',   // 当前封面 fileID
+    current: 0,        // swiper 当前索引
     coverStyle: '',
     emoji: '',
-    hasUpload: false,
-    matCollapsed: false, // 材料区是否折叠
+    canManage: false,  // 家人/管理员：可设封面、删照片
+    matCollapsed: false,
   },
 
   onLoad(query) {
     this.recipeId = query.id
     this.setData({ from: query.from || '' })
-    store.pushRecent(query.id) // 记一笔「最近浏览」
+    store.pushRecent(query.id)
   },
 
   onShow() {
@@ -32,14 +35,32 @@ Page({
       wx.showToast({ title: '未找到该菜谱', icon: 'none' })
       return
     }
+    const canManage = app.canUseFamily()
     this.setData({
       recipe,
       wished: store.isWished(recipe.id),
-      cover: app.coverOf(recipe.id),
-      hasUpload: !!photo.getCover(recipe.id), // 是否 app 内上传过（决定能否移除）
       coverStyle: theme.coverStyle(recipe.category),
       emoji: theme.emojiFor(recipe.name),
+      canManage,
     })
+    this.loadPhotos()
+  },
+
+  // 拉取该菜所有照片
+  loadPhotos() {
+    photo.getPhotos(this.recipeId).then((photos) => {
+      const photoUrls = photos.map(p => p.fileID)
+      // 封面 fileID（可能来自缓存或第一张）
+      const coverFileID = photo.getCover(this.recipeId) || (photos.length ? photos[photos.length - 1].fileID : '')
+      // swiper 定位到封面那张
+      let current = photoUrls.indexOf(coverFileID)
+      if (current < 0) current = 0
+      this.setData({ photos, photoUrls, coverFileID, current })
+    }).catch(() => {})
+  },
+
+  onSwiper(e) {
+    this.setData({ current: e.detail.current })
   },
 
   toggleMaterials() {
@@ -48,6 +69,10 @@ Page({
 
   onWish() {
     const added = store.toggleWish(this.data.recipe.id)
+    if (added === null) {
+      wx.showToast({ title: '这桌已结束，不能点菜', icon: 'none' })
+      return
+    }
     this.setData({ wished: added })
     wx.showToast({ title: added ? '已加入点菜清单' : '已移除', icon: 'none' })
   },
@@ -62,44 +87,75 @@ Page({
     wx.setClipboardData({ data: `${r.name} 材料清单\n${lines.join('\n')}` })
   },
 
-  // 封面管理：点击封面 -> 拍照/相册/移除
-  onCoverTap() {
-    if (!this.data.cover) {
-      this.pickCover('camera')
-      return
+  // 点封面区 -> 添加照片菜单
+  onAddPhoto() {
+    wx.showActionSheet({
+      itemList: ['拍照', '从相册选择'],
+      success: (res) => this.pickPhoto(res.tapIndex === 0 ? 'camera' : 'album'),
+    })
+  },
+
+  async pickPhoto(source) {
+    wx.showLoading({ title: '上传中', mask: true })
+    try {
+      const me = (app.globalData.auth && app.globalData.auth.openid) || ''
+      await photo.addPhoto(this.recipeId, source, { by: me })
+      wx.hideLoading()
+      this.loadPhotos()
+      wx.showToast({ title: '已添加照片', icon: 'none' })
+    } catch (e) {
+      wx.hideLoading()
+      if (e && e.errMsg && e.errMsg.indexOf('cancel') >= 0) return
+      console.error('[photo] 上传失败:', e)
+      const detail = (e && (e.errMsg || e.message)) || '未知错误'
+      wx.showToast({ title: '上传失败：' + detail, icon: 'none', duration: 3500 })
     }
-    const items = ['拍照替换', '从相册选择']
-    if (this.data.hasUpload) items.push('移除照片') // 只有上传过才可移除（移除后回退手绘图）
+  },
+
+  // 长按当前照片（仅家人/管理员）：设为封面 / 删除
+  onPhotoLongPress() {
+    if (!this.data.canManage) return
+    const idx = this.data.current
+    const fileID = this.data.photoUrls[idx]
+    if (!fileID) return
+    const isCover = fileID === this.data.coverFileID
+    const items = []
+    if (!isCover) items.push('设为封面')
+    items.push('删除这张')
     wx.showActionSheet({
       itemList: items,
       success: (res) => {
-        if (res.tapIndex === 0) this.pickCover('camera')
-        else if (res.tapIndex === 1) this.pickCover('album')
-        else if (res.tapIndex === 2) this.removeCover()
+        const label = items[res.tapIndex]
+        if (label === '设为封面') this.doSetCover(fileID)
+        else if (label === '删除这张') this.doDeletePhoto(fileID)
       },
     })
   },
 
-  async pickCover(source) {
-    wx.showLoading({ title: '保存中', mask: true })
+  async doSetCover(fileID) {
+    wx.showLoading({ title: '设置中', mask: true })
     try {
-      const src = await photo.chooseAndSave(this.data.recipe.id, source)
+      await photo.setCover(this.recipeId, fileID)
       wx.hideLoading()
-      this.setData({ cover: src })
-      wx.showToast({ title: '已更新封面', icon: 'none' })
+      this.setData({ coverFileID: fileID })
+      wx.showToast({ title: '已设为封面', icon: 'none' })
     } catch (e) {
       wx.hideLoading()
-      // 用户取消选图不提示
-      if (e && e.errMsg && e.errMsg.indexOf('cancel') >= 0) return
-      console.error('[cover] 保存失败, 真实错误:', e)
-      const detail = (e && (e.errMsg || e.message)) || JSON.stringify(e) || '未知错误'
-      wx.showToast({ title: '保存失败：' + detail, icon: 'none', duration: 3500 })
+      wx.showToast({ title: '设置失败', icon: 'none' })
     }
   },
 
-  async removeCover() {
-    await photo.remove(this.data.recipe.id)
-    this.setData({ cover: '' })
-    wx.showToast({ title: '已移除照片', icon: 'none' })
+  doDeletePhoto(fileID) {
+    wx.showModal({
+      title: '删除这张照片',
+      content: '删除后不可恢复，确定吗？',
+      success: (res) => {
+        if (!res.confirm) return
+        wx.showLoading({ title: '删除中', mask: true })
+        photo.deletePhoto(this.recipeId, fileID)
+          .then(() => { wx.hideLoading(); this.loadPhotos(); wx.showToast({ title: '已删除', icon: 'none' }) })
+          .catch(() => { wx.hideLoading(); wx.showToast({ title: '删除失败', icon: 'none' }) })
+      },
+    })
   },
 })

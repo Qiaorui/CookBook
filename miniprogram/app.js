@@ -15,7 +15,8 @@ App({
     // 用 try/catch 包住：即使云初始化失败（环境未开通/ID 有误），
     // 也不能让 onLaunch 中断——否则整个小程序白屏。
     this.cloudReady = Promise.resolve()
-    this.authReady = Promise.resolve({ status: 'approved', role: 'admin', isAdmin: true })
+    // 默认：本机模式放行；云模式在下面被 checkAuth 覆盖（失败时按 none 保守处理）
+    this.authReady = Promise.resolve({ status: cloud.enabled() ? 'none' : 'approved', isAdmin: false })
     try {
       if (cloud.enabled()) {
         wx.cloud.init({ env: cloud.CLOUD_ENV, traceUser: true })
@@ -33,6 +34,7 @@ App({
       }
     } catch (e) {
       console.error('[cloud] init failed, 回退本机模式:', e)
+      // 云模式下初始化失败：保守不放行（authReady 已是 none）
     }
   },
 
@@ -66,10 +68,17 @@ App({
     return a.isAdmin || a.role === 'family' || a.role === 'admin'
   },
 
-  // 重新校验（管理页审批后、或申请后刷新用）
+  // 重新校验（管理页审批后、或申请后刷新用）。
+  // 关键：同步更新 app.authReady，否则 guard 会一直读到启动时的旧快照
+  // （导致"批准后仍被拦截/无限跳转"、或"撤销授权后仍能用"）。
   refreshAuth() {
-    if (!cloud.enabled()) return Promise.resolve({ status: 'approved', role: 'admin', isAdmin: true })
-    return this.checkAuth()
+    if (!cloud.enabled()) {
+      this.globalData.auth = { status: 'approved', role: 'admin', isAdmin: true, openid: '' }
+      this.authReady = Promise.resolve(this.globalData.auth)
+      return this.authReady
+    }
+    this.authReady = this.checkAuth()
+    return this.authReady
   },
 
   globalData: {

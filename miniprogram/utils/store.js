@@ -14,9 +14,11 @@ function isWished(id) {
 }
 
 // 返回 true 表示「已加入」（写缓存立即生效，云端异步）
+// 返回 { added } 或 null（当前桌已结束/无桌，拒绝写入）
 function toggleWish(id) {
   const cur = tables.getCurrent()
-  if (!cur) return false
+  if (!cur) return null
+  if (cur.closed) return null // 已结束的桌只读，不允许加/减菜
   const list = tables.getItems(cur.id)
   const i = list.indexOf(id)
   let added
@@ -31,33 +33,39 @@ function toggleWish(id) {
 }
 
 function removeWish(id) {
+  const cur = tables.getCurrent()
+  if (!cur || cur.closed) return
   tables.removeItem(id)
 }
 
 function clearWishlist() {
+  const cur = tables.getCurrent()
+  if (!cur || cur.closed) return
   tables.clearTable()
 }
 
 // 合并食材：同名合并，用量并列展示（不同单位用 + 连接）
+// from 记录来源菜（id + name），避免同名菜（如两个"红烧肉/排骨"变体）被误合并。
 function buildShopping(recipes) {
   const map = {}
   const order = []
   recipes.forEach(r => {
-    r.materials.forEach(m => {
+    (r.materials || []).forEach(m => {
       const name = m.name
       if (!map[name]) {
-        map[name] = { name, amounts: [], from: [] }
+        map[name] = { name, amounts: [], from: [], fromIds: [] }
         order.push(name)
       }
       const e = map[name]
       if (m.amount && e.amounts.indexOf(m.amount) < 0) e.amounts.push(m.amount)
-      if (e.from.indexOf(r.name) < 0) e.from.push(r.name)
+      if (e.fromIds.indexOf(r.id) < 0) { e.fromIds.push(r.id); if (e.from.indexOf(r.name) < 0) e.from.push(r.name) }
     })
   })
   return order.map(name => ({
     name,
     amountText: map[name].amounts.join(' + '),
     from: map[name].from,
+    fromIds: map[name].fromIds,
   }))
 }
 

@@ -9,12 +9,16 @@ Page({
   },
 
   onShow() {
-    if (!(app.globalData.auth && app.globalData.auth.isAdmin)) {
-      wx.showToast({ title: '仅管理员可用', icon: 'none' })
-      setTimeout(() => wx.navigateBack(), 800)
-      return
-    }
-    this.load()
+    // 等 auth 解析完再判断管理员（冷启动直接进管理页时更稳）
+    const ready = app.authReady || Promise.resolve()
+    ready.then(() => {
+      if (!(app.globalData.auth && app.globalData.auth.isAdmin)) {
+        wx.showToast({ title: '仅管理员可用', icon: 'none' })
+        setTimeout(() => wx.navigateBack(), 800)
+        return
+      }
+      this.load()
+    })
   },
 
   switchTab(e) {
@@ -55,9 +59,11 @@ Page({
   },
 
   act(e) {
+    if (this._busy) return // 防连点重复提交
     const { openid, op, role } = e.currentTarget.dataset
     const data = { action: op, openid }
     if (role) data.role = role // approve 时带 family/guest
+    this._busy = true
     wx.cloud.callFunction({ name: 'admin', data })
       .then(res => {
         const r = (res && res.result) || {}
@@ -69,5 +75,6 @@ Page({
         }
       })
       .catch(() => wx.showToast({ title: '调用失败', icon: 'none' }))
+      .then(() => { this._busy = false })
   },
 })

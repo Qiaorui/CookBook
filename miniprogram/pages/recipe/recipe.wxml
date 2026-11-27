@@ -1,12 +1,28 @@
 <view class="page has-bar" wx:if="{{recipe}}">
-  <!-- 封面 hero：有照片显示照片，否则渐变 + emoji。点击/长按管理封面 -->
-  <view class="cover" style="{{coverStyle}}" bindtap="onCoverTap">
-    <image wx:if="{{cover}}" class="cover-img" src="{{cover}}" mode="aspectFill" />
-    <block wx:else>
-      <text class="cover-emoji">{{emoji}}</text>
-      <text class="cover-hint">点此添加照片</text>
+  <!-- 照片区：有照片则轮播相册；无照片显示渐变+emoji。
+       人人可「＋加照片」；家人/管理员长按当前图可设封面/删除。 -->
+  <view class="cover">
+    <block wx:if="{{photos.length}}">
+      <swiper class="cover-swiper" current="{{current}}" bindchange="onSwiper"
+              circular="{{photos.length > 1}}">
+        <swiper-item wx:for="{{photoUrls}}" wx:key="*this">
+          <image class="cover-img" src="{{item}}" mode="aspectFill"
+                 data-fileid="{{item}}" bindlongpress="onPhotoLongPress" />
+        </swiper-item>
+      </swiper>
+      <!-- 封面角标：当前这张是封面时显示 -->
+      <view wx:if="{{photoUrls[current] === coverFileID}}" class="cover-badge">封面</view>
+      <!-- 页码 -->
+      <view wx:if="{{photos.length > 1}}" class="cover-count">{{current + 1}}/{{photos.length}}</view>
+      <!-- 加照片 -->
+      <view class="cover-add" catchtap="onAddPhoto">＋</view>
     </block>
-    <view wx:if="{{cover}}" class="cover-edit">换封面</view>
+    <block wx:else>
+      <view class="cover-empty" style="{{coverStyle}}" bindtap="onAddPhoto">
+        <text class="cover-emoji">{{emoji}}</text>
+        <text class="cover-hint">点此添加照片</text>
+      </view>
+    </block>
   </view>
 
   <view class="head">
