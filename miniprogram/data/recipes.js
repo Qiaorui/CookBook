@@ -6377,8 +6377,8 @@ module.exports = {
           "amount": "少量"
         },
         {
-          "name": "In\\",
-          "amount": "Out酱汁"
+          "name": "In&Out酱汁",
+          "amount": ""
         },
         {
           "name": "美乃滋",
@@ -13337,8 +13337,8 @@ module.exports = {
         "western-016"
       ]
     },
-    "In\\": {
-      "display": "In\\",
+    "In&Out酱汁": {
+      "display": "In&Out酱汁",
       "recipes": [
         "western-016"
       ]

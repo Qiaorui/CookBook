@@ -164,7 +164,11 @@ def parse_material_table(body):
         raw = raw.replace("\\hline", "").strip()
         if not raw:
             continue
+        # 保护转义的字面 &（如 In\&Out）：避免被当成列分隔符
+        PROTECT = "\x00AMP\x00"
+        raw = raw.replace("\\&", PROTECT)
         cells = [c.strip() for c in raw.split("&")]
+        cells = [c.replace(PROTECT, "&") for c in cells]
         name = clean(cells[0]) if cells else ""
         amount = clean(cells[1]) if len(cells) > 1 else ""
         if not name:
