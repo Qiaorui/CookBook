@@ -44,10 +44,36 @@
       <text class="copy" catchtap="copyMaterials">复制清单</text>
     </view>
     <view wx:if="{{!matCollapsed}}">
-      <view class="mat-row" wx:for="{{recipe.materials}}" wx:key="index">
-        <text class="mat-name">{{item.name}}</text>
-        <text class="mat-amount">{{item.amount || '—'}}</text>
-      </view>
+      <!-- 多配方：分段切换 -->
+      <scroll-view wx:if="{{multiCol}}" class="col-tabs" scroll-x>
+        <view wx:for="{{columns}}" wx:key="*this"
+              class="col-tab {{colIndex === index ? 'active' : ''}}"
+              data-idx="{{index}}" bindtap="onSwitchCol">{{item}}</view>
+      </scroll-view>
+
+      <!-- 有分组：每组独立卡片 -->
+      <block wx:if="{{hasGroups}}">
+        <view class="mat-group-card" wx:for="{{matGroups}}" wx:key="index" wx:for-item="grp">
+          <view wx:if="{{grp.group}}" class="mat-group-head">
+            <text class="mat-group-name">{{grp.group}}</text>
+            <text class="mat-group-n">{{grp.items.length}} 项</text>
+          </view>
+          <view class="mat-row" wx:for="{{grp.items}}" wx:key="index" wx:for-item="it">
+            <text class="mat-name">{{it.name}}</text>
+            <text class="mat-amount">{{it.amount || '—'}}</text>
+          </view>
+        </view>
+      </block>
+
+      <!-- 无分组：平铺 -->
+      <block wx:else>
+        <block wx:for="{{matGroups}}" wx:key="index" wx:for-item="grp">
+          <view class="mat-row" wx:for="{{grp.items}}" wx:key="index" wx:for-item="it">
+            <text class="mat-name">{{it.name}}</text>
+            <text class="mat-amount">{{it.amount || '—'}}</text>
+          </view>
+        </block>
+      </block>
     </view>
   </view>
 

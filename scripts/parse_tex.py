@@ -146,17 +146,55 @@ def parse_items(body):
     return result
 
 
+def _split_cells(raw):
+    """按未转义的 & 切单元格（保护 In\\&Out 这类字面 &）。"""
+    PROTECT = "\x00AMP\x00"
+    raw = raw.replace("\\&", PROTECT)
+    cells = [c.strip() for c in raw.split("&")]
+    return [c.replace(PROTECT, "&") for c in cells]
+
+
+def _col_count(spec):
+    """从列格式 |l||c|c| 统计列数。"""
+    inner = spec.replace("|", "").strip()
+    return len(inner)
+
+
+def _parse_multicolumn(cell):
+    """若 cell 是 \\multicolumn{n}{spec}{内容}，返回 (n, 内容)；否则 (None, None)。"""
+    m = re.match(r"\\multicolumn\s*\{\s*(\d+)\s*\}\s*\{[^{}]*\}\s*\{([^{}]*)\}", cell.strip())
+    if m:
+        return int(m.group(1)), m.group(2)
+    return None, None
+
+
 def parse_material_table(body):
-    """解析 tabular 内部 -> [{name, amount}]。跳过表头行。"""
-    # 去掉 {tabular} 后的列格式 (如 |l||c|), 以第一个 \hline 为界
+    """解析 tabular 内部。
+
+    返回 (columns, materials)：
+      columns  : 表头列名列表（不含"材料"首列），如 ['万用酥皮','甜品酥皮','传统酥皮']
+      materials: [{group, name, amounts:[...]}]，amounts 与 columns 一一对应（单列时长度1）
+    """
+    # 1) 取列格式，算列数（body 可能以 "{|l||c|c|}" 开头，也可能含完整 \begin{tabular}{...}）
+    m = re.search(r"\\begin\{tabular\}\s*\{([^}]*)\}", body)
+    if not m:
+        m = re.match(r"\s*\{([^}]*)\}", body)  # find_env 已剥掉 \begin{tabular}
+    ncols = _col_count(m.group(1)) if m else 2
+    n_amount_cols = max(1, ncols - 1)
+
+    # 2) 去掉开头的列格式 {..}、\begin{tabular} 和首个 \hline
+    body = re.sub(r"^\s*\{[^}]*\}", "", body, count=1)
+    body = re.sub(r"\\begin\{tabular\}\s*\{[^}]*\}", "", body, count=1)
     h = body.find("\\hline")
     if h != -1:
         body = body[h + len("\\hline"):]
-    # 合并单元格 \multicolumn{n}{spec}{内容} -> 只留内容（否则 spec 如 |c| 会漏进食材名）
-    body = re.sub(r"\\multicolumn\s*\{[^{}]*\}\s*\{[^{}]*\}\s*\{([^{}]*)\}", r"\1", body)
-    rows = []
-    # 先切行: 顶层 \\ (表格里没有嵌套)
+
+    columns = []
+    materials = []
+    cur_group = ""
+
     raw_rows = re.split(r"\\\\", body)
+    header_seen = False
     for raw in raw_rows:
         raw = raw.strip()
         if not raw:
@@ -164,19 +202,51 @@ def parse_material_table(body):
         raw = raw.replace("\\hline", "").strip()
         if not raw:
             continue
-        # 保护转义的字面 &（如 In\&Out）：避免被当成列分隔符
-        PROTECT = "\x00AMP\x00"
-        raw = raw.replace("\\&", PROTECT)
-        cells = [c.strip() for c in raw.split("&")]
-        cells = [c.replace(PROTECT, "&") for c in cells]
-        name = clean(cells[0]) if cells else ""
-        amount = clean(cells[1]) if len(cells) > 1 else ""
+        cells = _split_cells(raw)
+
+        # 分组标题行：单个 \multicolumn 横跨整行（如 \multicolumn{4}{|c|}{面皮}）
+        if len(cells) == 1:
+            span, content = _parse_multicolumn(cells[0])
+            if span is not None:
+                txt = clean(content)
+                if txt and txt != "材料":  # 排除可能的表头
+                    cur_group = txt
+                continue
+
+        # 表头行：首格是"材料"
+        first = clean(cells[0]) if cells else ""
+        if first in ("材料", "温度", "作用"):
+            # 收集列名（第 1..n 格）
+            if not header_seen:
+                columns = [clean(c) for c in cells[1:] if clean(c)]
+                header_seen = True
+            continue
+
+        name = first
         if not name:
             continue
-        if name in ("材料", "温度", "作用"):  # 表头
-            continue
-        rows.append({"name": name, "amount": amount})
-    return rows
+
+        # 取各用量列；某格可能是 \multicolumn{3}{|c|}{几滴}（跨列值）
+        amounts = []
+        idx = 1
+        while idx < len(cells):
+            span, content = _parse_multicolumn(cells[idx])
+            if span is not None:
+                amounts.append(clean(content))
+                idx += 1
+            else:
+                amounts.append(clean(cells[idx]))
+                idx += 1
+        # 对齐到 n_amount_cols
+        amounts = (amounts + [""] * n_amount_cols)[:n_amount_cols]
+
+        materials.append({"group": cur_group, "name": name, "amounts": amounts})
+
+    # 若没识别到表头列名，补默认
+    if not columns:
+        columns = ["份量"] if n_amount_cols == 1 else [f"配方{i+1}" for i in range(n_amount_cols)]
+
+    return columns, materials
 
 
 def parse_materials_from_text(text):
@@ -223,8 +293,9 @@ def split_sections(text):
 
 
 def parse_recipe_chunk(chunk, prefer_text_materials=False):
-    """从一段(单道菜)内容里抽 materials / steps / note。"""
+    """从一段(单道菜)内容里抽 materials / columns / steps / note。"""
     materials = []
+    columns = ["份量"]
     steps = []
     note_parts = []
 
@@ -237,7 +308,10 @@ def parse_recipe_chunk(chunk, prefer_text_materials=False):
             break
         tab, _ = find_env(body, "tabular", 0)
         if tab is not None and ("材料" in body):
-            materials.extend(parse_material_table(tab))
+            cols, mats = parse_material_table(tab)
+            materials.extend(mats)
+            if cols:
+                columns = cols
         work = work[:tb] + work[endi:]
         tb = work.find("\\begin{table}")
 
@@ -250,7 +324,11 @@ def parse_recipe_chunk(chunk, prefer_text_materials=False):
     # 若有「材料：」纯文本 (饮品)
     if prefer_text_materials or not materials:
         if re.search(r"材料[:：]", work):
-            materials = parse_materials_from_text(work) or materials
+            text_mats = parse_materials_from_text(work)
+            if text_mats:
+                # 纯文本材料：单列
+                materials = [{"group": "", "name": m["name"], "amounts": [m.get("amount", "")]} for m in text_mats]
+                columns = ["份量"]
             work = re.sub(r"材料[:：][^\n]*", "", work, count=1)
 
     # 剩余文字当 note
@@ -259,7 +337,7 @@ def parse_recipe_chunk(chunk, prefer_text_materials=False):
         note_parts.append(leftover)
 
     note = "\n".join(p for p in note_parts if p).strip()
-    return materials, steps, note
+    return materials, columns, steps, note
 
 
 def normalize_ingredient(name):
@@ -342,7 +420,7 @@ def main():
 
         prefer_text = (key == "drinks")
         for (title, sub, chunk) in secs:
-            mats, steps, note = parse_recipe_chunk(chunk, prefer_text_materials=prefer_text)
+            mats, cols, steps, note = parse_recipe_chunk(chunk, prefer_text_materials=prefer_text)
             # 过滤: 无材料且无步骤的「空壳」多半是章节标题误切, 跳过
             if not mats and not steps and not note:
                 continue
@@ -359,6 +437,7 @@ def main():
                 "name": name_t,
                 "variant": variant_t,
                 "materials": mats,
+                "columns": cols,   # 材料表列名（多配方时 >1）
                 "steps": steps,
                 "note": note,
                 "source": relpath,
@@ -396,11 +475,14 @@ def main():
         print("  %-8s %d" % (k, v))
     print("速查: %d 组" % len(references))
     print("食材索引: %d 个关键词" % len(data["ingredients"]))
-    # 数据质量提示
-    no_amt = sum(1 for r in recipes for m in r["materials"] if not m["amount"])
+    # 数据质量提示（amounts 是数组，全为空才算"用量为空"）
+    no_amt = sum(1 for r in recipes for m in r["materials"] if not any(a for a in m.get("amounts", [])))
     total_m = sum(len(r["materials"]) for r in recipes)
     print("材料条目: %d, 其中用量为空: %d (%.0f%%)" % (
         total_m, no_amt, 100.0 * no_amt / total_m if total_m else 0))
+    multi = [r["name"] for r in recipes if len(r.get("columns", [])) > 1]
+    if multi:
+        print("多列表(多配方): %d 道 -> %s" % (len(multi), ", ".join(multi)))
     no_step = [r["name"] for r in recipes if not r["steps"]]
     if no_step:
         print("无步骤的菜(%d): %s" % (len(no_step), ", ".join(no_step[:10])))

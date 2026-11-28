@@ -16,6 +16,11 @@ Page({
     emoji: '',
     canManage: false,  // 家人/管理员：可设封面、删照片
     matCollapsed: false,
+    // 材料分组 + 多配方
+    matGroups: [],     // [{ group, items:[{name, amount}] }]  组装好的分组
+    columns: ['份量'], // 配方列名
+    multiCol: false,   // 是否多配方（>1 列）
+    colIndex: 0,       // 当前选中的配方
   },
 
   onLoad(query) {
@@ -36,14 +41,42 @@ Page({
       return
     }
     const canManage = app.canUseFamily()
+    const columns = (recipe.columns && recipe.columns.length) ? recipe.columns : ['份量']
     this.setData({
       recipe,
       wished: store.isWished(recipe.id),
       coverStyle: theme.coverStyle(recipe.category),
       emoji: theme.emojiFor(recipe.name),
       canManage,
+      columns,
+      multiCol: columns.length > 1,
+      colIndex: 0,
     })
+    this.buildMatGroups(0)
     this.loadPhotos()
+  },
+
+  // 按分组 + 选定配方列，组装材料显示
+  buildMatGroups(colIndex) {
+    const recipe = this.data.recipe
+    if (!recipe) return
+    const groups = []
+    const order = []
+    const idx = {}
+    ;(recipe.materials || []).forEach(m => {
+      const g = m.group || ''
+      if (idx[g] === undefined) { idx[g] = groups.length; groups.push({ group: g, items: [] }) }
+      const amt = (m.amounts && m.amounts[colIndex] !== undefined) ? m.amounts[colIndex] : ''
+      groups[idx[g]].items.push({ name: m.name, amount: amt })
+    })
+    // 是否有任意分组（决定用「分组卡片」还是「平铺」样式）
+    const hasGroups = groups.some(g => g.group)
+    this.setData({ matGroups: groups, colIndex, hasGroups })
+  },
+
+  // 切换配方
+  onSwitchCol(e) {
+    this.buildMatGroups(e.currentTarget.dataset.idx)
   },
 
   // 拉取该菜所有照片
@@ -83,8 +116,14 @@ Page({
 
   copyMaterials() {
     const r = this.data.recipe
-    const lines = r.materials.map(m => `· ${m.name}${m.amount ? '  ' + m.amount : ''}`)
-    wx.setClipboardData({ data: `${r.name} 材料清单\n${lines.join('\n')}` })
+    const ci = this.data.colIndex || 0
+    const lines = []
+    this.data.matGroups.forEach(g => {
+      if (g.group) lines.push(`【${g.group}】`)
+      g.items.forEach(it => lines.push(`· ${it.name}${it.amount ? '  ' + it.amount : ''}`))
+    })
+    const head = this.data.multiCol ? `${r.name}（${this.data.columns[ci]}）材料清单` : `${r.name} 材料清单`
+    wx.setClipboardData({ data: `${head}\n${lines.join('\n')}` })
   },
 
   // 点封面区 -> 添加照片菜单

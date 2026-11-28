@@ -277,3 +277,69 @@
   padding-left: 48rpx;
   padding-right: 48rpx;
 }
+
+/* 多配方列切换 */
+.col-tabs {
+  white-space: nowrap;
+  margin: 6rpx 0 16rpx;
+}
+.col-tab {
+  display: inline-block;
+  padding: 12rpx 28rpx;
+  margin-right: 14rpx;
+  border-radius: var(--r-pill);
+  background: var(--card-sunken);
+  color: var(--muted);
+  font-size: 26rpx;
+}
+.col-tab.active {
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* 材料分组卡片 */
+.mat-group-card {
+  background: var(--card-sunken);
+  border-radius: var(--r-md);
+  padding: 6rpx 20rpx;
+  margin-bottom: 16rpx;
+  overflow: hidden;
+}
+.mat-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 4rpx 10rpx;
+  border-bottom: 2rpx solid var(--primary-soft);
+}
+.mat-group-name {
+  font-size: 27rpx;
+  font-weight: 700;
+  color: var(--primary);
+}
+.mat-group-name::before {
+  content: '';
+  display: inline-block;
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 3rpx;
+  background: var(--primary);
+  margin-right: 12rpx;
+  vertical-align: middle;
+}
+.mat-group-n {
+  font-size: 21rpx;
+  color: var(--faint);
+}
+/* 分组内的材料行：浅底上不用虚线，用更淡的分隔 */
+.mat-group-card .mat-row {
+  border-bottom: 1rpx solid rgba(231, 218, 201, 0.5);
+  padding: 16rpx 4rpx;
+}
+.mat-group-card .mat-row:last-child {
+  border-bottom: none;
+}
+.mat-group-card .mat-name {
+  font-size: 28rpx;
+}

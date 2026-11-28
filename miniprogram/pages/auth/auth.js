@@ -5,9 +5,7 @@ Page({
     status: 'none',   // none | pending | rejected | error
     isAdmin: false,
     openid: '',
-    // 申请表单
-    name: '',
-    note: '',
+    appliedName: '',  // 待审核时展示申请人称呼
     submitting: false,
   },
 
@@ -22,19 +20,23 @@ Page({
       return
     }
     // 云函数返回 none 表示还没申请过
+    this._name = a.name || ''  // 预填（被拒后重申请）
+    this._note = ''
     this.setData({
       status: a.status || 'none',
       isAdmin: !!a.isAdmin,
       openid: a.openid || '',
-      name: a.name || this.data.name,
+      appliedName: a.name || '',
     })
   },
 
-  onName(e) { this.setData({ name: e.detail.value }) },
-  onNote(e) { this.setData({ note: e.detail.value }) },
+  onName(e) { this._name = e.detail.value },
+  onNote(e) { this._note = e.detail.value },
 
   submitApply() {
-    const name = this.data.name.trim()
+    // 非受控输入：从实例字段读（避免 setData 回写打断中文输入法）
+    const name = (this._name || '').trim()
+    const note = (this._note || '').trim()
     if (!name) {
       wx.showToast({ title: '请填一个称呼，方便管理员认出你', icon: 'none' })
       return
@@ -42,13 +44,13 @@ Page({
     this.setData({ submitting: true })
     wx.cloud.callFunction({
       name: 'login',
-      data: { action: 'apply', name, note: this.data.note.trim() },
+      data: { action: 'apply', name, note },
     }).then((res) => {
       this.setData({ submitting: false })
       const r = (res && res.result) || {}
       if (r.status === 'pending') {
         app.globalData.auth = Object.assign({}, app.globalData.auth, { status: 'pending', name })
-        this.setData({ status: 'pending' })
+        this.setData({ status: 'pending', appliedName: name })
         wx.showToast({ title: '申请已提交', icon: 'none' })
       } else if (r.status === 'approved') {
         // 已是授权用户（如管理员）：刷新 authReady 再进，避免被 guard 回踢

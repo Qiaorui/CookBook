@@ -57,7 +57,9 @@ function buildShopping(recipes) {
         order.push(name)
       }
       const e = map[name]
-      if (m.amount && e.amounts.indexOf(m.amount) < 0) e.amounts.push(m.amount)
+      // 兼容多列：amounts 是数组；取所有非空用量去重
+      const amts = Array.isArray(m.amounts) ? m.amounts : (m.amount ? [m.amount] : [])
+      amts.forEach(a => { if (a && e.amounts.indexOf(a) < 0) e.amounts.push(a) })
       if (e.fromIds.indexOf(r.id) < 0) { e.fromIds.push(r.id); if (e.from.indexOf(r.name) < 0) e.from.push(r.name) }
     })
   })
