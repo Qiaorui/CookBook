@@ -219,12 +219,6 @@
   font-size: 26rpx;
   padding: 16rpx 0;
 }
-.src {
-  text-align: center;
-  font-size: 22rpx;
-  color: var(--faint);
-  margin-top: 20rpx;
-}
 
 /* 为底部固定栏留出空间，避免遮挡内容 */
 .page.has-bar {
@@ -241,22 +235,31 @@
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(8px);
   box-shadow: 0 -4rpx 20rpx rgba(150, 110, 70, 0.12);
-  padding: 16rpx 28rpx calc(16rpx + env(safe-area-inset-bottom));
+  padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom));
   display: flex;
   align-items: center;
-  gap: 20rpx;
+  flex-wrap: nowrap;   /* 强制单行，不竖向撑高 */
+  gap: 16rpx;
 }
-.bar-status {
-  flex: 1;
+/* 状态已并入按钮：已加入时显示主文字 + 小号"移除" */
+.bar-btn-main {
   font-size: 26rpx;
-  color: var(--success);
   font-weight: 600;
+  color: var(--success);
+  margin-right: 10rpx;
+}
+.bar-btn-sub {
+  font-size: 22rpx;
+  color: var(--muted);
 }
 .bar-btn {
   flex: 1;
+  min-width: 0;
+  white-space: nowrap;
   border-radius: var(--r-pill);
-  font-size: var(--fs-base);
-  padding: 22rpx 0;
+  font-size: 28rpx;
+  line-height: 1.4;
+  padding: 20rpx 0;
   border: none;
   transition: transform var(--dur) var(--ease);
 }
@@ -271,11 +274,6 @@
 .bar-btn.ghost {
   background: var(--card-sunken);
   color: var(--ink-2);
-}
-.bar-btn.compact {
-  flex: 0 0 auto;
-  padding-left: 48rpx;
-  padding-right: 48rpx;
 }
 
 /* 多配方列切换 */

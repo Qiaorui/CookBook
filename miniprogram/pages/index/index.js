@@ -42,10 +42,12 @@ Page({
   },
 
   onPullDownRefresh() {
-    // 下拉刷新：重拉云映射 + 重算列表
+    // 下拉刷新：真正重拉云封面映射，再重算列表
     const done = () => { this.refreshList(); this.buildRecent(); wx.stopPullDownRefresh() }
-    if (app.cloudReady) app.cloudReady.then(done).catch(done)
-    else done()
+    const photo = require('../../utils/photo.js')
+    photo.syncFromCloud()
+      .then(done)
+      .catch(done)
   },
 
   // 分类 chips（带计数）

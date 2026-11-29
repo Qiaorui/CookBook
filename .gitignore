@@ -20,3 +20,6 @@ node_modules/
 
 # ---- 小程序本地私有配置（开发者工具生成，含本机路径/个人设置）----
 miniprogram/project.private.config.json
+
+# ---- 菜品原始图片（体积大，已上传云存储；本地仅备份，不进 git）----
+pictures/

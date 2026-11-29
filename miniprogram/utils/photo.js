@@ -131,9 +131,15 @@ function _normalizeDoc(d) {
   if (photos.length === 0 && d.fileID) {
     photos = [{ fileID: d.fileID, by: '', createdAt: d.updateTime || 0 }]
   }
-  // 封面：有 coverFileID 且它还在照片里就用它；否则退回第一张
-  let cover = d.coverFileID && photos.some(p => p.fileID === d.coverFileID) ? d.coverFileID : ''
-  if (!cover && photos.length) cover = photos[photos.length - 1].fileID
+  // 封面：优先用 coverFileID（只要它是有效 cloud:// 路径就采用，不强求在 photos 里，
+  // 以免手填/导入的记录 photos 缺失或与 coverFileID 不完全一致时被判空）；
+  // 没有 coverFileID 时退回最后一张 photo。
+  let cover = ''
+  if (d.coverFileID && typeof d.coverFileID === 'string') {
+    cover = d.coverFileID
+  } else if (photos.length) {
+    cover = photos[photos.length - 1].fileID
+  }
   return { photos, coverFileID: cover }
 }
 
@@ -226,17 +232,19 @@ async function syncFromCloud() {
   try {
     const coll = wx.cloud.database().collection(COLLECTION)
     const map = {}
-    const PAGE = 100
+    // 重要：小程序客户端 limit 上限是 20（不是 100），否则会被静默截断成 20 导致漏数据
+    const PAGE = 20
     let skip = 0
     for (;;) {
       const res = await coll.skip(skip).limit(PAGE).get()
-      ;(res.data || []).forEach(d => {
+      const batch = res.data || []
+      batch.forEach(d => {
         const norm = _normalizeDoc(d)
         if (d._id && norm.coverFileID) map[d._id] = norm.coverFileID
       })
-      if ((res.data || []).length < PAGE) break
+      if (batch.length < PAGE) break // 最后一页
       skip += PAGE
-      if (skip > 5000) break
+      if (skip > 5000) break // 安全阀
     }
     wx.setStorageSync(KEY, map) // 整表覆盖 = 云端为准
   } catch (e) {

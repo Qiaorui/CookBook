@@ -265,13 +265,20 @@ async function listOpenParties() {
       .limit(20)
       .get()
     const tables = (res.data || []).map(t => ({ id: t._id, name: t.name, type: 'party', createdAt: t.createdAt }))
-    // 取每桌菜品数（一次查所有进行中局的 items 再本地计数）
+    // 取每桌菜品数（分页统计，客户端 limit 上限 20）
     const counts = {}
     try {
       const ids = tables.map(t => t.id)
       if (ids.length) {
-        const r = await _col(ITEMS_COL).where({ tableId: _cmd().in(ids) }).limit(100).get()
-        ;(r.data || []).forEach(d => { counts[d.tableId] = (counts[d.tableId] || 0) + 1 })
+        let skip = 0
+        for (;;) {
+          const r = await _col(ITEMS_COL).where({ tableId: _cmd().in(ids) }).skip(skip).limit(20).get()
+          const batch = r.data || []
+          batch.forEach(d => { counts[d.tableId] = (counts[d.tableId] || 0) + 1 })
+          if (batch.length < 20) break
+          skip += 20
+          if (skip > 2000) break
+        }
       }
     } catch (e) { /* 计数失败不影响列表 */ }
     tables.forEach(t => { t.count = counts[t.id] || 0 })
@@ -300,13 +307,23 @@ async function listArchivedParties(scope) {
   if (!cloud.enabled()) return []
   try {
     const me = myOpenid()
-    let coll = _col(TABLES_COL).where({ type: 'party', status: 'archived' })
-    if (scope === 'mine') {
-      if (!me) return []
-      coll = _col(TABLES_COL).where({ type: 'party', status: 'archived', participants: _cmd().elemMatch(_cmd().eq(me)) })
+    if (scope === 'mine' && !me) return []
+    const all = []
+    let skip = 0
+    const PAGE = 20 // 客户端 limit 上限 20
+    for (;;) {
+      let q = _col(TABLES_COL).where({ type: 'party', status: 'archived' })
+      if (scope === 'mine') {
+        q = _col(TABLES_COL).where({ type: 'party', status: 'archived', participants: _cmd().elemMatch(_cmd().eq(me)) })
+      }
+      const res = await q.orderBy('createdAt', 'desc').skip(skip).limit(PAGE).get()
+      const batch = res.data || []
+      all.push.apply(all, batch)
+      if (batch.length < PAGE) break
+      skip += PAGE
+      if (skip > 2000) break
     }
-    const res = await coll.orderBy('createdAt', 'desc').limit(50).get()
-    return (res.data || []).map(t => ({ id: t._id, name: t.name, createdAt: t.createdAt, archivedAt: t.archivedAt }))
+    return all.map(t => ({ id: t._id, name: t.name, createdAt: t.createdAt, archivedAt: t.archivedAt }))
   } catch (e) {
     console.error('[tables] 拉历史失败:', e)
     return []
@@ -320,7 +337,7 @@ async function getTableItems(tableId) {
   try {
     const ids = []
     let skip = 0
-    const PAGE = 100
+    const PAGE = 20 // 客户端 limit 上限 20
     for (;;) {
       const res = await _col(ITEMS_COL)
         .where({ tableId })
@@ -367,8 +384,14 @@ async function removeItem(recipeId) {
   _removeCache(cur.id, recipeId)
   if (!cloud.enabled() || cur.local) return
   try {
-    const res = await _col(ITEMS_COL).where({ tableId: cur.id, recipeId }).limit(100).get()
-    await Promise.all((res.data || []).map(d => _col(ITEMS_COL).doc(d._id).remove().catch(() => {})))
+    // 正常每道菜只 1 条，但为稳妥循环删（客户端 limit 上限 20）
+    for (;;) {
+      const res = await _col(ITEMS_COL).where({ tableId: cur.id, recipeId }).limit(20).get()
+      const batch = res.data || []
+      if (batch.length === 0) break
+      await Promise.all(batch.map(d => _col(ITEMS_COL).doc(d._id).remove().catch(() => {})))
+      if (batch.length < 20) break
+    }
   } catch (e) {
     console.error('[tables] 删菜上云失败:', e)
   }
@@ -380,10 +403,14 @@ async function clearTable() {
   _setItems(cur.id, [])
   if (!cloud.enabled() || cur.local) return
   try {
-    const res = await _col(ITEMS_COL).where({ tableId: cur.id }).limit(100).get()
-    await Promise.all((res.data || []).map(d => _col(ITEMS_COL).doc(d._id).remove().catch(() => {})))
-    // 若超过 100 条，递归再清一次
-    if ((res.data || []).length === 100) return clearTable()
+    // 客户端 limit 上限 20：循环删到空（每次取 20 删除）
+    for (;;) {
+      const res = await _col(ITEMS_COL).where({ tableId: cur.id }).limit(20).get()
+      const batch = res.data || []
+      if (batch.length === 0) break
+      await Promise.all(batch.map(d => _col(ITEMS_COL).doc(d._id).remove().catch(() => {})))
+      if (batch.length < 20) break
+    }
   } catch (e) {
     console.error('[tables] 清空上云失败:', e)
   }
@@ -398,7 +425,7 @@ async function pullCurrent() {
   try {
     const ids = []
     let skip = 0
-    const PAGE = 100
+    const PAGE = 20 // 客户端 limit 上限 20
     for (;;) {
       const res = await _col(ITEMS_COL)
         .where({ tableId: cur.id })

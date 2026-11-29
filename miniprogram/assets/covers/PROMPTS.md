@@ -1,146 +1,1862 @@
-# 手绘封面 · 出图提示词
-> 由 `scripts/gen_prompts.py` 生成。样式统一为：手绘食物插画、暖色、白底、方形。
-> 出图后按 **id 命名**（如 `asia-001.png`）放进本目录，跑 `./sync.sh` 生效。
+# 手绘成品图 · 逐菜出图提示词
+
+> 由 `scripts/gen_prompts.py` 生成。每道菜一个 block，整段复制到 ChatGPT 即可。
+> 出图后按 **id 命名**（如 `asia-001.png`）放进 `miniprogram/assets/covers/`，跑 `./sync.sh` 生效。
 > 建议单张压到 <30KB（WebP 300×300）。
 
-## 通用负向提示词
+## ⚠️ 使用建议（重要，先看）
+
+1. **在同一个对话里连续出图**：先发第一道菜，定下画风；之后每道都加一句「保持和上一张完全相同的画风/线条/配色/背景」。
+2. **先试 5-10 张**，确认风格稳定、食物形态对，再批量出剩下的。
+3. **画风锚定语**（每张都可带上）：
 
 ```
-realistic photo, text, letters, watermark, signature, logo, frame, messy background
+手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
 ```
+
+4. **负向**（如模型支持）：
+
+```
+写实照片、文字、水印、签名、logo、边框、杂乱背景、多个菜品、人物、餐具广告感
+```
+
+---
 
 ## 逐菜提示词
 
-| id | 菜名 | 提示词 |
-|---|---|---|
-| `asia-001` | 红烧肉/排骨（传统做法） | 红烧肉, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-002` | 红烧肉/排骨（创新做法） | 红烧肉, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-003` | 东坡肉 | 东坡肉, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-004` | 糖醋里脊 | 糖醋里脊, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-005` | 日式牛肉盖饭 | 日式牛肉盖饭, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-006` | 日式炸鸡 | 日式炸鸡, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-007` | 栗子鸡 | 栗子鸡, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-008` | 炒胡萝卜土豆丝 | 炒胡萝卜土豆丝, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-009` | 香蒜孜然猪肉 | 香蒜孜然猪肉, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-010` | 小鸡炖蘑菇 | 小鸡炖蘑菇, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-011` | 微波炉烤茄子 | 微波炉烤茄子, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-012` | 清蒸鲈鱼 | 清蒸鲈鱼, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-013` | 韭菜炒鱿鱼 | 韭菜炒鱿鱼, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-014` | 椒盐炸虾 | 椒盐炸虾, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-015` | 西红柿土豆炖牛腩 | 西红柿土豆炖牛腩, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-016` | 煎豆腐 | 煎豆腐, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-017` | 烤鱿鱼 | 烤鱿鱼, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-018` | 鸡肉咖喱饭 | 鸡肉咖喱饭, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-019` | 烤花菜 | 烤花菜, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-020` | 烤鸡腿 | 烤鸡腿, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-021` | 麻婆豆腐 | 麻婆豆腐, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-022` | 拔丝系列 | 拔丝系列, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-023` | 地三鲜 | 地三鲜, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-024` | 辣子鸡 | 辣子鸡, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-025` | 菠萝炒饭 | 菠萝炒饭, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-026` | 蛋炒饭 | 蛋炒饭, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-027` | 黄金炒饭 | 黄金炒饭, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-028` | 葱油饼 | 葱油饼, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-029` | 排骨糯米饭（待修正） | 排骨糯米饭（待修正）, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-030` | 盐焗鸡 | 盐焗鸡, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-031` | 新疆大盘鸡 | 新疆大盘鸡, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-032` | 担担面 | 担担面, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-033` | 虾仁滑蛋 | 虾仁滑蛋, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-034` | 爆炒蛏子 | 爆炒蛏子, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-035` | 白斩鸡 | 白斩鸡, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-036` | 炸小酥肉 | 炸小酥肉, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-037` | 手擀面 | 手擀面, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-038` | 面筋 | 面筋, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-039` | 酒蒸蛤蜊 | 酒蒸蛤蜊, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-040` | 椒盐龙头鱼 | 椒盐龙头鱼, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-041` | 蒸生蚝 | 蒸生蚝, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-042` | 口蘑鸡块 | 口蘑鸡块, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-043` | 酸菜排骨 | 酸菜排骨, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-044` | 锅包肉 | 锅包肉, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-045` | 菠菜鸡蛋汤 | 菠菜鸡蛋汤, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-046` | 蹄花汤 | 蹄花汤, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-047` | 蚂蚁上树 | 蚂蚁上树, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-048` | 老虎菜 | 老虎菜, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-049` | 蒜炒空心菜 | 蒜炒空心菜, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-050` | 姜汁瓜仁 | 姜汁瓜仁, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-051` | 泉水牛肉 | 泉水牛肉, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-052` | 红烧牛肉 | 红烧牛肉, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-053` | 清炖萝卜牛肉 | 清炖萝卜牛肉, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-054` | 番茄牛肉 | 番茄牛肉, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-055` | 广式萝卜牛腩煲（老饭骨版） | 广式萝卜牛腩煲, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-056` | 广式萝卜牛腩煲（简单版） | 广式萝卜牛腩煲, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-057` | 清蒸螃蟹 | 清蒸螃蟹, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-058` | 卤肉饭 | 卤肉饭, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-059` | 炸酱 | 炸酱, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-060` | 酱爆肉丁 | 酱爆肉丁, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-061` | 佛跳墙（金汤版） | 佛跳墙, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `asia-062` | 台式卤料 | 台式卤料, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `western-001` | 油炸小鱿鱼 | 油炸小鱿鱼, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `western-002` | 蒜烤面包 | 蒜烤面包, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `western-003` | 土豆鸡蛋饼 | 土豆鸡蛋饼, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `western-004` | 猪排配酸甜灯笼椒 | 猪排配酸甜灯笼椒, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `western-005` | 烤肋排 | 烤肋排, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `western-006` | 柠檬茴香百里香盐焗鱼 | 柠檬茴香百里香盐焗鱼, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `western-007` | 虾仁意面 | 虾仁意面, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `western-008` | 土豆泥 | 土豆泥, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `western-009` | 法式南瓜奶油浓汤 | 法式南瓜奶油浓汤, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `western-010` | 蜂蜜鸡胸肉 | 蜂蜜鸡胸肉, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `western-011` | 北非蛋 | 北非蛋, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `western-012` | 意式海鲜汤 | 意式海鲜汤, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `western-013` | 西班牙煎章鱼配土豆泥 | 西班牙煎章鱼配土豆泥, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `western-014` | Paella（海鲜饭） | Paella（海鲜饭）, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `western-015` | 匈牙利炖肉(Goulash) | 匈牙利炖肉(Goulash), hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `western-016` | 汉堡搭配 | 汉堡搭配, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `western-017` | 加利西亚章鱼（Pulpo a la Gallega） | 加利西亚章鱼（Pulpo a la Gallega）, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `western-018` | 勇敢的土豆（Patatas Bravas） | 勇敢的土豆（Patatas Bravas）, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `western-019` | 蒜香油浸虾 | 蒜香油浸虾, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `western-020` | 意大利肉丸 | 意大利肉丸, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `western-021` | 米兰小牛膝烩饭 | 米兰小牛膝烩饭, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-001` | 法式千层酥皮 | 法式千层酥皮, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-002` | 戚风蛋糕 | 戚风蛋糕, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-003` | 肉桂卷 | 肉桂卷, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-004` | Panna Cotta | Panna Cotta, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-005` | 提拉米苏 | 提拉米苏, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-006` | 翻转苹果塔 | 翻转苹果塔, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-007` | 蛋挞 | 蛋挞, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-008` | 蛋黄油酥饼干 | 蛋黄油酥饼干, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-009` | 曲奇饼干 | 曲奇饼干, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-010` | 山药紫薯卷 | 山药紫薯卷, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-011` | 长崎蛋糕(待修正) | 长崎蛋糕(待修正), hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-012` | 红丝绒 | 红丝绒, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-013` | 抹茶戚风慕斯 | 抹茶戚风慕斯, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-014` | 芒果流心慕斯 | 芒果流心慕斯, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-015` | 芋圆烧仙草 | 芋圆烧仙草, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-016` | Pancake | Pancake, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-017` | 冰糖葫芦 | 冰糖葫芦, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-018` | 红糖煎苹果 | 红糖煎苹果, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-019` | 覆盆子奶酪蛋糕 | 覆盆子奶酪蛋糕, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-020` | 栗子慕斯 | 栗子慕斯, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-021` | 苹果干 | 苹果干, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-022` | 栗子蒙布朗 | 栗子蒙布朗, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-023` | 轻奶酪蛋糕 | 轻奶酪蛋糕, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-024` | 重奶酪蛋糕 | 重奶酪蛋糕, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-025` | 酸奶油 | 酸奶油, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-026` | 菠萝包 | 菠萝包, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-027` | 枣糕 | 枣糕, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-028` | 青柠戚风 | 青柠戚风, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-029` | 纽约青柠奶酪蛋糕 | 纽约青柠奶酪蛋糕, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-030` | 青柠芝士慕斯 | 青柠芝士慕斯, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-031` | 青柠慕斯 | 青柠慕斯, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-032` | 半熟蜂蜜蛋糕 | 半熟蜂蜜蛋糕, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-033` | 佛卡夏面包 | 佛卡夏面包, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-034` | 披萨 | 披萨, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-035` | 法棍 | 法棍, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-036` | 奶香馒头 | 奶香馒头, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-037` | 舒芙蕾 | 舒芙蕾, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-038` | 千层蛋糕 | 千层蛋糕, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-039` | 贝果 | 贝果, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-040` | Sorbete de Limon al cava | Sorbete de Limon al cava, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-041` | Flan | Flan, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-042` | Crema Catalana | Crema Catalana, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-043` | 顺德炸牛奶 | 顺德炸牛奶, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `baking-044` | 玉米杏仁柠檬蛋糕 Amalfi Lemon Cake | 玉米杏仁柠檬蛋糕 Amalfi Lemon Cake, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `drinks-001` | 圣诞热红酒 | 圣诞热红酒, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `drinks-002` | Pimm's | Pimm's, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `drinks-003` | Sangria | Sangria, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
-| `drinks-004` | Mojito | Mojito, hand-drawn food illustration, warm flat colors, soft watercolor texture, clean white background, centered top-down or 3/4 view, no text, no watermark, square 1:1, cozy home-cooking vibe |
+### `asia-001` 红烧肉/排骨（传统做法）
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：五花肉/排骨、糖、盐、酱油、黄酒、大葱
+
+**工艺要点**：整块肉冷水下锅加两勺黄酒焯水，去腥去血沫，方便定型。想要皮脆的话，也可改用炸的方…；焯好后取出用热水洗干净，切块备用。不可用凉水，会导致肉收缩回生，导致烹调时间变长…；中小火倒少油入锅，倒适量冰糖(最少4快)炒糖色。推荐用水油炒法，冒小泡后即可倒入…
+
+**▶ 复制这段**：
+
+```
+红烧肉，红亮/深褐的酱色，油润有光泽，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-002` 红烧肉/排骨（创新做法）
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：五花肉/排骨、小萝卜、橘子皮/柚子皮、糖、盐、酱油
+
+**工艺要点**：肉用葱姜加水泡一晚，去血去腥增香。第二天用清水洗干净放干备用。；肉切块， 小萝卜洗净去根拍裂（不用变形）。；炼葱油
+
+**▶ 复制这段**：
+
+```
+红烧肉，红亮/深褐的酱色，油润有光泽，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-003` 东坡肉
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：五花肉、冰糖、酱油、黄酒、生姜、小葱
+
+**工艺要点**：整块肉冷水下锅加两勺黄酒焯水，去腥去血沫，方便定型。想要皮脆的话，也可改用炸的方…；焯好后取出，用刀刮除皮上的杂质，用热水洗干净，切5厘米方块备用。不可用凉水，会导…；准备一个砂锅，用竹箅子垫底，葱切段垫满锅底，再铺一层姜。五花肉肉皮朝下，挤满。空…
+
+**▶ 复制这段**：
+
+```
+东坡肉，红亮/深褐的酱色，油润有光泽，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-004` 糖醋里脊
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：猪里脊、糖、盐、胡椒粉、料酒、淀粉
+
+**工艺要点**：猪里脊肉切条，加入半勺白胡椒粉，一勺盐和一勺黄酒腌制15到20分钟。；葱姜蒜切末，大约每个约一个大拇指平面的量。；准备糖醋汁。糖醋汁的调法有多种，网上传的比较多是
+ 1勺料酒，2勺生抽，3勺糖，…
+
+**▶ 复制这段**：
+
+```
+糖醋里脊，红亮/深褐的酱色，油润有光泽，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-005` 日式牛肉盖饭
+
+**成品视觉**：米饭颗粒分明/盛在盘或锅中，配菜色彩丰富
+
+**关键材料**：牛五花肉、洋葱、姜、酱油、味醂、清酒
+
+**工艺要点**：牛肉切片，洋葱切片。；锅烧热下油，将洋葱煸炒出香味后盛出备用。锅内留底油。；下生姜煸香后，倒入适量水。
+
+**▶ 复制这段**：
+
+```
+日式牛肉盖饭，米饭颗粒分明/盛在盘或锅中，配菜色彩丰富，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-006` 日式炸鸡
+
+**成品视觉**：金黄酥脆外壳，酥脆质感
+
+**关键材料**：鸡腿肉、鸡蛋、淀粉、酱油、味醂、清酒
+
+**工艺要点**：鸡肉切块，约5厘米即可。生姜切末，蒜切末。；把酱油，味醂，醋，盐，糖，姜末和蒜末混合成腌酱。；将鸡肉放入腌酱中腌制30到60分钟。
+
+**▶ 复制这段**：
+
+```
+日式炸鸡，金黄酥脆外壳，酥脆质感，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-007` 栗子鸡
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：鸡肉、栗子、葱、姜、蒜、盐
+
+**工艺要点**：鸡肉切块，约5厘米即可。葱切段，姜切片。；热锅冷油中火，下葱姜蒜炒香。；下鸡肉翻炒至变色均匀，加入黄酒，酱油，老抽，盐和糖炒至鸡肉均匀上色。
+
+**▶ 复制这段**：
+
+```
+栗子鸡，红亮/深褐的酱色，油润有光泽，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-008` 炒胡萝卜土豆丝
+
+**成品视觉**：面条盘绕，浇头/汤汁在上，点缀葱花/青菜
+
+**关键材料**：胡萝卜、土豆、葱、蒜、盐、花椒粉
+
+**工艺要点**：胡萝卜切丝，土豆切丝并泡水里去除淀粉，葱切段，蒜切片，辣椒剪段。；土豆滤干水备用。；热锅热油中火，下葱，蒜，辣椒炒香。
+
+**▶ 复制这段**：
+
+```
+炒胡萝卜土豆丝，面条盘绕，浇头/汤汁在上，点缀葱花/青菜，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-009` 香蒜孜然猪肉
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：带脂肪的猪肉、洋葱、牛奶、蒜、盐、花椒粉
+
+**工艺要点**：猪肉切块或切挑，一指宽。；将猪肉用盐，酱油，料酒，洋葱，牛奶，黑椒粉进行腌制。；热锅热油中火，下蒜炒至变色盛出备用。
+
+**▶ 复制这段**：
+
+```
+香蒜孜然猪肉，红亮/深褐的酱色，油润有光泽，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-010` 小鸡炖蘑菇
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：鸡、香菇、姜、葱、糖、盐
+
+**工艺要点**：鸡肉切块，姜切片，葱切段，香菇放水里泡开。；鸡肉冷水焯水，锅里放葱姜。焯后捞出控水备用。；热锅热油，油少一点，加盐煸炒鸡肉出美拉德反应，盛出备用。
+
+**▶ 复制这段**：
+
+```
+小鸡炖蘑菇，红亮/深褐的酱色，油润有光泽，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-011` 微波炉烤茄子
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：茄子、蒜、葱、酱油、蒸鱼豉油、辣椒酱
+
+**工艺要点**：茄子洗干净，蒜切末，葱切葱花。；取一碗调酱汁：倒入四勺酱油（取决于咸度，自调），两勺蒸豆豉油，一勺辣椒酱（可用老…；茄子整颗放入微波炉，高火6分钟。根据大小可以缩短。
+
+**▶ 复制这段**：
+
+```
+微波炉烤茄子，红亮/深褐的酱色，油润有光泽，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-012` 清蒸鲈鱼
+
+**成品视觉**：本色清淡，表面有汤汁与葱姜点缀
+
+**关键材料**：鲈鱼、大葱、姜、红椒、蒸鱼豉油、酱油
+
+**工艺要点**：取一指段大葱切丝，一指段姜切丝，红椒切丝，泡水里使其支棱。；将鱼处理干净，去鳞去内脏洗净后用厨房纸吸干。在鱼身两侧划三刀，背半开，抹上盐，将…；准备蒸锅，水开后，在蒸盘放入几片生姜和葱段垫底，这样可以使鱼身不挨着蒸盆，使蒸汽…
+
+**▶ 复制这段**：
+
+```
+清蒸鲈鱼，本色清淡，表面有汤汁与葱姜点缀，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-013` 韭菜炒鱿鱼
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：鱿鱼、韭菜、大蒜、生姜、料酒、酱油
+
+**工艺要点**：处理鱿鱼。去掉最外层黑皮，内脏，取软骨，牙齿和吸盘里的锯齿。洗净后鱿鱼身对半切开…；韭菜洗净切4cm段，姜切片，大蒜拍扁。；烧一锅沸水，快速放入鱿鱼焯水，打卷（3-7秒）即盛出备用。如果用的是墨鱼，它腥味…
+
+**▶ 复制这段**：
+
+```
+韭菜炒鱿鱼，红亮/深褐的酱色，油润有光泽，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-014` 椒盐炸虾
+
+**成品视觉**：金黄酥脆外壳，酥脆质感
+
+**关键材料**：虾、鸡蛋、面包糠、生姜、料酒、椒盐
+
+**工艺要点**：虾去壳挑虾线留虾尾洗净，加微量盐洗去外层黏膜。洗净后控干水分备用。；准备容器，取生姜挤出少许汁，加上料酒，椒盐，加入虾仁进行腌制。；根据口感可以选择想要的炸法：
+
+**▶ 复制这段**：
+
+```
+椒盐炸虾，金黄酥脆外壳，酥脆质感，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-015` 西红柿土豆炖牛腩
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：牛腩、西红柿、土豆、胡萝卜、洋葱、大葱
+
+**工艺要点**：牛腩切块放水里30分钟以上，泡出血水后洗净备用。；土豆，胡萝卜去皮切滚刀块，西红柿去皮切块，姜切片，洋葱切片，大葱切段。；准备一口砂锅或煮锅，牛腩冷水下锅加入生姜，料酒后大火煮开，期间撇去浮沫。煮开后用…
+
+**▶ 复制这段**：
+
+```
+西红柿土豆炖牛腩，红亮/深褐的酱色，油润有光泽，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-016` 煎豆腐
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：豆腐、鸡蛋、蒜、小葱、盐、糖
+
+**工艺要点**：豆腐切厚块，小葱切葱花，蒜切末。；准备酱汁：一勺蒜末，一勺酱油，一勺蚝油，一勺糖，1/4勺盐，一勺淀粉，加入适量饮…；准备两个碗，鸡蛋打散倒入碗里拌匀，另一个碗里放入淀粉。
+
+**▶ 复制这段**：
+
+```
+煎豆腐，红亮/深褐的酱色，油润有光泽，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-017` 烤鱿鱼
+
+**成品视觉**：面条盘绕，浇头/汤汁在上，点缀葱花/青菜
+
+**关键材料**：鱿鱼、生抽、蚝油、盐、糖、料酒
+
+**工艺要点**：鱿鱼处理完，洗净后吸干水分。；将所有配料都混成酱汁。；烤箱220度预热5分钟，不需要完全到达220度。
+
+**▶ 复制这段**：
+
+```
+烤鱿鱼，面条盘绕，浇头/汤汁在上，点缀葱花/青菜，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-018` 鸡肉咖喱饭
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：鸡腿肉、咖喱块、土豆、洋葱、胡萝卜、西兰花
+
+**工艺要点**：鸡腿肉切块，葱切段拍裂，姜切段拍裂。将鸡腿肉和葱姜加上少量料酒，盐和淀粉抓均。腌…；土豆去皮切块并过水（去掉淀粉），胡萝卜去皮切块，洋葱切丝，西兰花扳开备用；热锅热油小火，下土豆和胡萝卜，炒至开始上色时，下洋葱丝。出香味后呈出。
+
+**▶ 复制这段**：
+
+```
+鸡肉咖喱饭，红亮/深褐的酱色，油润有光泽，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-019` 烤花菜
+
+**成品视觉**：面条盘绕，浇头/汤汁在上，点缀葱花/青菜
+
+**关键材料**：花菜、盐、花椒粉、辣椒粉、孜然、油
+
+**工艺要点**：将除了花菜以外的材料混合均匀；花菜蘸上婚后和的材料，放置烤盘中；烤箱预热5分钟，200度烤15分钟，表面起梅拉德反应即可关闭
+
+**▶ 复制这段**：
+
+```
+烤花菜，面条盘绕，浇头/汤汁在上，点缀葱花/青菜，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-020` 烤鸡腿
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：鸡腿、盐、料酒、酱油、花椒粉、胡椒粉
+
+**工艺要点**：鸡腿需要切几刀，清洗并放掉血水后，用厨房纸擦干；材料混合，鸡腿腌制2小时；鸡腿抹上油放置烤盘上，若鸡腿油脂丰富，可以不用放油
+
+**▶ 复制这段**：
+
+```
+烤鸡腿，红亮/深褐的酱色，油润有光泽，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-021` 麻婆豆腐
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：卤水豆腐/嫩豆腐、青蒜苗、牛肉、郫县豆瓣、豆豉、辣椒粉
+
+**工艺要点**：准备材料：牛肉切末，豆豉剁碎，蒜苗切菱形，豆腐切成麻将大小的方块；豆腐飞水：一锅热水微沸后倒入些许盐，轻动作放入豆腐，中小火两分钟后滤水备用。；热锅热油中火，煸炒牛肉末，炒酥至梅拉德反应后捞出备用
+
+**▶ 复制这段**：
+
+```
+麻婆豆腐，红亮/深褐的酱色，油润有光泽，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-022` 拔丝系列
+
+**成品视觉**：面条盘绕，浇头/汤汁在上，点缀葱花/青菜
+
+**关键材料**：苹果/香蕉/红薯、淀粉、清水、绵白糖、白醋
+
+**工艺要点**：将主食材去皮去核后切块。若食材本身难熟，比如红薯，可以先煮再炸。不需煮透；食材加淀粉抹均匀；热锅多热油，六成热时将主食材入锅炸至金黄色，捞出控油
+
+**▶ 复制这段**：
+
+```
+拔丝系列，面条盘绕，浇头/汤汁在上，点缀葱花/青菜，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-023` 地三鲜
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：茄子、土豆、青椒、生姜、大葱、大蒜
+
+**工艺要点**：茄子洗净带皮切滚刀块，土豆去皮切滚刀块，青椒去籽切片。；葱姜切粒，蒜单独切粒。蒜分两半，一半与葱姜混合，一半留至上菜前使用。；热锅冷油下土豆煎至内部透明，表面金黄后出锅备用
+
+**▶ 复制这段**：
+
+```
+地三鲜，红亮/深褐的酱色，油润有光泽，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-024` 辣子鸡
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：鸡腿肉、盐、酱油、糖、干辣椒、胡椒粉
+
+**工艺要点**：干辣椒剪段，葱切段，蒜切片；鸡腿肉去骨，切花刀后切成球块；对鸡腿进行腌制：先加入胡椒粉，料酒，一小勺盐和少量酱油（提色）抓均。然后加入淀粉…
+
+**▶ 复制这段**：
+
+```
+辣子鸡，红亮/深褐的酱色，油润有光泽，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-025` 菠萝炒饭
+
+**成品视觉**：米饭颗粒分明/盛在盘或锅中，配菜色彩丰富
+
+**关键材料**：剩米饭、菠萝、胡萝卜、青豆、腊肠、鸡蛋
+
+**工艺要点**：菠萝肉取出切丁，胡萝卜和腊肠切丁；鸡蛋加少许盐，微量胡椒和料酒打匀。；热锅无油小火，下腊肠炒至出油后倒入胡萝卜翻炒至快熟后，倒入青豆炒熟后出锅备用
+
+**▶ 复制这段**：
+
+```
+菠萝炒饭，米饭颗粒分明/盛在盘或锅中，配菜色彩丰富，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-026` 蛋炒饭
+
+**成品视觉**：米饭颗粒分明/盛在盘或锅中，配菜色彩丰富
+
+**关键材料**：剩米饭、胡萝卜、青豆、腊肠、鸡蛋、小葱
+
+**工艺要点**：胡萝卜和腊肠切丁，小葱切葱花，；鸡蛋加少许盐和料酒打匀。；热锅热油，下鸡蛋快速翻炒至成型即可出锅备用
+
+**▶ 复制这段**：
+
+```
+蛋炒饭，米饭颗粒分明/盛在盘或锅中，配菜色彩丰富，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-027` 黄金炒饭
+
+**成品视觉**：米饭颗粒分明/盛在盘或锅中，配菜色彩丰富
+
+**关键材料**：剩米饭、胡萝卜、青豆、鸡蛋、盐
+
+**工艺要点**：胡萝切丁，鸡蛋蛋黄蛋白分离。；蛋黄与米饭混合均匀；热锅热水，将青豆，胡萝卜丁焯水后滤水备用
+
+**▶ 复制这段**：
+
+```
+黄金炒饭，米饭颗粒分明/盛在盘或锅中，配菜色彩丰富，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-028` 葱油饼
+
+**成品视觉**：面条盘绕，浇头/汤汁在上，点缀葱花/青菜
+
+**关键材料**：中筋面粉、沸水、常温水、油、面粉、葱
+
+**工艺要点**：葱切末沥干，最好能晒一会，尽可能减少水分。；面粉过筛，将面粉和水，揉成面团，揉至三光不回弹，放置醒面。；将油烧热，倒进额外准备的面粉中，搅拌均匀成油酥。
+
+**▶ 复制这段**：
+
+```
+葱油饼，面条盘绕，浇头/汤汁在上，点缀葱花/青菜，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-029` 排骨糯米饭（待修正）
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：糯米、排骨、冬笋、青豆、酱油、盐
+
+**工艺要点**：糯米提前洗净待用；佐料都提前烹饪，比如排骨可以用红烧排骨的方式先做。同时确保味道调整完毕；准备一口锅，倒糯米和佐料，加水至水平线。
+
+**▶ 复制这段**：
+
+```
+排骨糯米饭（待修正），红亮/深褐的酱色，油润有光泽，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-030` 盐焗鸡
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：鸡、生姜、盐、水、料酒、葱
+
+**工艺要点**：整只鸡洗干净，内外抹盐。内部置入生姜；放入电饭煲焖煮。不需要加水或盐；时间到后打开，确认鸡都熟的差不多了，倒入半碗水+酒。两次
+
+**▶ 复制这段**：
+
+```
+盐焗鸡，红亮/深褐的酱色，油润有光泽，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-031` 新疆大盘鸡
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：鸡、土豆、洋葱、青椒、干红辣椒、花椒
+
+**工艺要点**：鸡肉切块，土豆削皮滚刀块，青椒切块，洋葱切块；锅里烧水，水开之后放2片姜，料酒，2粒花椒。下鸡肉焯水，1分钟后捞出；热锅热油小火，下花椒、八角、干红辣椒，炸香
+
+**▶ 复制这段**：
+
+```
+新疆大盘鸡，红亮/深褐的酱色，油润有光泽，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-032` 担担面
+
+**成品视觉**：面条盘绕，浇头/汤汁在上，点缀葱花/青菜
+
+**关键材料**：猪肉、新鲜面条、宜宾芽菜、姜、花椒、料酒
+
+**工艺要点**：猪肉洗净，擦干水份，剁成肉糜，加盐、姜碎拌匀腌15钟左右；热锅热油小火，下姜片爆香后捞出姜片。下猪肉炒散；猪肉炒至变色后，沿锅边倒入料酒
+
+**▶ 复制这段**：
+
+```
+担担面，面条盘绕，浇头/汤汁在上，点缀葱花/青菜，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-033` 虾仁滑蛋
+
+**成品视觉**：面条盘绕，浇头/汤汁在上，点缀葱花/青菜
+
+**关键材料**：虾仁、鸡蛋、小葱、料酒、蛋白、淀粉
+
+**工艺要点**：虾去壳去线，削去表面红皮去腥后。虾仁用少许盐混合均匀放置5分钟,然后将盐洗去（用…；擦干的虾仁加盐、料酒、胡椒粉，蛋白搅拌均匀后，再下玉米淀粉拌匀腌制片刻；鸡蛋打散加入调味料（盐1/2小勺、白胡椒粉少许）混合均匀，香葱切成葱花，水淀粉搅…
+
+**▶ 复制这段**：
+
+```
+虾仁滑蛋，面条盘绕，浇头/汤汁在上，点缀葱花/青菜，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-034` 爆炒蛏子
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：蛏子、葱、姜、蒜、豆豉酱、青椒
+
+**工艺要点**：蛏子放盐水中浸泡至少两小时吐沙子；葱姜蒜切片，洋葱切块，青椒红椒切块备用；泡好的蛏子放入沸水中焯水捞出备用
+
+**▶ 复制这段**：
+
+```
+爆炒蛏子，红亮/深褐的酱色，油润有光泽，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-035` 白斩鸡
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：鸡、葱、姜、八角、冰块、盐
+
+**工艺要点**：葱切段，姜切片，鸡肉洗干净；热锅热油小火，下葱段姜片炒出香味，表面起梅拉德反应后加入八角关火焖一分钟后出锅备…；起一口煮锅下到足够掩盖鸡肉的水，大火烧开。
+
+**▶ 复制这段**：
+
+```
+白斩鸡，红亮/深褐的酱色，油润有光泽，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-036` 炸小酥肉
+
+**成品视觉**：金黄酥脆外壳，酥脆质感
+
+**关键材料**：坐板肉、红薯粉、花椒粒、菜籽油、葱、姜
+
+**工艺要点**：肉改刀脱皮切条备用；葱切段拍打，姜切片拍打，通过拍打出汁，放入碗中加水和黄酒调成葱姜水备用；腌制猪肉：猪肉加盐，葱姜水，胡椒粉， 抓均。混合完成后加入少量香油增香。
+
+**▶ 复制这段**：
+
+```
+炸小酥肉，金黄酥脆外壳，酥脆质感，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-037` 手擀面
+
+**成品视觉**：面条盘绕，浇头/汤汁在上，点缀葱花/青菜
+
+**关键材料**：面粉、鸡蛋 + 水、盐
+
+**工艺要点**：材料为一人份；所有材料混合，温水揉面至三光后，醒面2小时；擀成适合厚度，撒点手粉后可以叠起来然后切出一条条面条。
+
+**▶ 复制这段**：
+
+```
+手擀面，面条盘绕，浇头/汤汁在上，点缀葱花/青菜，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-038` 面筋
+
+**成品视觉**：面条盘绕，浇头/汤汁在上，点缀葱花/青菜
+
+**关键材料**：面粉、水、盐
+
+**工艺要点**：揉成面团醒30分钟；再揉到三光后醒1小时，再揉再醒1小时；放入水中多次冲洗，洗出面筋
+
+**▶ 复制这段**：
+
+```
+面筋，面条盘绕，浇头/汤汁在上，点缀葱花/青菜，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-039` 酒蒸蛤蜊
+
+**成品视觉**：本色清淡，表面有汤汁与葱姜点缀
+
+**关键材料**：蛤蜊、蒜、辣椒、清酒/白酒/白葡萄酒、黄油、酱油
+
+**工艺要点**：蛤蜊提前吐沙洗净。蒜切粒，辣椒切段去籽，葱切葱花，将葱白和葱绿部分分开。；热锅热油小火，下葱白部分的葱花和蒜炒香后加入辣椒段。炒至蒜变色。；加入蛤蜊翻炒，倒入白酒。倒入的量根据锅底的形状大小来决定，淹过蛤蜊3分之1以上即…
+
+**▶ 复制这段**：
+
+```
+酒蒸蛤蜊，本色清淡，表面有汤汁与葱姜点缀，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-040` 椒盐龙头鱼
+
+**成品视觉**：面条盘绕，浇头/汤汁在上，点缀葱花/青菜
+
+**关键材料**：龙头鱼、红辣椒、青椒、洋葱、蒜、椒盐
+
+**工艺要点**：红辣椒，青椒切小段。洋葱切粒，蒜切粒。；将龙头鱼头部剪去，去除内脏，切段后，用盐搓洗干净，沥干备用。可以用厨房纸擦干鱼身…；龙头鱼加少许盐或胡椒抓均，再加入少量淀粉抓均，腌制15分钟。
+
+**▶ 复制这段**：
+
+```
+椒盐龙头鱼，面条盘绕，浇头/汤汁在上，点缀葱花/青菜，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-041` 蒸生蚝
+
+**成品视觉**：本色清淡，表面有汤汁与葱姜点缀
+
+**关键材料**：生蚝、蒜、姜、糖、盐、小米辣
+
+**工艺要点**：蒜姜切末，小米辣小葱切小圈后将材料放入蘸料碗中。；加入酱油，青柠汁，一小勺糖，适当加水调味。；若味道太淡，则加盐或醋进行调整。
+
+**▶ 复制这段**：
+
+```
+蒸生蚝，本色清淡，表面有汤汁与葱姜点缀，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-042` 口蘑鸡块
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：鸡腿、晒干的口蘑/香菇、姜、大葱、黄酒、酱油
+
+**工艺要点**：口蘑加水泡发，葱切段，姜切片；鸡腿剔骨留皮，剁成鸡块备用；鸡块中加入黄酒、酱油、老抽、盐、胡椒粉、糖后抓匀。再加入一大勺淀粉，再次抓匀上浆…
+
+**▶ 复制这段**：
+
+```
+口蘑鸡块，红亮/深褐的酱色，油润有光泽，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-043` 酸菜排骨
+
+**成品视觉**：面条盘绕，浇头/汤汁在上，点缀葱花/青菜
+
+**关键材料**：酸菜、排骨、猪骨高汤、大葱、黄酒、生姜
+
+**工艺要点**：酸菜冲洗干净，水拧干备用；姜切片，葱切段；排骨加黄酒焯水，热水洗净备用
+
+**▶ 复制这段**：
+
+```
+酸菜排骨，面条盘绕，浇头/汤汁在上，点缀葱花/青菜，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-044` 锅包肉
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：猪里脊、胡萝卜、大葱、生姜、黄酒、白糖
+
+**工艺要点**：里脊肉切8毫米薄片，加入盐，白胡椒，黄酒腌制。；姜切丝，葱切丝，蒜切片，胡萝卜切丝；土豆淀粉加水拌匀静置30分钟后，去除表面多余水分。用底下呈牛顿流体的湿淀粉加入到…
+
+**▶ 复制这段**：
+
+```
+锅包肉，红亮/深褐的酱色，油润有光泽，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-045` 菠菜鸡蛋汤
+
+**成品视觉**：汤汁盛在汤碗/砂锅中，可见主要食材
+
+**关键材料**：菠菜、鸡蛋、盐、胡椒、酱油、淀粉
+
+**工艺要点**：菠菜清洗干净切段焯水，过凉水滤干备用；葱切丁，蛋液拌匀，准备一碗水淀粉。；热锅少油下葱丁炒香，加水后倒入少量酱油，盐，胡椒和其他自己喜欢的配料调味。
+
+**▶ 复制这段**：
+
+```
+菠菜鸡蛋汤，汤汁盛在汤碗/砂锅中，可见主要食材，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-046` 蹄花汤
+
+**成品视觉**：汤汁盛在汤碗/砂锅中，可见主要食材
+
+**关键材料**：猪前蹄、白芸豆、大葱、小葱、生姜、白胡椒粒
+
+**工艺要点**：白芸豆提前浸泡一晚上；猪蹄浸泡三小时以上，将腥味和血水泡出，然后从切半（从猪蹄尖往断面方向切）。；姜切片，大葱切段，小葱切葱花。
+
+**▶ 复制这段**：
+
+```
+蹄花汤，汤汁盛在汤碗/砂锅中，可见主要食材，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-047` 蚂蚁上树
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：五花肉、红薯粉条 / 粉丝、芽菜、郫县豆瓣、小葱、生姜
+
+**工艺要点**：五花肉切末，也可以买那种五花肉馅；小葱切花；生姜切末；青蒜切碎；郫县豆瓣酱剁碎；热锅热油下五花肉末煸散煸酥，炒至变色后下一大匙豆瓣酱继续小伙炒出红油上色。；下葱姜炒出香味后，倒入芽菜开中火炒出香味后，倒入少量料酒和适量酱油翻炒均匀。
+
+**▶ 复制这段**：
+
+```
+蚂蚁上树，红亮/深褐的酱色，油润有光泽，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-048` 老虎菜
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：大葱、青尖椒、彩椒、大蒜、洋葱、香菜
+
+**工艺要点**：洋葱切丝，大葱切丝，青尖椒切丝，彩椒切丝，香菜切成同等长度，蒜切末。材料放入一个…；倒入酱油、糖、盐、醋、味精和香油混合。可以根据个人口味适当调整比例。；最后放入一些熟花生米即可。
+
+**▶ 复制这段**：
+
+```
+老虎菜，红亮/深褐的酱色，油润有光泽，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-049` 蒜炒空心菜
+
+**成品视觉**：面条盘绕，浇头/汤汁在上，点缀葱花/青菜
+
+**关键材料**：空心菜、大蒜、小辣椒、胡椒粉、盐、米酒
+
+**工艺要点**：空心菜洗净去除尾部，切成段。注意将菜叶和梗分开。；蒜切末，小辣椒切段。；热锅热油下菜梗爆炒至七成熟捞出备用
+
+**▶ 复制这段**：
+
+```
+蒜炒空心菜，面条盘绕，浇头/汤汁在上，点缀葱花/青菜，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-050` 姜汁瓜仁
+
+**成品视觉**：金黄酥脆外壳，酥脆质感
+
+**关键材料**：黄瓜、生姜、小米辣、香油、盐、鸡精
+
+**工艺要点**：姜切末，小米辣切小段，；黄瓜去皮去芯，留取脆的部分，斜切块放进盆里，倒入少量香油摇匀备用。放入香油是为了…；加入盐、醋、鸡精拌匀。倒入姜末颠匀后即可装盘。可以撒上少许小米辣配色。
+
+**▶ 复制这段**：
+
+```
+姜汁瓜仁，金黄酥脆外壳，酥脆质感，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-051` 泉水牛肉
+
+**成品视觉**：面条盘绕，浇头/汤汁在上，点缀葱花/青菜
+
+**关键材料**：牛腱子、矿泉水、生姜、大葱、洋葱、芹菜
+
+**工艺要点**：牛腱一条泡水30分钟，泡出血水后洗净备用。；牛腱冷水下锅进行焯水，放入生姜，花椒粒，大葱，洋葱，香叶和料酒煮开。；煮开后撇去表面浮沫，撇干净后改小火煮90分钟。
+
+**▶ 复制这段**：
+
+```
+泉水牛肉，面条盘绕，浇头/汤汁在上，点缀葱花/青菜，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-052` 红烧牛肉
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：牛肉、大葱、生姜、大蒜、土豆、胡萝卜
+
+**工艺要点**：牛肉切块，大葱切段，姜切片，土豆滚刀块，胡萝卜滚刀块，。将陈皮，白芷，山奈，草果…；牛肉冷水下锅焯水，下葱段，姜片，陈皮和白醋（起到渗透作用，帮助去腥，激出血末）。…；起锅烧油，放入冰糖炒糖色。炒好后放入葱段姜片，再倒入牛肉翻炒至上色后，倒入老抽和…
+
+**▶ 复制这段**：
+
+```
+红烧牛肉，红亮/深褐的酱色，油润有光泽，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-053` 清炖萝卜牛肉
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：牛肉、生姜、大葱、料酒、盐、冰糖
+
+**工艺要点**：牛肉在清水里加微量盐浸泡60分钟以上出血水洗净，然后切块备用。白芷，白蔻，山楂泡…；牛肉凉水下锅，加入姜片，葱段和料酒进行焯水，焯水后的牛肉用热水洗净杂质。；起一口煮锅/砂锅，有牛骨头可以先用来吊汤。
+
+**▶ 复制这段**：
+
+```
+清炖萝卜牛肉，红亮/深褐的酱色，油润有光泽，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-054` 番茄牛肉
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：牛肉、生姜、大葱、芹菜、洋葱、番茄
+
+**工艺要点**：牛肉泡水一小时出血水洗净。葱切段，姜切片，芹菜切段，洋葱切半，其中一半切丝，番茄…；牛肉冷水下锅，加入葱段，姜片和料酒进行焯水。煮开后下两颗八角增香，闻到料香味即可…；将清汤和牛肉倒入砂锅/煮锅中，加入一根芹菜，半颗洋葱，一根胡萝卜，两片香叶，一两…
+
+**▶ 复制这段**：
+
+```
+番茄牛肉，红亮/深褐的酱色，油润有光泽，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-055` 广式萝卜牛腩煲（老饭骨版）
+
+**成品视觉**：汤汁盛在汤碗/砂锅中，可见主要食材
+
+**关键材料**：牛肉、白萝卜、白芷、山奈、香叶、陈皮
+
+**工艺要点**：新鲜牛肉不泡水，切块。萝卜去皮滚刀块，香料都泡水洗净，葱切段，姜切片。；提前煮一锅卤水，在煮锅里加入大量水，然后放入香料，各香料比例应相等：三片白芷，同…；热锅热油，下洋葱碎，炒出香味变色后，加入蒜蓉，出香味后再倒入柱侯酱，磨豉酱，海鮮…
+
+**▶ 复制这段**：
+
+```
+广式萝卜牛腩煲（老饭骨版），汤汁盛在汤碗/砂锅中，可见主要食材，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-056` 广式萝卜牛腩煲（简单版）
+
+**成品视觉**：汤汁盛在汤碗/砂锅中，可见主要食材
+
+**关键材料**：牛肉、白萝卜、蒜、姜、大葱、洋葱
+
+**工艺要点**：新鲜牛肉不泡水，切块。萝卜去皮滚刀块，香料都泡水洗净，葱切段，姜切片，洋葱切丝。；将豆瓣酱，柱侯酱，酱油，蚝油，冰糖，花生酱，白胡椒粉和米酒混合成酱。；热锅热油，下牛肉块进行煎出梅拉德反应后，加入洋葱，葱段，姜片，蒜，八角和香叶炒出…
+
+**▶ 复制这段**：
+
+```
+广式萝卜牛腩煲（简单版），汤汁盛在汤碗/砂锅中，可见主要食材，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-057` 清蒸螃蟹
+
+**成品视觉**：本色清淡，表面有汤汁与葱姜点缀
+
+**关键材料**：螃蟹、姜、小葱、陈醋、酱油、白糖
+
+**工艺要点**：将螃蟹用刷子刷干净，特别是肚子，钳子以及夹缝处，尽可能减少淤泥。；蒸锅水煮开后可以准备蒸蟹，在水里加入几片生姜和小葱方便去腥，同时给螃蟹身上放几片…；蘸料准备：生姜切末，与醋，酱油和白糖拌匀。加入适量水调节味道浓度即可。
+
+**▶ 复制这段**：
+
+```
+清蒸螃蟹，本色清淡，表面有汤汁与葱姜点缀，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-058` 卤肉饭
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：红葱头、五花肉、蒜、酱油、冰糖、蚝油
+
+**工艺要点**：红葱头切丝，五花肉切小块，蒜切末。；买来的五花肉如果味道大，可以先用生姜大葱加料酒焯水去腥后备用。；先做油葱酥。起锅下油烧制六成热，下红葱头丝炸至金黄酥脆，捞出备用。
+
+**▶ 复制这段**：
+
+```
+卤肉饭，红亮/深褐的酱色，油润有光泽，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-059` 炸酱
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：五花肉、干黄酱、甜面酱、豆瓣酱、黄酒、酱油
+
+**工艺要点**：五花肉切骰子丁，大葱切小丁，；把干黄酱，豆瓣酱和甜面酱按3.5比3.5比3混合后，加入适当酱油（注意别太多，容…；热锅下葱油，下肉丁煸炸，将肉里的水汽炸干。看油是否清澈即可判断，前期油呈现浑浊是…
+
+**▶ 复制这段**：
+
+```
+炸酱，红亮/深褐的酱色，油润有光泽，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-060` 酱爆肉丁
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：猪颈肉/梅花肉、小苏打、盐、黄酒、姜、鸡蛋
+
+**工艺要点**：姜切碎泡水做毛姜水。桃仁剥好后用开水烫两遍去掉表面的皮。黄豆酱和甜面酱加少量黄酒…；猪肉切2公分厚肉丁，加上少量小苏打腌肉，加入少量盐，白胡椒，黄酒和姜水。揉匀后加…；黄瓜去皮切条去芯，去芯是为了避免出水。然后切同等大小方丁，加少量盐腌制。
+
+**▶ 复制这段**：
+
+```
+酱爆肉丁，红亮/深褐的酱色，油润有光泽，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-061` 佛跳墙（金汤版）
+
+**成品视觉**：面条盘绕，浇头/汤汁在上，点缀葱花/青菜
+
+**关键材料**：三年以上老母鸡、鸡脚、猪蹄、猪脊骨、猪扇骨、黄酒
+
+**工艺要点**：鸡汤：；金汤：；装盅材料准备：
+
+**▶ 复制这段**：
+
+```
+佛跳墙（金汤版），面条盘绕，浇头/汤汁在上，点缀葱花/青菜，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `asia-062` 台式卤料
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：酱油、米酒 / 黄酒、鸡汤、糖、盐、桂皮
+
+**工艺要点**：大葱切段，生姜切片，洋葱整颗切半即可，草果压裂开（但不要碎），干辣椒要把里面的籽…；起一口煮锅热油热锅后，下生姜，大葱和洋葱炒香后，转小火加入大量酱油后，等待烧沸。；酱油烟点低，闻到一股明显的焦香味，酱油略微沸腾后，加入装有香料的纱布袋，米酒和鸡…
+
+**▶ 复制这段**：
+
+```
+台式卤料，红亮/深褐的酱色，油润有光泽，中式家常菜，装在中式白瓷盘或砂锅里，酱色/红亮/油润，撒葱花或芝麻点缀，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `western-001` 油炸小鱿鱼
+
+**成品视觉**：金黄酥脆外壳，酥脆质感
+
+**关键材料**：鱿鱼、面粉、鸡蛋、啤酒、水、柠檬
+
+**工艺要点**：小鱿鱼去骨处理干净；将面粉，鸡蛋，啤酒和水调整面粉糊，加入少量盐和胡椒做底味；烧一锅热油，鱿鱼挂糊后炸至金黄。需复炸一次
+
+**▶ 复制这段**：
+
+```
+油炸小鱿鱼，金黄酥脆外壳，酥脆质感，西式摆盘，简约白盘，注意酱汁淋面与配菜摆盘，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `western-002` 蒜烤面包
+
+**成品视觉**：面条盘绕，浇头/汤汁在上，点缀葱花/青菜
+
+**关键材料**：蒜、面包、牛至、橄榄油、胡椒、盐
+
+**工艺要点**：面包切片涂少量橄榄油进烤箱180度烤7到10分钟；将橄榄油，蒜末，牛至，盐和胡椒调成烤酱；涂酱至面包上后继续低温烤5分钟
+
+**▶ 复制这段**：
+
+```
+蒜烤面包，面条盘绕，浇头/汤汁在上，点缀葱花/青菜，西式摆盘，简约白盘，注意酱汁淋面与配菜摆盘，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `western-003` 土豆鸡蛋饼
+
+**成品视觉**：还原成品外观与配料
+
+**关键材料**：土豆、洋葱、鸡蛋、油、盐
+
+**工艺要点**：把土豆切成片，不需要太薄，大概3毫米左右即可，洋葱切成小丝备用；热锅热大量油中火，等油至五分热时放入土豆，视个人口味加盐，加2-3小勺就好，待土…；在等待期间，把四个鸡蛋打入一个比较大的碗，放入少许盐打匀备用。
+
+**▶ 复制这段**：
+
+```
+土豆鸡蛋饼，还原成品外观与配料，西式摆盘，简约白盘，注意酱汁淋面与配菜摆盘，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `western-004` 猪排配酸甜灯笼椒
+
+**成品视觉**：还原成品外观与配料
+
+**关键材料**：红皮洋葱、红灯笼椒、红葡萄酒醋、带骨厚猪排、橄榄油、蒜
+
+**工艺要点**：灯笼椒切丝，洋葱切丝，罗勒切碎, 大蒜拍扁；用刀将肉皮切断，大概切5毫米的深度，每隔3-4厘米切一下肉皮。这样做是为了防止肉…；用盐和胡椒腌制猪肉，用手拍一拍猪肉使盐和胡椒的味道能尽量进入猪肉里面
+
+**▶ 复制这段**：
+
+```
+猪排配酸甜灯笼椒，还原成品外观与配料，西式摆盘，简约白盘，注意酱汁淋面与配菜摆盘，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `western-005` 烤肋排
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：猪肋排、小土豆、Hunt's 烤肉酱、蒜、橄榄油、蜂蜜
+
+**工艺要点**：蒜切粒，土豆洗净切滚刀块；猪肋排洗净滤水后，均匀涂抹烤肉酱和蒜粒，撒上黑胡椒按摩，放入保鲜袋包好放进冰箱冷…；土豆混合橄榄油、黑胡椒、辣椒碎、百里香，放入保鲜袋冷藏过夜
+
+**▶ 复制这段**：
+
+```
+烤肋排，红亮/深褐的酱色，油润有光泽，西式摆盘，简约白盘，注意酱汁淋面与配菜摆盘，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `western-006` 柠檬茴香百里香盐焗鱼
+
+**成品视觉**：还原成品外观与配料
+
+**关键材料**：鲈鱼、粗盐、柠檬、百里香、茴香籽、蛋清
+
+**工艺要点**：海鱼洗净处理干净后擦干，柠檬擦屑，百里香取茎留叶，小茴香切碎。；混合百里香叶、小茴香碎、柠檬屑，倒入1大勺橄榄油，拌均匀；将上一步的混合物抹在鱼身内外，放入冰箱腌制半小时
+
+**▶ 复制这段**：
+
+```
+柠檬茴香百里香盐焗鱼，还原成品外观与配料，西式摆盘，简约白盘，注意酱汁淋面与配菜摆盘，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `western-007` 虾仁意面
+
+**成品视觉**：面条盘绕，浇头/汤汁在上，点缀葱花/青菜
+
+**关键材料**：番茄、虾、意面、蒜、橄榄油、盐
+
+**工艺要点**：番茄焯水去皮切块，虾仁开线焯熟，蒜切碎；烧一锅水，煮沸后加入少许盐和橄榄油，下意面煮熟。煮熟后捞出备用；热锅热油小火，炒香蒜末后下番茄。转中火边炒边用锅铲压番茄，把汁水压出来。然后下虾…
+
+**▶ 复制这段**：
+
+```
+虾仁意面，面条盘绕，浇头/汤汁在上，点缀葱花/青菜，西式摆盘，简约白盘，注意酱汁淋面与配菜摆盘，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `western-008` 土豆泥
+
+**成品视觉**：面条盘绕，浇头/汤汁在上，点缀葱花/青菜
+
+**关键材料**：夏洛特土豆、全脂牛奶、无盐黄油、细海盐、白胡椒粉
+
+**工艺要点**：将土豆洗净，放入锅中，加入大量的冷水，将水煮至沸腾后，中火续煮30分钟左右，用竹…；将土豆去皮，放入最细的研磨网中压出细腻的土豆泥。（不可用搅拌机，打出的土豆泥会成…；把压好的土豆泥放入不粘锅中，小火搅拌加热5分钟。（蒸发掉部分水分，使味道更加浓郁…
+
+**▶ 复制这段**：
+
+```
+土豆泥，面条盘绕，浇头/汤汁在上，点缀葱花/青菜，西式摆盘，简约白盘，注意酱汁淋面与配菜摆盘，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `western-009` 法式南瓜奶油浓汤
+
+**成品视觉**：汤汁盛在汤碗/砂锅中，可见主要食材
+
+**关键材料**：南瓜、生姜、蒜、洋葱、胡萝卜、黄油
+
+**工艺要点**：南瓜去皮去籽切片，蒜剥皮，姜切片，洋葱切碎，胡萝卜切片。；用一口煮锅，放黄油烧热，融化后小火炒洋葱。炒出香甜味后，倒入蒜，生姜，胡萝卜。
+…；加水至比南瓜水平线低一点，大火煮开后中火煮20分钟左右，等南瓜软化后加盐，胡椒和…
+
+**▶ 复制这段**：
+
+```
+法式南瓜奶油浓汤，汤汁盛在汤碗/砂锅中，可见主要食材，西式摆盘，简约白盘，注意酱汁淋面与配菜摆盘，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `western-010` 蜂蜜鸡胸肉
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：鸡胸肉、盐、蜂蜜、白胡椒、黑胡椒、蒜
+
+**工艺要点**：蒜切末，将橄榄油，蜂蜜和蒜末混合均匀成酱。（蜂蜜不可太多，会导致焦锅）；取黑白胡椒，盐均匀涂抹鸡胸肉；再外面裹一层腌酱，放置冰箱腌制过夜
+
+**▶ 复制这段**：
+
+```
+蜂蜜鸡胸肉，红亮/深褐的酱色，油润有光泽，西式摆盘，简约白盘，注意酱汁淋面与配菜摆盘，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `western-011` 北非蛋
+
+**成品视觉**：还原成品外观与配料
+
+**关键材料**：青红甜椒、洋葱、孜然粒、橄榄油、蒜、辣椒
+
+**工艺要点**：洋葱切碎，青红椒切小丁，大蒜切片，辣椒切碎，西红柿去皮切碎，小葱和香菜切碎；热锅热多油小火，将洋葱碎和青红椒放入锅中翻炒。（这一步橄榄油可以多放一点，后续西…；出香味后，下大蒜，辣椒，放入锅中同洋葱和青红椒一起翻炒，至食材变软
+
+**▶ 复制这段**：
+
+```
+北非蛋，还原成品外观与配料，西式摆盘，简约白盘，注意酱汁淋面与配菜摆盘，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `western-012` 意式海鲜汤
+
+**成品视觉**：汤汁盛在汤碗/砂锅中，可见主要食材
+
+**关键材料**：海虹、大虾、扇贝、圣女果、洋葱、蒜
+
+**工艺要点**：海鲜洗净处理后滤水，洋葱切丝，罗勒切碎；热锅热油小火，下洋葱，大蒜炒香后加盐和小米椒；转大火下虾，扇贝和圣女果翻炒。直到虾变色，扇贝表面梅拉德反应
+
+**▶ 复制这段**：
+
+```
+意式海鲜汤，汤汁盛在汤碗/砂锅中，可见主要食材，西式摆盘，简约白盘，注意酱汁淋面与配菜摆盘，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `western-013` 西班牙煎章鱼配土豆泥
+
+**成品视觉**：面条盘绕，浇头/汤汁在上，点缀葱花/青菜
+
+**关键材料**：章鱼、土豆、盐、肉豆蔻、烟熏红椒粉、淡奶油
+
+**工艺要点**：一锅热水（可选放入香叶）下章鱼三起三放，加入少量盐，煮40分钟左右。原则上每kg…；期间土豆洗净冷水下锅煮透后，去皮切块放入碗中。加入切块的黄油压成土豆泥，再用肉豆…；煮熟后取出切块再进行烤制，撒上盐，红椒粉和欧芹。最后放在土豆泥上即可。
+
+**▶ 复制这段**：
+
+```
+西班牙煎章鱼配土豆泥，面条盘绕，浇头/汤汁在上，点缀葱花/青菜，西式摆盘，简约白盘，注意酱汁淋面与配菜摆盘，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `western-014` Paella（海鲜饭）
+
+**成品视觉**：米饭颗粒分明/盛在盘或锅中，配菜色彩丰富
+
+**关键材料**：安康鱼头、虾壳或任何其他虾蟹的壳、胡萝卜、芹菜、洋葱、ñora
+
+**工艺要点**：准备海鲜高汤。可提前一天准备，放冰箱密闭保存。；处理海鲜：虾挑去虾线，墨鱼和鱿鱼要去骨去膜切块，贝类去壳。；西红柿去皮打成西红柿泥。蒜切末，洋葱切末。
+
+**▶ 复制这段**：
+
+```
+Paella（海鲜饭），米饭颗粒分明/盛在盘或锅中，配菜色彩丰富，西式摆盘，简约白盘，注意酱汁淋面与配菜摆盘，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `western-015` 匈牙利炖肉(Goulash)
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：牛肉、洋葱、蒜、红甜椒、青尖椒、甜椒粉
+
+**工艺要点**：牛肉切块，不需要泡水洗净；洋葱切碎，蒜切末，红椒切碎，青尖椒切片，番茄切碎，土豆切滚刀块，胡萝卜切厚片；提前准备一锅热水备用
+
+**▶ 复制这段**：
+
+```
+匈牙利炖肉(Goulash)，红亮/深褐的酱色，油润有光泽，西式摆盘，简约白盘，注意酱汁淋面与配菜摆盘，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `western-016` 汉堡搭配
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：汉堡肉、汉堡面包、盐、黑椒、生菜、番茄
+
+**工艺要点**：重点在于材料搭配和酱汁。 酱汁就参考材料栏里的混合就好了。 配菜搭配按自己喜好自…；煎汉堡肉的时候需要注意，汉堡肉从冰箱里拿出来后要回室温，跟煎牛排一样。要用铸铁锅…；如果要加入芝士的话，建议将汉堡肉下锅煎的时候，一面煎完翻面后，将芝士放在已经煎熟…
+
+**▶ 复制这段**：
+
+```
+汉堡搭配，红亮/深褐的酱色，油润有光泽，西式摆盘，简约白盘，注意酱汁淋面与配菜摆盘，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `western-017` 加利西亚章鱼（Pulpo a la Gallega）
+
+**成品视觉**：面条盘绕，浇头/汤汁在上，点缀葱花/青菜
+
+**关键材料**：章鱼、土豆、盐、烟熏红椒粉、橄榄油、欧芹
+
+**工艺要点**：一锅热水下章鱼三起三放，加入少量盐和香叶，煮40分钟左右。原则上每kg要煮18-…；土豆洗净去皮切指头高度的厚片，放入煮章鱼的锅中煮透后，放在盘中平均铺开。；由于汤底没有多少盐，需要加少量盐对土豆调味。然后再铺上切厚片的章鱼，再在章鱼片上…
+
+**▶ 复制这段**：
+
+```
+加利西亚章鱼（Pulpo a la Gallega），面条盘绕，浇头/汤汁在上，点缀葱花/青菜，西式摆盘，简约白盘，注意酱汁淋面与配菜摆盘，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `western-018` 勇敢的土豆（Patatas Bravas）
+
+**成品视觉**：红亮/深褐的酱色，油润有光泽
+
+**关键材料**：土豆、Brava酱、Brava白酱
+
+**工艺要点**：土豆去皮切成薯角后，放在水里浸泡15分钟去除表面淀粉。然后将薯角放置晾干。；然后看个人喜好用炸或烤的应该都行。这个菜重点还是蘸酱，看酱料区说明。
+
+**▶ 复制这段**：
+
+```
+勇敢的土豆（Patatas Bravas），红亮/深褐的酱色，油润有光泽，西式摆盘，简约白盘，注意酱汁淋面与配菜摆盘，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `western-019` 蒜香油浸虾
+
+**成品视觉**：面条盘绕，浇头/汤汁在上，点缀葱花/青菜
+
+**关键材料**：虾、大蒜、橄榄油、卡宴辣椒干、盐、黑/白胡椒粉
+
+**工艺要点**：虾洗净去头去虾肠去壳，蒜切片。；准备一个刚好能放下所有虾，不太大的平底锅，倒入大量橄榄油，大蒜和新鲜欧芹。煎至变…；放入虾转中大火，每面煎1到1.5分钟。煎的时候撒上盐和胡椒调味。完成。
+
+**▶ 复制这段**：
+
+```
+蒜香油浸虾，面条盘绕，浇头/汤汁在上，点缀葱花/青菜，西式摆盘，简约白盘，注意酱汁淋面与配菜摆盘，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `western-020` 意大利肉丸
+
+**成品视觉**：面条盘绕，浇头/汤汁在上，点缀葱花/青菜
+
+**关键材料**：猪肉馅、牛肉馅、面包、冷水、帕玛森芝士、大号鸡蛋
+
+**工艺要点**：将面包的硬边去掉，面包芯切块；大蒜切碎，洋葱切碎，欧芹切碎。；准备一个大号搅拌碗，将面包块放入，再加入冷水泡5分钟。；然后用手或叉子将面包块压碎成泥，接着倒入牛肉，猪肉，鸡蛋，蒜末，洋葱丁，欧芹，芝…
+
+**▶ 复制这段**：
+
+```
+意大利肉丸，面条盘绕，浇头/汤汁在上，点缀葱花/青菜，西式摆盘，简约白盘，注意酱汁淋面与配菜摆盘，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `western-021` 米兰小牛膝烩饭
+
+**成品视觉**：米饭颗粒分明/盛在盘或锅中，配菜色彩丰富
+
+**关键材料**：小牛膝、鸡汤、洋葱、白葡萄酒、橄榄油、黄油
+
+**工艺要点**：先准备小牛膝。这个部位也叫带骨牛腱子，需要将肉一圈外面的筋斩断，不然容易变形。蒜…；取一口煎锅小火，加入橄榄油和洋葱碎，煎至洋葱呈美拉德反应，然后倒入白葡萄酒出香味…；另取一口煎锅中火，加入橄榄油，放入小牛膝慢煎至两面都呈现美拉德反应后，把煎好的牛…
+
+**▶ 复制这段**：
+
+```
+米兰小牛膝烩饭，米饭颗粒分明/盛在盘或锅中，配菜色彩丰富，西式摆盘，简约白盘，注意酱汁淋面与配菜摆盘，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-001` 法式千层酥皮
+
+**成品视觉**：金黄酥脆外壳，酥脆质感
+
+**关键材料**：中筋面粉、盐、无盐黄油、冷水、糖、柠檬汁/醋
+
+**工艺要点**：制作面团。 将中筋面粉、盐（以及糖，如配方含糖）混合。无盐黄油切成小块，与粉类搓…；制作黄油团。 将黄油团材料中的中筋面粉与无盐黄油混合至完全均匀、无干粉颗粒。将混…；包油。 取出面团，在撒薄粉的台面上擀成正方形或长方形，面积约为黄油片的两倍，中央…
+
+**▶ 复制这段**：
+
+```
+法式千层酥皮，金黄酥脆外壳，酥脆质感，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-002` 戚风蛋糕
+
+**成品视觉**：蛋糕切面/整体，奶油裱花，可撒糖粉或点缀水果
+
+**关键材料**：蛋黄、牛奶、玉米油、细砂糖、低筋面粉、玉米粉
+
+**工艺要点**：制作蛋黄糊。；制作蛋白霜。将蛋白放入另一个料理盆中，加入几滴柠檬开始最高速打发。出大泡时加入3…；将3分之1的蛋白霜放入蛋黄糊的碗里，用刮刀翻拌均匀。
+
+**▶ 复制这段**：
+
+```
+戚风蛋糕，蛋糕切面/整体，奶油裱花，可撒糖粉或点缀水果，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-003` 肉桂卷
+
+**成品视觉**：面条盘绕，浇头/汤汁在上，点缀葱花/青菜
+
+**关键材料**：牛奶、细砂糖、无盐黄油、耐高糖活性干酵母、中筋面粉、泡打粉
+
+**工艺要点**：先做面团：把热牛奶，细砂糖和已融化的黄油混合，然后加入酵母，等待10分钟以上开始…；加入面粉进行混合。均匀揉成团后，盖上布，放置温暖地方发酵1小时，直到变成两倍大。；等待期间做填充料：将红砂糖，融化的无盐黄油和肉桂粉混合即可。填充可以加入朗姆酒渍…
+
+**▶ 复制这段**：
+
+```
+肉桂卷，面条盘绕，浇头/汤汁在上，点缀葱花/青菜，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-004` Panna Cotta
+
+**成品视觉**：面条盘绕，浇头/汤汁在上，点缀葱花/青菜
+
+**关键材料**：牛奶、淡奶油、砂糖、吉利丁片、香草荚、如果不用香草，想用咖啡，抹茶粉
+
+**工艺要点**：将7g吉利丁片用冷水浸泡至软化备用；250ml牛奶倒入锅中，切开香草荚，将香草籽刮入牛奶中，中小火煮至微沸，持续搅拌…；加入30g砂糖，不停搅拌，防止砂糖沾底。直至所有糖融化
+
+**▶ 复制这段**：
+
+```
+Panna Cotta，面条盘绕，浇头/汤汁在上，点缀葱花/青菜，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-005` 提拉米苏
+
+**成品视觉**：蛋糕切面/整体，奶油裱花，可撒糖粉或点缀水果
+
+**关键材料**：马斯卡彭奶油奶酪、淡奶油、蛋黄、细砂糖、咖啡酒、柠檬汁
+
+**工艺要点**：将蛋黄和细砂糖放入碗中，准备一锅水开最小火，隔水加热搅拌，直到细砂糖溶解，蛋黄发…；将马斯卡彭打发至顺滑；将淡奶油打发成至7成发
+
+**▶ 复制这段**：
+
+```
+提拉米苏，蛋糕切面/整体，奶油裱花，可撒糖粉或点缀水果，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-006` 翻转苹果塔
+
+**成品视觉**：层次分明，酥脆质感，表面有装饰
+
+**关键材料**：低筋面粉+高筋面粉、无盐黄油、牛奶、盐、糖、蛋黄
+
+**工艺要点**：将面皮材料混合成面团后，揉至均匀，放置冰箱冷藏2小时；苹果切片或小滚刀块；锅里下黄油小火，半融化后倒糖。如果糖无法正确融化到棕色，加微量水直到变成棕色。接…
+
+**▶ 复制这段**：
+
+```
+翻转苹果塔，层次分明，酥脆质感，表面有装饰，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-007` 蛋挞
+
+**成品视觉**：面条盘绕，浇头/汤汁在上，点缀葱花/青菜
+
+**关键材料**：低筋面粉、无盐黄油、高筋面粉、无盐黄油、细砂糖、盐
+
+**工艺要点**：此酥皮配方与法式千层酥皮功能一样，简化了黄油团，将黄油直接通过冷藏裹入。也可直接…；制作酥皮：；制作蛋挞水：淡奶油与牛奶混合，加入细砂糖与炼乳，加热搅拌至砂糖溶解。冷却至不烫手…
+
+**▶ 复制这段**：
+
+```
+蛋挞，面条盘绕，浇头/汤汁在上，点缀葱花/青菜，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-008` 蛋黄油酥饼干
+
+**成品视觉**：金黄酥脆外壳，酥脆质感
+
+**关键材料**：低筋面粉、无盐黄油、蛋黄、细砂糖
+
+**工艺要点**：黄油切小块软化后，加入细砂糖打发至体积蓬松；加入蛋黄继续打发均匀；面粉过筛下黄油，用刮刀搅拌均匀成面团
+
+**▶ 复制这段**：
+
+```
+蛋黄油酥饼干，金黄酥脆外壳，酥脆质感，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-009` 曲奇饼干
+
+**成品视觉**：层次分明，酥脆质感，表面有装饰
+
+**关键材料**：低筋面粉、无盐黄油、牛奶、细砂糖、盐、杏仁粉
+
+**工艺要点**：牛奶加温倒入糖，搅均均匀至糖充分溶解；黄油室温放软到手指可以轻易戳洞的程度！电动打蛋器打发至变白，分次加入牛奶，打发至…；黄油加入过筛好的面粉！和盐，杏仁粉，搅拌均匀成糊
+
+**▶ 复制这段**：
+
+```
+曲奇饼干，层次分明，酥脆质感，表面有装饰，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-010` 山药紫薯卷
+
+**成品视觉**：面包表皮金黄，考虑掰开展示气孔/层次
+
+**关键材料**：吐司、紫薯、山药、鸡蛋、牛奶
+
+**工艺要点**：紫薯、山药洗净蒸熟去皮，紫薯捣成泥，山药切小段；紫薯泥倒入适量牛奶，这样吃起来比较润；将鸡蛋的蛋液搅拌均匀，
+
+**▶ 复制这段**：
+
+```
+山药紫薯卷，面包表皮金黄，考虑掰开展示气孔/层次，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-011` 长崎蛋糕(待修正)
+
+**成品视觉**：蛋糕切面/整体，奶油裱花，可撒糖粉或点缀水果
+
+**关键材料**：鸡蛋、高筋面粉、细砂糖、蜂蜜、热水、味霖
+
+**工艺要点**：鸡蛋恢复室温，蜂蜜和热水调成糖浆；把恢复到室温的鸡蛋打到盆里，分2-3次加入白糖打到6分发泡。；一点点加入蜂蜜和热水调成的糖浆，打到完全融合为止。最后加入味霖再轻微打一圈
+
+**▶ 复制这段**：
+
+```
+长崎蛋糕(待修正)，蛋糕切面/整体，奶油裱花，可撒糖粉或点缀水果，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-012` 红丝绒
+
+**成品视觉**：面条盘绕，浇头/汤汁在上，点缀葱花/青菜
+
+**关键材料**：低筋面粉、无盐黄油、鸡蛋、可可粉、Butter Milk、细砂糖
+
+**工艺要点**：黄油室温软化，鸡蛋拿出回温。；黄油加糖搅打顺滑，分次加入鸡蛋，继续搅打，使黄油和鸡蛋充分乳化。；加入红色素、香草精、白醋搅打均匀。红色素一点一点的加，加到自己满意的颜色为止。
+
+**▶ 复制这段**：
+
+```
+红丝绒，面条盘绕，浇头/汤汁在上，点缀葱花/青菜，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-013` 抹茶戚风慕斯
+
+**成品视觉**：蛋糕切面/整体，奶油裱花，可撒糖粉或点缀水果
+
+**关键材料**：鸡蛋、低筋面粉、细砂糖、色拉油、牛奶、抹茶粉
+
+**工艺要点**：制作戚风：；制作慕斯液：；将戚风上层不平整的部分削去。再分切成两片蛋糕片待用
+
+**▶ 复制这段**：
+
+```
+抹茶戚风慕斯，蛋糕切面/整体，奶油裱花，可撒糖粉或点缀水果，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-014` 芒果流心慕斯
+
+**成品视觉**：蛋糕切面/整体，奶油裱花，可撒糖粉或点缀水果
+
+**关键材料**：芒果泥、吉利丁片、柠檬汁、动物性淡奶油、细砂糖、芒果果肉
+
+**工艺要点**：制作饼干底：；制作慕斯液：；制作镜面：取1片吉利丁片放入50g温水融化，倒入之前预留的2勺果泥中，搅拌均匀
+
+**▶ 复制这段**：
+
+```
+芒果流心慕斯，蛋糕切面/整体，奶油裱花，可撒糖粉或点缀水果，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-015` 芋圆烧仙草
+
+**成品视觉**：面条盘绕，浇头/汤汁在上，点缀葱花/青菜
+
+**关键材料**：木薯粉、红薯、紫薯、香芋、仙草粉、细砂糖
+
+**工艺要点**：将红薯，紫薯，香芋等蒸熟后去皮，加糖打成泥。；将薯泥分别加糖搅拌均匀，若湿度不够需要加热水。（紫薯偏干，需注意）；分别加入适量木薯粉揉成团。大约为薯泥的5到7成。步骤为关键，需要揉至整体均匀
+
+**▶ 复制这段**：
+
+```
+芋圆烧仙草，面条盘绕，浇头/汤汁在上，点缀葱花/青菜，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-016` Pancake
+
+**成品视觉**：面条盘绕，浇头/汤汁在上，点缀葱花/青菜
+
+**关键材料**：低筋面粉、鸡蛋、牛奶、白砂糖、盐、植物油
+
+**工艺要点**：鸡蛋分蛋；蛋黄中倒入牛奶，盐和植物油，搅拌均匀。筛入低筋面粉和泡打粉用刮刀拌均；蛋白加入白砂糖，打发至湿性发泡
+
+**▶ 复制这段**：
+
+```
+Pancake，面条盘绕，浇头/汤汁在上，点缀葱花/青菜，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-017` 冰糖葫芦
+
+**成品视觉**：还原成品外观与配料
+
+**关键材料**：山楂/金桔、冰糖/砂糖
+
+**工艺要点**：如果用冰糖， 那么糖水比例为1：1，如果用砂糖， 糖水比例为2：1；使用能均匀导热的锅，下糖和水大火烧至沸腾并且糖融化；中火（150度）烧至糖水呈现黄色，并且有很多气泡
+
+**▶ 复制这段**：
+
+```
+冰糖葫芦，还原成品外观与配料，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-018` 红糖煎苹果
+
+**成品视觉**：还原成品外观与配料
+
+**关键材料**：苹果、红糖、黄油
+
+**工艺要点**：苹果切片；热锅转小火下黄油融化；下苹果小火煎至软化
+
+**▶ 复制这段**：
+
+```
+红糖煎苹果，还原成品外观与配料，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-019` 覆盆子奶酪蛋糕
+
+**成品视觉**：蛋糕切面/整体，奶油裱花，可撒糖粉或点缀水果
+
+**关键材料**：奶油奶酪、细砂糖、鸡蛋、面粉、柠檬屑、覆盆子
+
+**工艺要点**：将奶油奶酪和砂糖混合，打至蓬松发白；将鸡蛋打散。蛋液逐次倒入奶油奶酪和砂糖中，少量多次得加入鸡蛋液。一个是为了可以打…；筛入面粉搅拌均匀
+
+**▶ 复制这段**：
+
+```
+覆盆子奶酪蛋糕，蛋糕切面/整体，奶油裱花，可撒糖粉或点缀水果，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-020` 栗子慕斯
+
+**成品视觉**：蛋糕切面/整体，奶油裱花，可撒糖粉或点缀水果
+
+**关键材料**：奶油奶酪、淡奶油、栗子茸、细砂糖、牛奶、朗姆酒
+
+**工艺要点**：制作栗子蓉：；将室温软化的奶油奶酪和细砂糖，搅拌打顺；加入牛奶，少量朗姆酒，和栗子蓉搅拌均匀
+
+**▶ 复制这段**：
+
+```
+栗子慕斯，蛋糕切面/整体，奶油裱花，可撒糖粉或点缀水果，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-021` 苹果干
+
+**成品视觉**：还原成品外观与配料
+
+**关键材料**：苹果、柠檬水、菠萝汁
+
+**工艺要点**：苹果切片放进柠檬水+菠萝汁中浸泡；取出晾干；烤箱100度烤60分钟
+
+**▶ 复制这段**：
+
+```
+苹果干，还原成品外观与配料，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-022` 栗子蒙布朗
+
+**成品视觉**：面条盘绕，浇头/汤汁在上，点缀葱花/青菜
+
+**关键材料**：低筋面粉、鸡蛋、细砂糖、无盐黄油、栗子泥、淡奶油
+
+**工艺要点**：制作蛋糕底：；制作奶油馅：；制作栗子馅：
+
+**▶ 复制这段**：
+
+```
+栗子蒙布朗，面条盘绕，浇头/汤汁在上，点缀葱花/青菜，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-023` 轻奶酪蛋糕
+
+**成品视觉**：蛋糕切面/整体，奶油裱花，可撒糖粉或点缀水果
+
+**关键材料**：奶油奶酪、无盐黄油、牛奶、淡奶油、玉米淀粉、鸡蛋
+
+**工艺要点**：将奶油奶酪、黄油、30g牛奶、淡奶油放同一个打蛋盆里，隔水加热，使其融化；搅拌到黄油融化就可以离水，然后搅拌至没有奶油奶酪细颗粒，糊状基本细腻；将鸡蛋的蛋清和蛋黄分开，蛋黄放到奶油奶酪糊中
+
+**▶ 复制这段**：
+
+```
+轻奶酪蛋糕，蛋糕切面/整体，奶油裱花，可撒糖粉或点缀水果，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-024` 重奶酪蛋糕
+
+**成品视觉**：蛋糕切面/整体，奶油裱花，可撒糖粉或点缀水果
+
+**关键材料**：低筋面粉、无盐黄油、核桃、细砂糖、盐、奶油奶酪
+
+**工艺要点**：黄油放置室温软化，蛋液放置室温，香草荚刨开取出香草籽备用；制作蛋糕底：；制作蛋糕液：
+
+**▶ 复制这段**：
+
+```
+重奶酪蛋糕，蛋糕切面/整体，奶油裱花，可撒糖粉或点缀水果，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-025` 酸奶油
+
+**成品视觉**：面条盘绕，浇头/汤汁在上，点缀葱花/青菜
+
+**关键材料**：淡奶油、柠檬汁、淡奶油、酸奶、淡奶油、酸奶菌粉
+
+**工艺要点**：所有做法都需要先将容器用沸水消毒并控干水分；做法1:；做法2:
+
+**▶ 复制这段**：
+
+```
+酸奶油，面条盘绕，浇头/汤汁在上，点缀葱花/青菜，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-026` 菠萝包
+
+**成品视觉**：面包表皮金黄，考虑掰开展示气孔/层次
+
+**关键材料**：高筋面粉、细砂糖、奶粉、耐高糖酵母、全蛋液、牛奶
+
+**工艺要点**：制作面团:；制作酥皮:；将松弛好的面团，按扁，轻擀开。拍掉面团边缘的小气泡。搓成圆形，此时可以包上馅料。…
+
+**▶ 复制这段**：
+
+```
+菠萝包，面包表皮金黄，考虑掰开展示气孔/层次，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-027` 枣糕
+
+**成品视觉**：面条盘绕，浇头/汤汁在上，点缀葱花/青菜
+
+**关键材料**：鸡蛋、去籽红枣、核桃肉、牛奶、朗姆酒、蜂蜜
+
+**工艺要点**：红枣洗净，然后去籽切成红枣碎，把核桃敲成小碎粒和红枣混在一起，倒入牛奶和朗姆酒，…；倒入植物油搅拌均匀后备用；鸡蛋分蛋，红糖打碎打散
+
+**▶ 复制这段**：
+
+```
+枣糕，面条盘绕，浇头/汤汁在上，点缀葱花/青菜，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-028` 青柠戚风
+
+**成品视觉**：蛋糕切面/整体，奶油裱花，可撒糖粉或点缀水果
+
+**关键材料**：鸡蛋、细砂糖、青柠汁、青柠皮蓉、牛奶、低筋面粉
+
+**工艺要点**：鸡蛋分蛋，青柠削皮切蓉；将蛋黄和35g细砂糖打散，加入牛奶，青柠汁和切碎的青柠皮蓉搅拌均匀。；筛入低筋面粉搅拌均匀备用
+
+**▶ 复制这段**：
+
+```
+青柠戚风，蛋糕切面/整体，奶油裱花，可撒糖粉或点缀水果，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-029` 纽约青柠奶酪蛋糕
+
+**成品视觉**：蛋糕切面/整体，奶油裱花，可撒糖粉或点缀水果
+
+**关键材料**：消化饼干、细砂糖、无盐黄油、细砂糖、玉米淀粉、奶油奶酪
+
+**工艺要点**：重奶油的脂肪含量为36%到40%之间；准备模具，并在模具底部放置油纸。黄油放置室温软化；制作饼干底:
+
+**▶ 复制这段**：
+
+```
+纽约青柠奶酪蛋糕，蛋糕切面/整体，奶油裱花，可撒糖粉或点缀水果，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-030` 青柠芝士慕斯
+
+**成品视觉**：蛋糕切面/整体，奶油裱花，可撒糖粉或点缀水果
+
+**关键材料**：青柠戚风、奶油奶酪、淡奶油、细砂糖、吉利丁片、酸奶
+
+**工艺要点**：准备好所有原材料，吉利丁提前用冰水泡至15分钟以上，充分吸水变柔软。青柠用盐搓洗…；青柠削皮屑，注意只取表面绿色的部分，不能包含白色脉络的部分，会造成苦的口感。切碎…；泡好的吉利丁取出放入酸奶小碗里，放进微波炉里叮数秒，至吉利丁完全融化。混合酸奶和…
+
+**▶ 复制这段**：
+
+```
+青柠芝士慕斯，蛋糕切面/整体，奶油裱花，可撒糖粉或点缀水果，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-031` 青柠慕斯
+
+**成品视觉**：蛋糕切面/整体，奶油裱花，可撒糖粉或点缀水果
+
+**关键材料**：青柠戚风、奶油奶酪、淡奶油、牛奶、细砂糖、吉利丁片
+
+**工艺要点**：准备好所有原材料，吉利丁提前用冰水泡至15分钟以上，充分吸水变柔软。青柠用盐搓洗…；青柠削皮屑，注意只取表面绿色的部分，不能包含白色脉络的部分，会造成苦的口感。切碎…；奶油奶酪加细砂糖和牛奶，打发至顺滑
+
+**▶ 复制这段**：
+
+```
+青柠慕斯，蛋糕切面/整体，奶油裱花，可撒糖粉或点缀水果，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-032` 半熟蜂蜜蛋糕
+
+**成品视觉**：蛋糕切面/整体，奶油裱花，可撒糖粉或点缀水果
+
+**关键材料**：全蛋、蛋黄、细砂糖、蜂蜜、低筋面粉、香草精
+
+**工艺要点**：鸡蛋和蛋黄加入细砂糖（也可以用30g糖粉），在40度的热水中隔水打发至顺滑；倒入蜂蜜和香草精（可选，如果鸡蛋腥味重）再搅拌均匀；筛入面粉，用刮刀搅拌均匀至无颗粒
+
+**▶ 复制这段**：
+
+```
+半熟蜂蜜蛋糕，蛋糕切面/整体，奶油裱花，可撒糖粉或点缀水果，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-033` 佛卡夏面包
+
+**成品视觉**：面条盘绕，浇头/汤汁在上，点缀葱花/青菜
+
+**关键材料**：面粉、小麦粉、干酵母、盐、橄榄油、温热水
+
+**工艺要点**：在碗里放入面粉, 小麦粉,干酵母和少量盐调味；将橄榄油与温热水混合；将油水逐步倒入碗中混合
+
+**▶ 复制这段**：
+
+```
+佛卡夏面包，面条盘绕，浇头/汤汁在上，点缀葱花/青菜，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-034` 披萨
+
+**成品视觉**：披萨整张俯视，芝士拉丝，配料均匀
+
+**关键材料**：高筋面粉、盐、橄榄油、干酵母、糖、温热水
+
+**工艺要点**：将高筋面粉和盐倒入碗中；将温热水，橄榄油，干酵母和糖混合均匀；将油水倒入碗中和成面团
+
+**▶ 复制这段**：
+
+```
+披萨，披萨整张俯视，芝士拉丝，配料均匀，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-035` 法棍
+
+**成品视觉**：面包表皮金黄，考虑掰开展示气孔/层次
+
+**关键材料**：中筋/高筋面粉、盐、干酵母、室温水
+
+**工艺要点**：酵母用水化开，加入面粉和盐，搅拌至看不到干粉；室温发酵1小时。分别在30分钟，60分钟的时候拉伸折叠法面团；盖上保鲜纸，冰箱隔夜发酵
+
+**▶ 复制这段**：
+
+```
+法棍，面包表皮金黄，考虑掰开展示气孔/层次，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-036` 奶香馒头
+
+**成品视觉**：面条盘绕，浇头/汤汁在上，点缀葱花/青菜
+
+**关键材料**：中筋面粉、糖、干酵母、温热水、牛奶、植物油
+
+**工艺要点**：将糖和酵母倒入温热水中，搅拌均匀；将酵母水，牛奶和油倒入中筋面粉中并揉成团；醒5分钟后揉至光滑
+
+**▶ 复制这段**：
+
+```
+奶香馒头，面条盘绕，浇头/汤汁在上，点缀葱花/青菜，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-037` 舒芙蕾
+
+**成品视觉**：蛋糕切面/整体，奶油裱花，可撒糖粉或点缀水果
+
+**关键材料**：低筋面粉、鸡蛋、糖、牛奶、无盐黄油、额外准备黄油和糖涂抹模具
+
+**工艺要点**：用室温软化后的黄油均匀涂抹模具内侧，再倒入白糖，以滚轮方式转动，让模具内壁都沾满…；鸡蛋分蛋，将蛋白放置碗中冷藏备用。；蛋黄加入40g糖打发至颜色变淡，偏白。
+
+**▶ 复制这段**：
+
+```
+舒芙蕾，蛋糕切面/整体，奶油裱花，可撒糖粉或点缀水果，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-038` 千层蛋糕
+
+**成品视觉**：蛋糕切面/整体，奶油裱花，可撒糖粉或点缀水果
+
+**关键材料**：低筋面粉、玉米淀粉、无盐黄油、鸡蛋、牛奶、白糖
+
+**工艺要点**：制作千层：；果肉搅拌成泥，不需要太碎。；奶油打发至干性发泡。
+
+**▶ 复制这段**：
+
+```
+千层蛋糕，蛋糕切面/整体，奶油裱花，可撒糖粉或点缀水果，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-039` 贝果
+
+**成品视觉**：面包表皮金黄，考虑掰开展示气孔/层次
+
+**关键材料**：高筋面粉、水、干酵母、高筋面粉、细砂糖、麦芽粉
+
+**工艺要点**：中种面团混合成团，在发酵箱中发酵至两倍大。可冷藏也可室温发酵。；将主面团材料与中种面团混合成团，揉至光滑不粘。贝果含水量低所以不用考虑出膜。完成…；分为65g一个的剂子，每个揉成球状，表面光滑，继续冷藏发酵20分钟。
+
+**▶ 复制这段**：
+
+```
+贝果，面包表皮金黄，考虑掰开展示气孔/层次，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-040` Sorbete de Limon al cava
+
+**成品视觉**：冰淇淋球/冰沙，装在杯中，点缀薄荷或水果
+
+**关键材料**：柠檬、蛋白、细砂糖、Cava、盐、水
+
+**工艺要点**：柠檬刮皮，不可刮太深，白色部分会苦。；准备一个煮锅，倒入白糖，水和柠檬皮，中火煮开后关火放置冷却。；柠檬榨汁，将柠檬汁倒入煮锅中搅拌均匀。
+
+**▶ 复制这段**：
+
+```
+Sorbete de Limon al cava，冰淇淋球/冰沙，装在杯中，点缀薄荷或水果，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-041` Flan
+
+**成品视觉**：面条盘绕，浇头/汤汁在上，点缀葱花/青菜
+
+**关键材料**：大号鸡蛋、炼乳、全脂牛奶、香草精、白糖、饮用水
+
+**工艺要点**：先熬制糖浆，小奶锅里倒入250g糖，少量水，刚好浸到一半糖即可。开小火慢慢熬，等…；将糖浆倒入准备的模具中，然后侧面滚动，使其壁面上都均匀沾满糖浆。然后放置一旁等待…；在料理碗中加入鸡蛋，炼乳，牛奶和香草精，搅拌均匀成布丁液。
+
+**▶ 复制这段**：
+
+```
+Flan，面条盘绕，浇头/汤汁在上，点缀葱花/青菜，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-042` Crema Catalana
+
+**成品视觉**：面条盘绕，浇头/汤汁在上，点缀葱花/青菜
+
+**关键材料**：蛋黄、白糖、全脂牛奶、柠檬、橙子、肉桂棒
+
+**工艺要点**：鸡蛋蛋黄蛋白分离，只用蛋黄部分。橙子和柠檬削皮，注意不能削过头，白色的部分会发苦…；准备一口奶锅，加入牛奶，柠檬皮，橙皮和肉桂棒小火煮到接近微沸，但没有全沸的状态即…；在料理碗中加入蛋黄，白糖，玉米粉。搅拌均匀至没有颗粒后，倒入煮好的牛奶继续搅拌均…
+
+**▶ 复制这段**：
+
+```
+Crema Catalana，面条盘绕，浇头/汤汁在上，点缀葱花/青菜，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-043` 顺德炸牛奶
+
+**成品视觉**：金黄酥脆外壳，酥脆质感
+
+**关键材料**：牛奶、白糖、花奶、炼乳、盐、鹰栗粉
+
+**工艺要点**：先做牛奶混合液：将牛奶、花奶、炼乳、糖和盐放入碗中混合搅拌至糖融化，整体均匀。；然后做淀粉水：另起一个碗，放鹰栗粉和清水搅拌至没有粉粒，然后过筛确保没有残留，这…；准备一口锅小火加热，放入黄油，待黄油融化后倒入牛奶混合液进行加热。
+
+**▶ 复制这段**：
+
+```
+顺德炸牛奶，金黄酥脆外壳，酥脆质感，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `baking-044` 玉米杏仁柠檬蛋糕 Amalfi Lemon Cake
+
+**成品视觉**：蛋糕切面/整体，奶油裱花，可撒糖粉或点缀水果
+
+**关键材料**：香水柠檬、特级初榨橄榄油、大号鸡蛋、糖、杏仁粉、玉米粉
+
+**工艺要点**：起一锅水，火烧开。将香水柠檬放进去煮至彻底软化后，将柠檬取出，把柠檬里面的籽都去…；在搅拌碗中打入四个鸡蛋并倒入糖，搅拌至完全没有颗粒后，按顺序倒入柠檬橄榄液，杏仁…；烤箱160度需要预热，烤大约40分钟。 蛋糕表面如果上色较早，需要用锡纸盖上避免…
+
+**▶ 复制这段**：
+
+```
+玉米杏仁柠檬蛋糕 Amalfi Lemon Cake，蛋糕切面/整体，奶油裱花，可撒糖粉或点缀水果，烘焙甜点/面包，放在木质台面或白色小碟上，注意酥皮层次/奶油裱花/糖粉，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `drinks-001` 圣诞热红酒
+
+**成品视觉**：饮品装在玻璃杯中，色彩通透，有装饰
+
+**关键材料**：一瓶红酒、丁香20-30个、八角2颗、肉桂棒1根、冰糖3-5块、苹果一个
+
+**工艺要点**：红酒提前开瓶醒酒，高单宁的可以提前一天醒酒放置，低的提前2小时。；苹果去皮切块，橙子切半；丁香插橙子上，这样就不会散落在酒中
+
+**▶ 复制这段**：
+
+```
+圣诞热红酒，饮品装在玻璃杯中，色彩通透，有装饰，饮品装在玻璃杯中，冰块与装饰点缀，液体通透，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `drinks-002` Pimm's
+
+**成品视觉**：饮品装在玻璃杯中，色彩通透，有装饰
+
+**关键材料**：200ml Pimm's No.1、600ml 柠檬汽水、黄瓜、薄荷、橙子、草莓
+
+**工艺要点**：黄瓜切片，橙子切片；将Pimm's和柠檬汽水放入装满冰块的容器中，搅拌均匀；加入黄瓜片，橙子片，薄荷叶和草莓块，搅拌均匀即可
+
+**▶ 复制这段**：
+
+```
+Pimm's，饮品装在玻璃杯中，色彩通透，有装饰，饮品装在玻璃杯中，冰块与装饰点缀，液体通透，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `drinks-003` Sangria
+
+**成品视觉**：饮品装在玻璃杯中，色彩通透，有装饰
+
+**关键材料**：750ML红酒、半杯白兰地、1颗橙子、1个苹果、1个柠檬、1个肉桂棒
+
+**工艺要点**：柠檬切块，苹果切块，橙子切块；将水果，红酒，橙汁，白兰地于大号容器中混合；加糖调味，适当可加入汽水
+
+**▶ 复制这段**：
+
+```
+Sangria，饮品装在玻璃杯中，色彩通透，有装饰，饮品装在玻璃杯中，冰块与装饰点缀，液体通透，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+
+### `drinks-004` Mojito
+
+**成品视觉**：饮品装在玻璃杯中，色彩通透，有装饰
+
+**关键材料**：¼ 白朗姆、¼ 青柠汁、2/4 气泡水、薄荷叶、青柠
+
+**工艺要点**：青柠切块，薄荷洗净泡水；将青柠和薄荷都放入杯中，倒入糖；用棍状物轻压，使青柠出汁，薄荷出香气
+
+**▶ 复制这段**：
+
+```
+Mojito，饮品装在玻璃杯中，色彩通透，有装饰，饮品装在玻璃杯中，冰块与装饰点缀，液体通透，手绘食物插画，温暖的水彩+干净线条，柔和暖色调，白色或浅米色背景，单一菜品居中特写（俯视或 45° 视角），有手绘质感但写实还原食材与成品，方形 1:1，画面中不要任何文字
+```
+

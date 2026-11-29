@@ -116,11 +116,12 @@ async function syncWishesFromCloud() {
     const coll = wx.cloud.database().collection(WISH_COLLECTION)
     const all = []
     let skip = 0
-    const PAGE = 100
+    const PAGE = 20 // 客户端 limit 上限 20，超过会被静默截断
     for (;;) {
       const res = await coll.orderBy('createdAt', 'desc').skip(skip).limit(PAGE).get()
-      all.push.apply(all, res.data || [])
-      if ((res.data || []).length < PAGE) break
+      const batch = res.data || []
+      all.push.apply(all, batch)
+      if (batch.length < PAGE) break
       skip += PAGE
       if (skip > 5000) break // 安全阀
     }

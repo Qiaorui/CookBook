@@ -95,15 +95,14 @@
       </view>
     </view>
   </view>
-
-  <view class="src">来源：{{recipe.source}}</view>
 </view>
 
 <!-- 底部固定操作栏 -->
 <view class="action-bar" wx:if="{{recipe}}">
   <button class="bar-share" open-type="share" hover-class="btn-hover">分享</button>
-  <view wx:if="{{wished}}" class="bar-status" bindtap="goShopping">✓ 已加入点菜</view>
-  <button class="bar-btn {{wished ? 'ghost compact' : 'primary'}}" bindtap="onWish" hover-class="btn-hover">
-    {{wished ? '移除' : '＋ 加入点菜清单'}}
+  <button class="bar-btn {{wished ? 'ghost' : 'primary'}}" bindtap="onWish" hover-class="btn-hover">
+    <text wx:if="{{wished}}" class="bar-btn-main">✓ 已加入点菜</text>
+    <text wx:if="{{wished}}" class="bar-btn-sub">移除</text>
+    <text wx:else>＋ 加入点菜清单</text>
   </button>
 </view>
