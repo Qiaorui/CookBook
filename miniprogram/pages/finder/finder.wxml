@@ -20,16 +20,36 @@
            bindinput="onQuery" confirm-type="search" />
   </view>
 
-  <!-- 搜索结果 / 常用 -->
-  <view class="block">
-    <view class="block-title">{{query ? '搜索结果' : '常用食材'}}</view>
-    <view class="chips">
-      <view wx:if="{{!query}}" class="chip" wx:for="{{suggestions}}" wx:key="*this"
-            data-kw="{{item}}" bindtap="toggleIngredient">{{item}}</view>
-      <view wx:if="{{query}}" class="chip" wx:for="{{searchHits}}" wx:key="*this"
-            data-kw="{{item}}" bindtap="toggleIngredient">{{item}}</view>
-      <view wx:if="{{query && searchHits.length === 0}}" class="no-hit">没找到「{{query}}」</view>
+  <!-- 食材选择区：无已选 或 手动展开 或 正在搜索时显示；否则折叠 -->
+  <block wx:if="{{picked.length === 0 || pickerOpen || query}}">
+    <view class="block">
+      <!-- 搜索态 -->
+      <block wx:if="{{query}}">
+        <view class="block-title">搜索结果</view>
+        <view class="chips">
+          <view class="chip" wx:for="{{searchHits}}" wx:key="*this"
+                data-kw="{{item}}" bindtap="toggleIngredient">{{item}}</view>
+          <view wx:if="{{searchHits.length === 0}}" class="no-hit">没找到「{{query}}」</view>
+        </view>
+      </block>
+      <!-- 常用态：按分类分组 -->
+      <block wx:else>
+        <view class="block-title">常用食材</view>
+        <view wx:for="{{grouped}}" wx:key="cat" wx:for-item="grp" class="ig-group">
+          <view class="ig-label">{{grp.label}}</view>
+          <view class="chips">
+            <view class="chip" wx:for="{{grp.items}}" wx:key="*this"
+                  data-kw="{{item}}" bindtap="toggleIngredient">{{item}}</view>
+          </view>
+        </view>
+        <view wx:if="{{picked.length}}" class="picker-collapse" bindtap="closePicker">收起食材选择 ↑</view>
+      </block>
     </view>
+  </block>
+
+  <!-- 已选且未展开：折叠成一条，让结果上移 -->
+  <view wx:if="{{picked.length && !pickerOpen && !query}}" class="add-more" bindtap="openPicker">
+    ＋ 继续加食材
   </view>
 
   <!-- 结果 -->

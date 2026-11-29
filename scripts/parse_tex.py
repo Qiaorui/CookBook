@@ -229,10 +229,15 @@ def parse_material_table(body):
         # 取各用量列；某格可能是 \multicolumn{3}{|c|}{几滴}（跨列值）
         amounts = []
         idx = 1
+        # 取各用量列；某格可能是 \multicolumn{3}{|c|}{几滴}（跨列同值）
+        amounts = []
+        idx = 1
         while idx < len(cells):
             span, content = _parse_multicolumn(cells[idx])
             if span is not None:
-                amounts.append(clean(content))
+                # 跨 n 列 = 这 n 列的值都相同，复制 n 份
+                val = clean(content)
+                amounts.extend([val] * span)
                 idx += 1
             else:
                 amounts.append(clean(cells[idx]))
@@ -371,15 +376,53 @@ def normalize_ingredient(name):
     return out
 
 
+# 基础调料：默认家里都有，"找菜"不推荐（搜索仍可搜到）。子串匹配。
+PANTRY_WORDS = [
+    "盐", "糖", "油", "水", "酱油", "醋", "料酒", "黄酒", "米酒", "白酒", "清酒",
+    "味醂", "味霖", "胡椒", "花椒", "淀粉", "味精", "鸡精", "鸡粉", "小苏打",
+    "泡打粉", "酵母", "香草精", "香草精华", "香油", "八角", "桂皮", "香叶",
+    "孜然", "五香粉", "老抽", "生抽", "冰", "开水", "热水", "冷水", "温水",
+    "饮用水", "清水", "矿泉水", "室温水", "沸水", "常温水",
+]
+
+# 分类规则：按关键词子串判断（顺序敏感，先具体后泛）
+CATEGORY_RULES = [
+    ("egg_dairy", ["蛋", "奶", "黄油", "芝士", "奶酪", "奶油", "马斯卡彭", "酸奶", "炼乳", "乳"]),
+    ("seafood", ["鱼", "虾", "蟹", "鱿", "章鱼", "贝", "蛤", "蚝", "海虹", "扇贝",
+                 "墨鱼", "海米", "鳕", "鲈", "龙头"]),
+    ("meat", ["牛", "猪", "羊", "鸡", "鸭", "鹅", "五花", "里脊", "排骨", "肉",
+              "火腿", "腊肠", "培根", "牛腩", "牛腱", "蹄", "骨"]),
+    # 调料酱汁先于水果/主食/蔬菜：避免"白葡萄酒"被当"葡萄"、"辣椒粉"被当"粉"
+    ("seasoning", ["酱", "酒", "甘", "果胶", "藏红花", "香草", "可可", "抹茶", "色",
+                   "椒粉", "辣椒粉", "咖喱", "芷", "蔻", "百里香", "薄荷", "牛至", "罗勒", "迷迭香"]),
+    ("fruit", ["苹果", "香蕉", "橙", "柠檬", "青柠", "莓", "葡萄", "栗子", "芒果",
+               "菠萝", "草莓", "牛油果", "金桔", "桃", "枣"]),
+    ("grain", ["面", "米", "粉", "饭", "面包", "吐司", "薯", "燕麦", "糯米", "意面", "粉条", "粉丝"]),
+    ("veg", ["菜", "葱", "姜", "蒜", "椒", "茄", "瓜", "萝卜", "土豆", "番茄", "西红柿",
+             "洋葱", "蘑菇", "香菇", "口蘑", "豆", "笋", "藕", "芹", "菠菜", "南瓜", "山药",
+             "胡萝卜", "青豆", "玉米", "花菜", "西兰花", "韭菜", "空心菜", "香芋"]),
+]
+
+
+def is_pantry(kw):
+    return any(w in kw for w in PANTRY_WORDS)
+
+
+def classify(kw):
+    for cat, words in CATEGORY_RULES:
+        if any(w in kw for w in words):
+            return cat
+    return "other"
+
+
 def build_ingredient_index(recipes):
     """构建 食材 -> 菜谱id列表 的倒排索引。
 
-    每条记录带显示名（首次出现时保留原始全名，便于展示）。
-    返回: { "keyword": {"display": "五花肉", "recipes": ["asia-001", ...]}, ... }
+    每条记录：{display, recipes:[...], pantry: bool, cat: 'meat'|'seafood'|...}
     """
     index = {}
     for r in recipes:
-        seen_in_recipe = set()  # 一道菜里多个食材拆出同名关键词，只记一次
+        seen_in_recipe = set()
         for m in r["materials"]:
             for kw in normalize_ingredient(m["name"]):
                 if not kw or kw in seen_in_recipe:
@@ -388,7 +431,18 @@ def build_ingredient_index(recipes):
                 e = index.setdefault(kw, {"display": kw, "recipes": []})
                 if r["id"] not in e["recipes"]:
                     e["recipes"].append(r["id"])
+    # 补 pantry / cat
+    for kw, e in index.items():
+        e["pantry"] = is_pantry(kw)
+        e["cat"] = classify(kw)
     return index
+
+
+CATEGORY_LABELS = {
+    "meat": "肉禽", "seafood": "海鲜", "egg_dairy": "蛋奶",
+    "grain": "主食", "veg": "蔬菜", "fruit": "水果",
+    "seasoning": "调料酱汁", "other": "其他",
+}
 
 
 def main():
@@ -457,6 +511,7 @@ def main():
         "recipes": recipes,
         "references": references,
         "ingredients": build_ingredient_index(recipes),
+        "ingredientCategories": CATEGORY_LABELS,
     }
 
     os.makedirs(OUT_DIR, exist_ok=True)

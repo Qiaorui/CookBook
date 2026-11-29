@@ -86,6 +86,7 @@ App({
     references: data.references,
     categories: data.categories,
     ingredients: data.ingredients || {},
+    ingredientCategories: data.ingredientCategories || {},
     auth: { status: 'approved', isAdmin: false, openid: '' },
   },
 

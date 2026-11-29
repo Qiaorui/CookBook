@@ -385,7 +385,7 @@ module.exports = {
         },
         {
           "group": "",
-          "name": "糖(最好是冰糖)",
+          "name": "冰糖",
           "amounts": [
             "100g"
           ]
@@ -3740,12 +3740,12 @@ module.exports = {
       "id": "asia-034",
       "category": "asia",
       "categoryName": "亚洲餐",
-      "name": "爆炒蛭子",
+      "name": "爆炒蛏子",
       "variant": null,
       "materials": [
         {
           "group": "",
-          "name": "蛭子",
+          "name": "蛏子",
           "amounts": [
             ""
           ]
@@ -4098,7 +4098,11 @@ module.exports = {
           "subs": []
         },
         {
-          "text": "温水揉面至三光后，醒面2小时",
+          "text": "所有材料混合，温水揉面至三光后，醒面2小时",
+          "subs": []
+        },
+        {
+          "text": "擀成适合厚度，撒点手粉后可以叠起来然后切出一条条面条。",
           "subs": []
         }
       ],
@@ -6109,8 +6113,8 @@ module.exports = {
       "id": "asia-055",
       "category": "asia",
       "categoryName": "亚洲餐",
-      "name": "广式萝卜牛腩煲（老饭骨版）",
-      "variant": null,
+      "name": "广式萝卜牛腩煲",
+      "variant": "老饭骨版",
       "materials": [
         {
           "group": "",
@@ -6332,8 +6336,8 @@ module.exports = {
       "id": "asia-056",
       "category": "asia",
       "categoryName": "亚洲餐",
-      "name": "广式萝卜牛腩煲（简单版）",
-      "variant": null,
+      "name": "广式萝卜牛腩煲",
+      "variant": "简单版",
       "materials": [
         {
           "group": "",
@@ -6907,102 +6911,193 @@ module.exports = {
       "category": "asia",
       "categoryName": "亚洲餐",
       "name": "佛跳墙",
-      "variant": null,
+      "variant": "金汤版",
       "materials": [
         {
-          "group": "",
-          "name": "猪颈肉/梅花肉",
+          "group": "鸡汤",
+          "name": "三年以上老母鸡",
           "amounts": [
-            ""
+            "1只"
           ]
         },
         {
-          "group": "",
-          "name": "小苏打",
+          "group": "鸡汤",
+          "name": "鸡脚",
           "amounts": [
-            ""
+            "8个"
           ]
         },
         {
-          "group": "",
-          "name": "盐",
+          "group": "鸡汤",
+          "name": "猪蹄",
           "amounts": [
-            ""
+            "2个"
           ]
         },
         {
-          "group": "",
+          "group": "鸡汤",
+          "name": "猪脊骨",
+          "amounts": [
+            "适量"
+          ]
+        },
+        {
+          "group": "鸡汤",
+          "name": "猪扇骨",
+          "amounts": [
+            "适量"
+          ]
+        },
+        {
+          "group": "鸡汤",
           "name": "黄酒",
           "amounts": [
             ""
           ]
         },
         {
-          "group": "",
+          "group": "鸡汤",
+          "name": "葱",
+          "amounts": [
+            ""
+          ]
+        },
+        {
+          "group": "鸡汤",
           "name": "姜",
           "amounts": [
             ""
           ]
         },
         {
-          "group": "",
-          "name": "鸡蛋",
+          "group": "鸡汤",
+          "name": "白胡椒粒",
           "amounts": [
             ""
           ]
         },
         {
-          "group": "",
-          "name": "香油",
+          "group": "金汤",
+          "name": "小金瓜",
+          "amounts": [
+            "2个"
+          ]
+        },
+        {
+          "group": "金汤",
+          "name": "南瓜",
+          "amounts": [
+            "1个"
+          ]
+        },
+        {
+          "group": "金汤",
+          "name": "胡萝卜",
+          "amounts": [
+            "1根"
+          ]
+        },
+        {
+          "group": "金汤",
+          "name": "盐",
           "amounts": [
             ""
           ]
         },
         {
-          "group": "",
+          "group": "金汤",
+          "name": "糖",
+          "amounts": [
+            ""
+          ]
+        },
+        {
+          "group": "金汤",
+          "name": "味精",
+          "amounts": [
+            ""
+          ]
+        },
+        {
+          "group": "金汤",
+          "name": "鸡汁",
+          "amounts": [
+            ""
+          ]
+        },
+        {
+          "group": "金汤",
           "name": "胡椒粉",
           "amounts": [
             ""
           ]
         },
         {
-          "group": "",
-          "name": "黄瓜",
+          "group": "金汤",
+          "name": "水淀粉（用土豆粉）",
           "amounts": [
             ""
           ]
         },
         {
-          "group": "",
-          "name": "红薯淀粉",
+          "group": "装盅材料",
+          "name": "海参",
           "amounts": [
             ""
           ]
         },
         {
-          "group": "",
-          "name": "老桃仁",
+          "group": "装盅材料",
+          "name": "蹄筋",
           "amounts": [
             ""
           ]
         },
         {
-          "group": "",
-          "name": "黄豆酱",
+          "group": "装盅材料",
+          "name": "瑶柱",
           "amounts": [
             ""
           ]
         },
         {
-          "group": "",
-          "name": "甜面酱",
+          "group": "装盅材料",
+          "name": "杏鲍菇",
           "amounts": [
             ""
           ]
         },
         {
-          "group": "",
-          "name": "糖",
+          "group": "装盅材料",
+          "name": "素翅/鱼翅",
+          "amounts": [
+            ""
+          ]
+        },
+        {
+          "group": "装盅材料",
+          "name": "鸽子蛋/鹌鹑蛋",
+          "amounts": [
+            ""
+          ]
+        },
+        {
+          "group": "装盅材料",
+          "name": "鸟胶/鱼胶",
+          "amounts": [
+            ""
+          ]
+        },
+        {
+          "group": "装盅材料",
+          "name": "鲍鱼",
+          "amounts": [
+            ""
+          ]
+        },
+        {
+          "group": "装盅材料",
+          "name": "金华火腿",
           "amounts": [
             ""
           ]
@@ -7013,7 +7108,94 @@ module.exports = {
       ],
       "steps": [
         {
-          "text": "起一口煮锅热油热锅后，下生姜，大葱和洋葱炒香后，转小火加入大量酱油后，等待烧沸。",
+          "text": "鸡汤：",
+          "subs": [
+            {
+              "text": "鸡汤各材料洗干净，鸡剁开去除内脏洗净，切大块备用；葱切段，姜切片；",
+              "subs": []
+            },
+            {
+              "text": "冷水把鸡脚、猪蹄、猪脊骨、猪扇骨下锅开大火焯水，打完沫子后加黄酒将脏器味去干净。然后倒出来用热水洗干净，去掉残留的血沫。",
+              "subs": []
+            },
+            {
+              "text": "重新起一锅清水，加入刚才焯水好的食材以及切好的鸡肉。倒上质量好一些的黄酒，佛跳墙的重要核心材料就是这一步加入的黄酒。加入葱姜去腥；加入白胡椒粒。大火煮转小火慢炖4小时，或者用高压锅压1小时。",
+              "subs": []
+            },
+            {
+              "text": "进行冲汤，就是开大火把锅里的骨肉都煮烂煮碎，使里面的胶原蛋白和风味完全融到汤里。汤色应该是奶白色，上面会浮着一层黄色的鸡油。熬完把食材都过滤掉，保留高汤备用。",
+              "subs": []
+            }
+          ]
+        },
+        {
+          "text": "金汤：",
+          "subs": [
+            {
+              "text": "南瓜去皮去籽切片；胡萝卜去皮切片；配比按胡萝卜1：金瓜2：南瓜2来配。",
+              "subs": []
+            },
+            {
+              "text": "准备一口锅将食材倒入，然后下足够多的油刚好没过食材，开火开始炸。",
+              "subs": []
+            },
+            {
+              "text": "炸至软透后，加水煮。",
+              "subs": []
+            },
+            {
+              "text": "水煮开后关火，把材料连着油和水倒入破壁机里打成南瓜酱。",
+              "subs": []
+            },
+            {
+              "text": "起一口锅小火，倒入之前备好的鸡汤。加糖、盐和少量味精进行调味。糖是为了增加一点鲜味，不要加糖，入口回甘，不能吃出甜味。并且考虑到南瓜本身带有甜味，所以注意不能放多。加一点鸡汁增加咸鲜味。加入少量胡椒粉去腥。最后加入之前做好的南瓜酱进行调色调味。 注意，不需要倒入全部南瓜酱，最好是一勺一勺来调到合适程度。",
+              "subs": []
+            },
+            {
+              "text": "味道和颜色调好后开始勾芡。传统来说都用食物里的胶质就能达到合适的稠度质感。现在汤不够就可以用水淀粉进行额外勾芡，让汤变成流芡状态。勾芡时注意，要关火打芡，不然容易糊。每次打匀了以后再开小火让生粉熟透。然后再关火继续打一点芡水，以此循环直到合适的稠度质感后，用篦子过滤，确保没有颗粒即可。",
+              "subs": []
+            }
+          ]
+        },
+        {
+          "text": "装盅材料准备：",
+          "subs": [
+            {
+              "text": "若用到海鲜干货，则全部提前泡发。",
+              "subs": []
+            },
+            {
+              "text": "鲍鱼焯水，水微沸即可捞出，这样可以用手指就能把鲍鱼抠出来。然后放入盐和淀粉把鲍鱼表面的黑膜和粘液去干净，用水冲洗。也可以用刷子刷干净。 切十字花刀备用。",
+              "subs": []
+            },
+            {
+              "text": "鸟胶、蹄筋和海参切段，改成方便放入盅中的大小；杏鲍菇切片；火腿切片。",
+              "subs": []
+            },
+            {
+              "text": "杏鲍菇过油炸一下，这样更吸味。",
+              "subs": []
+            },
+            {
+              "text": "鸽子蛋煮熟剥皮，用热水烫一下，趁热蘸上一圈老抽，这样容易上色。然后热锅热油下蛋烧出虎皮即可。这样蛋可以吸味。",
+              "subs": []
+            },
+            {
+              "text": "所有海鲜食材飞水加点黄酒去腥，水开就好，盛出备用。",
+              "subs": []
+            },
+            {
+              "text": "另起一锅，把之前熬好的金汤里取一部分，然后加入刚才飞水好的海鲜食材进去煨一下入味。目的是把刚才飞水时的水分收掉。盛出备用",
+              "subs": []
+            }
+          ]
+        },
+        {
+          "text": "开始装盅，把火腿、杏鲍菇垫底，接着放入海鲜食材，然后放上素翅和鸽子蛋，最后冲入金汤。",
+          "subs": []
+        },
+        {
+          "text": "盖盖裹上保鲜纸，在蒸箱里蒸一小时。",
           "subs": []
         }
       ],
@@ -9067,6 +9249,14 @@ module.exports = {
       ],
       "steps": [
         {
+          "text": "重点在于材料搭配和酱汁。 酱汁就参考材料栏里的混合就好了。 配菜搭配按自己喜好自由组合。",
+          "subs": []
+        },
+        {
+          "text": "煎汉堡肉的时候需要注意，汉堡肉从冰箱里拿出来后要回室温，跟煎牛排一样。要用铸铁锅或者不锈钢锅，足够热的时候再下汉堡肉。",
+          "subs": []
+        },
+        {
           "text": "如果要加入芝士的话，建议将汉堡肉下锅煎的时候，一面煎完翻面后，将芝士放在已经煎熟的那面，然后盖上盖，使其溶化。这样要求汉堡要只能翻一次面，需要注意控制时间。",
           "subs": []
         }
@@ -9678,7 +9868,31 @@ module.exports = {
       ],
       "steps": [
         {
-          "text": "制作细节待补充",
+          "text": "制作面团。 将中筋面粉、盐（以及糖，如配方含糖）混合。无盐黄油切成小块，与粉类搓揉成粗砂状，保留少量豌豆大小的黄油粒。冷水（传统酥皮另加柠檬汁或醋）一次性倒入，用指尖或刮板轻轻混合至无干粉、可成团即可，切忌过度揉面，以免面筋过强导致烘烤时收缩变形。将面团整形成略扁的方形或长方形，用保鲜膜包紧，冷藏静置至少1到2 小时（传统做法常冷藏过夜），使面团充分松弛、硬度接近冷藏黄油。",
+          "subs": []
+        },
+        {
+          "text": "制作黄油团。 将黄油团材料中的中筋面粉与无盐黄油混合至完全均匀、无干粉颗粒。将混合物放在两张烘焙纸或保鲜膜之间，擀成规整的正方形或长方形薄片，厚度约 1到1.5 cm，冷藏定型备用。黄油团的硬度应与松弛后的面团一致：过硬则擀压时易断裂、撑破面皮，过软则容易漏油。",
+          "subs": []
+        },
+        {
+          "text": "包油。 取出面团，在撒薄粉的台面上擀成正方形或长方形，面积约为黄油片的两倍，中央略厚、四边略薄。将冷藏黄油团取出，放在面皮中央，可将黄油片以对角方向放置。把面皮四角或四边向中心折起，将黄油完全包裹，捏紧接缝，确保不留任何暴露的黄油；包裹时尽量排出空气，避免后续擀压起泡。包好后，用擀面杖在面团表面轻轻按压，使黄油在面皮内分布均匀，再开始第一次擀折。",
+          "subs": []
+        },
+        {
+          "text": "第一次折叠。 将包好油的面团擀成长方形，长度约为宽度的3 倍。进行单折：先将一端的1/3折向中间，再将另一端1/3叠上去，形成三层。这就是一次 折叠。折好后用保鲜膜包好，冷藏静置30 分钟。",
+          "subs": []
+        },
+        {
+          "text": "重复折叠。 取出面团，旋转90°，使开口方向朝向自己，再次擀成长方形并完成一次三折。传统法式酥皮通常完成5--6 次单折：可每折2 次 后冷藏静置至少30 分钟；如果面团或黄油偏软，则每次折叠后都冷藏30 分钟再继续。每次折叠前确认面团与黄油仍处于低温、硬度一致的状态；若边缘出现黄油渗出，立即撒少量面粉并冷藏后再操作。",
+          "subs": []
+        },
+        {
+          "text": "最终松弛与使用。 完成全部折叠后，将酥皮面团包紧，冷藏静置至少 2 小时，传统做法常冷藏过夜，使面筋完全松弛、黄油层重新结晶稳定。使用时取出，擀至所需厚度（通常 2-3 mm），切割成型。切割时尽量使用锋利的刀垂直下切，避免来回拖拽，以保持层次边缘清晰、烘烤时均匀起发。",
+          "subs": []
+        },
+        {
+          "text": "万用酥皮可折 4--5 次、甜品酥皮因含糖可折 5 次左右；传统酥皮以 6 次单折为经典，层次最细密。不过无论折几次，低温、等硬度、充分静置这三条原则不变。",
           "subs": []
         }
       ],
@@ -9760,8 +9974,8 @@ module.exports = {
           "name": "柠檬汁",
           "amounts": [
             "几滴",
-            "",
-            ""
+            "几滴",
+            "几滴"
           ]
         },
         {
@@ -14425,7 +14639,36 @@ module.exports = {
       "columns": [
         "约40条份量"
       ],
-      "steps": [],
+      "steps": [
+        {
+          "text": "先做牛奶混合液：将牛奶、花奶、炼乳、糖和盐放入碗中混合搅拌至糖融化，整体均匀。",
+          "subs": []
+        },
+        {
+          "text": "然后做淀粉水：另起一个碗，放鹰栗粉和清水搅拌至没有粉粒，然后过筛确保没有残留，这样成品质量有保障。",
+          "subs": []
+        },
+        {
+          "text": "准备一口锅小火加热，放入黄油，待黄油融化后倒入牛奶混合液进行加热。",
+          "subs": []
+        },
+        {
+          "text": "直到开始冒小泡后改最小火，然后开始慢慢倒入淀粉水不断搅拌。注意，需要一边加一边不断朝一个方向进行搅拌，一定要小心，容易凝结不均匀。一直搅拌到上劲，用铲子铲一下拿起来能看到很薄很长的糊慢慢挂下来，并且duang duang duang的有弹性柔软的样子。",
+          "subs": []
+        },
+        {
+          "text": "准备一个容器，刷点油避免粘。把加热好的牛奶糊倒进去准备冷却定型。 可以室温下先放凉后铺上保鲜膜然后放入冰箱降温1小时即可。",
+          "subs": []
+        },
+        {
+          "text": "定型后的奶块取出后，切成手指长度，比手指略粗一点的大小即可。",
+          "subs": []
+        },
+        {
+          "text": "最后开始油炸。可以选择用吐司包裹，然后用鸡蛋液封边的方式；也可以用鸡蛋液裹一圈然后再裹一层面包糠的方式。下到热好的油锅炸直金黄色即可出锅，不用复炸。顺德做法的话就选择吐司皮来做，需要切边。",
+          "subs": []
+        }
+      ],
       "note": "",
       "source": "mainmatter/3_烘培.tex"
     },
@@ -14968,7 +15211,9 @@ module.exports = {
         "asia-047",
         "asia-058",
         "asia-059"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "排骨": {
       "display": "排骨",
@@ -14977,14 +15222,15 @@ module.exports = {
         "asia-002",
         "asia-029",
         "asia-043"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "糖": {
       "display": "糖",
       "recipes": [
         "asia-001",
         "asia-002",
-        "asia-003",
         "asia-004",
         "asia-007",
         "asia-010",
@@ -15014,7 +15260,9 @@ module.exports = {
         "baking-039",
         "baking-044",
         "drinks-003"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "盐": {
       "display": "盐",
@@ -15097,7 +15345,9 @@ module.exports = {
         "baking-039",
         "baking-040",
         "baking-043"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "酱油": {
       "display": "酱油",
@@ -15138,7 +15388,9 @@ module.exports = {
         "asia-058",
         "asia-059",
         "asia-062"
-      ]
+      ],
+      "pantry": true,
+      "cat": "seasoning"
     },
     "黄酒": {
       "display": "黄酒",
@@ -15159,7 +15411,9 @@ module.exports = {
         "asia-060",
         "asia-061",
         "asia-062"
-      ]
+      ],
+      "pantry": true,
+      "cat": "seasoning"
     },
     "大葱": {
       "display": "大葱",
@@ -15183,7 +15437,9 @@ module.exports = {
         "asia-059",
         "asia-062",
         "western-014"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "生姜": {
       "display": "生姜",
@@ -15210,7 +15466,9 @@ module.exports = {
         "asia-055",
         "asia-062",
         "western-009"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "八角": {
       "display": "八角",
@@ -15226,7 +15484,9 @@ module.exports = {
         "asia-054",
         "asia-056",
         "asia-062"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "桂皮": {
       "display": "桂皮",
@@ -15236,7 +15496,9 @@ module.exports = {
         "asia-015",
         "asia-052",
         "asia-062"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "香叶": {
       "display": "香叶",
@@ -15250,7 +15512,9 @@ module.exports = {
         "asia-056",
         "asia-062",
         "western-015"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "花椒": {
       "display": "花椒",
@@ -15259,7 +15523,9 @@ module.exports = {
         "asia-028",
         "asia-031",
         "asia-032"
-      ]
+      ],
+      "pantry": true,
+      "cat": "veg"
     },
     "小葱": {
       "display": "小葱",
@@ -15277,25 +15543,33 @@ module.exports = {
         "asia-047",
         "asia-057",
         "western-011"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "小萝卜": {
       "display": "小萝卜",
       "recipes": [
         "asia-002"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "橘子皮": {
       "display": "橘子皮",
       "recipes": [
         "asia-002"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "柚子皮": {
       "display": "柚子皮",
       "recipes": [
         "asia-002"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "蒜": {
       "display": "蒜",
@@ -15329,7 +15603,9 @@ module.exports = {
         "western-012",
         "western-014",
         "western-015"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "香菜": {
       "display": "香菜",
@@ -15341,7 +15617,9 @@ module.exports = {
         "asia-052",
         "asia-055",
         "western-011"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "白蔻": {
       "display": "白蔻",
@@ -15349,14 +15627,32 @@ module.exports = {
         "asia-002",
         "asia-053",
         "asia-055"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
+    },
+    "冰糖": {
+      "display": "冰糖",
+      "recipes": [
+        "asia-003",
+        "asia-015",
+        "asia-052",
+        "asia-053",
+        "asia-056",
+        "asia-058",
+        "baking-017"
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "猪里脊": {
       "display": "猪里脊",
       "recipes": [
         "asia-004",
         "asia-044"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "胡椒粉": {
       "display": "胡椒粉",
@@ -15374,7 +15670,9 @@ module.exports = {
         "asia-060",
         "asia-061",
         "western-009"
-      ]
+      ],
+      "pantry": true,
+      "cat": "seasoning"
     },
     "料酒": {
       "display": "料酒",
@@ -15400,7 +15698,9 @@ module.exports = {
         "asia-052",
         "asia-053",
         "asia-054"
-      ]
+      ],
+      "pantry": true,
+      "cat": "seasoning"
     },
     "淀粉": {
       "display": "淀粉",
@@ -15414,7 +15714,9 @@ module.exports = {
         "asia-040",
         "asia-042",
         "asia-045"
-      ]
+      ],
+      "pantry": true,
+      "cat": "grain"
     },
     "米醋": {
       "display": "米醋",
@@ -15422,13 +15724,17 @@ module.exports = {
         "asia-004",
         "asia-005",
         "asia-006"
-      ]
+      ],
+      "pantry": true,
+      "cat": "grain"
     },
     "牛五花肉": {
       "display": "牛五花肉",
       "recipes": [
         "asia-005"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "洋葱": {
       "display": "洋葱",
@@ -15453,7 +15759,9 @@ module.exports = {
         "western-015",
         "western-020",
         "western-021"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "姜": {
       "display": "姜",
@@ -15475,14 +15783,18 @@ module.exports = {
         "asia-057",
         "asia-060",
         "asia-061"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "味醂": {
       "display": "味醂",
       "recipes": [
         "asia-005",
         "asia-006"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "清酒": {
       "display": "清酒",
@@ -15490,7 +15802,9 @@ module.exports = {
         "asia-005",
         "asia-006",
         "asia-039"
-      ]
+      ],
+      "pantry": true,
+      "cat": "seasoning"
     },
     "白糖": {
       "display": "白糖",
@@ -15505,19 +15819,25 @@ module.exports = {
         "baking-041",
         "baking-042",
         "baking-043"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "浓缩日式高汤": {
       "display": "浓缩日式高汤",
       "recipes": [
         "asia-005"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "浓缩日式荞麦面蘸料": {
       "display": "浓缩日式荞麦面蘸料",
       "recipes": [
         "asia-005"
-      ]
+      ],
+      "pantry": false,
+      "cat": "grain"
     },
     "鸡腿肉": {
       "display": "鸡腿肉",
@@ -15525,7 +15845,9 @@ module.exports = {
         "asia-006",
         "asia-018",
         "asia-024"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "鸡蛋": {
       "display": "鸡蛋",
@@ -15540,7 +15862,6 @@ module.exports = {
         "asia-037",
         "asia-045",
         "asia-060",
-        "asia-061",
         "western-001",
         "western-003",
         "western-011",
@@ -15557,7 +15878,9 @@ module.exports = {
         "baking-037",
         "baking-038",
         "baking-043"
-      ]
+      ],
+      "pantry": false,
+      "cat": "egg_dairy"
     },
     "柠檬汁": {
       "display": "柠檬汁",
@@ -15569,20 +15892,26 @@ module.exports = {
         "baking-014",
         "baking-023",
         "baking-025"
-      ]
+      ],
+      "pantry": false,
+      "cat": "fruit"
     },
     "鸡肉": {
       "display": "鸡肉",
       "recipes": [
         "asia-007"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "栗子": {
       "display": "栗子",
       "recipes": [
         "asia-007",
         "baking-020"
-      ]
+      ],
+      "pantry": false,
+      "cat": "fruit"
     },
     "葱": {
       "display": "葱",
@@ -15598,8 +15927,11 @@ module.exports = {
         "asia-032",
         "asia-034",
         "asia-035",
-        "asia-036"
-      ]
+        "asia-036",
+        "asia-061"
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "老抽": {
       "display": "老抽",
@@ -15608,7 +15940,9 @@ module.exports = {
         "asia-032",
         "asia-042",
         "asia-054"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "胡萝卜": {
       "display": "胡萝卜",
@@ -15622,10 +15956,13 @@ module.exports = {
         "asia-044",
         "asia-052",
         "asia-054",
+        "asia-061",
         "western-009",
         "western-014",
         "western-015"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "土豆": {
       "display": "土豆",
@@ -15641,7 +15978,9 @@ module.exports = {
         "western-015",
         "western-017",
         "western-018"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "花椒粉": {
       "display": "花椒粉",
@@ -15653,7 +15992,9 @@ module.exports = {
         "asia-019",
         "asia-020",
         "asia-021"
-      ]
+      ],
+      "pantry": true,
+      "cat": "seasoning"
     },
     "干辣椒": {
       "display": "干辣椒",
@@ -15662,13 +16003,17 @@ module.exports = {
         "asia-024",
         "asia-052",
         "asia-062"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "带脂肪的猪肉": {
       "display": "带脂肪的猪肉",
       "recipes": [
         "asia-009"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "牛奶": {
       "display": "牛奶",
@@ -15694,13 +16039,17 @@ module.exports = {
         "baking-037",
         "baking-038",
         "baking-043"
-      ]
+      ],
+      "pantry": false,
+      "cat": "egg_dairy"
     },
     "黑椒粉": {
       "display": "黑椒粉",
       "recipes": [
         "asia-009"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "辣椒粉": {
       "display": "辣椒粉",
@@ -15709,7 +16058,9 @@ module.exports = {
         "asia-017",
         "asia-019",
         "asia-021"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "孜然": {
       "display": "孜然",
@@ -15718,7 +16069,9 @@ module.exports = {
         "asia-019",
         "asia-020",
         "western-015"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "鸡": {
       "display": "鸡",
@@ -15727,48 +16080,62 @@ module.exports = {
         "asia-030",
         "asia-031",
         "asia-035"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "香菇": {
       "display": "香菇",
       "recipes": [
         "asia-010",
         "asia-042"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "茄子": {
       "display": "茄子",
       "recipes": [
         "asia-011",
         "asia-023"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "蒸鱼豉油": {
       "display": "蒸鱼豉油",
       "recipes": [
         "asia-011",
         "asia-012"
-      ]
+      ],
+      "pantry": true,
+      "cat": "seafood"
     },
     "辣椒酱": {
       "display": "辣椒酱",
       "recipes": [
         "asia-011"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "孜然粉": {
       "display": "孜然粉",
       "recipes": [
         "asia-011",
         "asia-017"
-      ]
+      ],
+      "pantry": true,
+      "cat": "grain"
     },
     "鲈鱼": {
       "display": "鲈鱼",
       "recipes": [
         "asia-012",
         "western-006"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seafood"
     },
     "红椒": {
       "display": "红椒",
@@ -15776,7 +16143,9 @@ module.exports = {
         "asia-012",
         "asia-034",
         "western-014"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "鱿鱼": {
       "display": "鱿鱼",
@@ -15785,13 +16154,17 @@ module.exports = {
         "asia-017",
         "western-001",
         "western-014"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seafood"
     },
     "韭菜": {
       "display": "韭菜",
       "recipes": [
         "asia-013"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "大蒜": {
       "display": "大蒜",
@@ -15808,7 +16181,9 @@ module.exports = {
         "western-019",
         "western-020",
         "western-021"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "虾": {
       "display": "虾",
@@ -15816,21 +16191,27 @@ module.exports = {
         "asia-014",
         "western-007",
         "western-019"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seafood"
     },
     "面包糠": {
       "display": "面包糠",
       "recipes": [
         "asia-014",
         "baking-043"
-      ]
+      ],
+      "pantry": false,
+      "cat": "grain"
     },
     "椒盐": {
       "display": "椒盐",
       "recipes": [
         "asia-014",
         "asia-040"
-      ]
+      ],
+      "pantry": true,
+      "cat": "veg"
     },
     "玉米淀粉": {
       "display": "玉米淀粉",
@@ -15840,7 +16221,9 @@ module.exports = {
         "baking-024",
         "baking-029",
         "baking-038"
-      ]
+      ],
+      "pantry": true,
+      "cat": "grain"
     },
     "面粉": {
       "display": "面粉",
@@ -15852,13 +16235,17 @@ module.exports = {
         "western-001",
         "baking-019",
         "baking-033"
-      ]
+      ],
+      "pantry": false,
+      "cat": "grain"
     },
     "牛腩": {
       "display": "牛腩",
       "recipes": [
         "asia-015"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "西红柿": {
       "display": "西红柿",
@@ -15866,24 +16253,17 @@ module.exports = {
         "asia-015",
         "western-011",
         "western-014"
-      ]
-    },
-    "冰糖": {
-      "display": "冰糖",
-      "recipes": [
-        "asia-015",
-        "asia-052",
-        "asia-053",
-        "asia-056",
-        "asia-058",
-        "baking-017"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "豆腐": {
       "display": "豆腐",
       "recipes": [
         "asia-016"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "蚝油": {
       "display": "蚝油",
@@ -15893,7 +16273,9 @@ module.exports = {
         "asia-055",
         "asia-056",
         "asia-058"
-      ]
+      ],
+      "pantry": true,
+      "cat": "seafood"
     },
     "饮用水": {
       "display": "饮用水",
@@ -15901,13 +16283,17 @@ module.exports = {
         "asia-016",
         "asia-047",
         "baking-041"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "生抽": {
       "display": "生抽",
       "recipes": [
         "asia-017"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "油": {
       "display": "油",
@@ -15917,57 +16303,75 @@ module.exports = {
         "asia-020",
         "asia-028",
         "western-003"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "咖喱块": {
       "display": "咖喱块",
       "recipes": [
         "asia-018"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "西兰花": {
       "display": "西兰花",
       "recipes": [
         "asia-018"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "花生酱": {
       "display": "花生酱",
       "recipes": [
         "asia-018",
         "asia-056"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "花菜": {
       "display": "花菜",
       "recipes": [
         "asia-019"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "鸡腿": {
       "display": "鸡腿",
       "recipes": [
         "asia-020",
         "asia-042"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "卤水豆腐": {
       "display": "卤水豆腐",
       "recipes": [
         "asia-021"
-      ]
+      ],
+      "pantry": true,
+      "cat": "veg"
     },
     "嫩豆腐": {
       "display": "嫩豆腐",
       "recipes": [
         "asia-021"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "青蒜苗": {
       "display": "青蒜苗",
       "recipes": [
         "asia-021"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "牛肉": {
       "display": "牛肉",
@@ -15979,26 +16383,34 @@ module.exports = {
         "asia-055",
         "asia-056",
         "western-015"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "郫县豆瓣": {
       "display": "郫县豆瓣",
       "recipes": [
         "asia-021",
         "asia-047"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "豆豉": {
       "display": "豆豉",
       "recipes": [
         "asia-021"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "高汤": {
       "display": "高汤",
       "recipes": [
         "asia-021"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "水": {
       "display": "水",
@@ -16016,14 +16428,19 @@ module.exports = {
         "baking-026",
         "baking-039",
         "baking-040"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "水淀粉": {
       "display": "水淀粉",
       "recipes": [
         "asia-021",
-        "asia-023"
-      ]
+        "asia-023",
+        "asia-061"
+      ],
+      "pantry": true,
+      "cat": "grain"
     },
     "苹果": {
       "display": "苹果",
@@ -16032,33 +16449,43 @@ module.exports = {
         "baking-006",
         "baking-018",
         "baking-021"
-      ]
+      ],
+      "pantry": false,
+      "cat": "fruit"
     },
     "香蕉": {
       "display": "香蕉",
       "recipes": [
         "asia-022"
-      ]
+      ],
+      "pantry": false,
+      "cat": "fruit"
     },
     "红薯": {
       "display": "红薯",
       "recipes": [
         "asia-022",
         "baking-015"
-      ]
+      ],
+      "pantry": false,
+      "cat": "grain"
     },
     "清水": {
       "display": "清水",
       "recipes": [
         "asia-022",
         "baking-043"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "绵白糖": {
       "display": "绵白糖",
       "recipes": [
         "asia-022"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "白醋": {
       "display": "白醋",
@@ -16067,7 +16494,9 @@ module.exports = {
         "asia-052",
         "western-016",
         "baking-012"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "青椒": {
       "display": "青椒",
@@ -16077,13 +16506,17 @@ module.exports = {
         "asia-034",
         "asia-040",
         "asia-052"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "开水": {
       "display": "开水",
       "recipes": [
         "asia-023"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "花椒粒": {
       "display": "花椒粒",
@@ -16092,7 +16525,9 @@ module.exports = {
         "asia-036",
         "asia-051",
         "asia-062"
-      ]
+      ],
+      "pantry": true,
+      "cat": "veg"
     },
     "剩米饭": {
       "display": "剩米饭",
@@ -16100,13 +16535,17 @@ module.exports = {
         "asia-025",
         "asia-026",
         "asia-027"
-      ]
+      ],
+      "pantry": false,
+      "cat": "grain"
     },
     "菠萝": {
       "display": "菠萝",
       "recipes": [
         "asia-025"
-      ]
+      ],
+      "pantry": false,
+      "cat": "fruit"
     },
     "青豆": {
       "display": "青豆",
@@ -16115,14 +16554,18 @@ module.exports = {
         "asia-026",
         "asia-027",
         "asia-029"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "腊肠": {
       "display": "腊肠",
       "recipes": [
         "asia-025",
         "asia-026"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "中筋面粉": {
       "display": "中筋面粉",
@@ -16131,19 +16574,25 @@ module.exports = {
         "baking-001",
         "baking-003",
         "baking-036"
-      ]
+      ],
+      "pantry": false,
+      "cat": "grain"
     },
     "沸水": {
       "display": "沸水",
       "recipes": [
         "asia-028"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "常温水": {
       "display": "常温水",
       "recipes": [
         "asia-028"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "胡椒": {
       "display": "胡椒",
@@ -16155,25 +16604,33 @@ module.exports = {
         "western-004",
         "western-011",
         "baking-033"
-      ]
+      ],
+      "pantry": true,
+      "cat": "veg"
     },
     "糯米": {
       "display": "糯米",
       "recipes": [
         "asia-029"
-      ]
+      ],
+      "pantry": false,
+      "cat": "grain"
     },
     "冬笋": {
       "display": "冬笋",
       "recipes": [
         "asia-029"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "干红辣椒": {
       "display": "干红辣椒",
       "recipes": [
         "asia-031"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "豆瓣酱": {
       "display": "豆瓣酱",
@@ -16181,45 +16638,59 @@ module.exports = {
         "asia-031",
         "asia-056",
         "asia-059"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "啤酒": {
       "display": "啤酒",
       "recipes": [
         "asia-031",
         "western-001"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "猪肉": {
       "display": "猪肉",
       "recipes": [
         "asia-032"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "新鲜面条": {
       "display": "新鲜面条",
       "recipes": [
         "asia-032"
-      ]
+      ],
+      "pantry": false,
+      "cat": "grain"
     },
     "宜宾芽菜": {
       "display": "宜宾芽菜",
       "recipes": [
         "asia-032"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "辣椒油": {
       "display": "辣椒油",
       "recipes": [
         "asia-032"
-      ]
+      ],
+      "pantry": true,
+      "cat": "veg"
     },
     "花椒油": {
       "display": "花椒油",
       "recipes": [
         "asia-032",
         "asia-046"
-      ]
+      ],
+      "pantry": true,
+      "cat": "veg"
     },
     "醋": {
       "display": "醋",
@@ -16230,19 +16701,25 @@ module.exports = {
         "asia-048",
         "asia-050",
         "baking-001"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "花生": {
       "display": "花生",
       "recipes": [
         "asia-032"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "虾仁": {
       "display": "虾仁",
       "recipes": [
         "asia-033"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seafood"
     },
     "蛋白": {
       "display": "蛋白",
@@ -16250,7 +16727,9 @@ module.exports = {
         "asia-033",
         "baking-002",
         "baking-040"
-      ]
+      ],
+      "pantry": false,
+      "cat": "egg_dairy"
     },
     "白胡椒粉": {
       "display": "白胡椒粉",
@@ -16262,31 +16741,41 @@ module.exports = {
         "asia-056",
         "western-008",
         "western-019"
-      ]
+      ],
+      "pantry": true,
+      "cat": "seasoning"
     },
-    "蛭子": {
-      "display": "蛭子",
+    "蛏子": {
+      "display": "蛏子",
       "recipes": [
         "asia-034"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "豆豉酱": {
       "display": "豆豉酱",
       "recipes": [
         "asia-034"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "冰块": {
       "display": "冰块",
       "recipes": [
         "asia-035"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "鱼露": {
       "display": "鱼露",
       "recipes": [
         "asia-035"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seafood"
     },
     "米酒": {
       "display": "米酒",
@@ -16296,25 +16785,33 @@ module.exports = {
         "asia-056",
         "asia-058",
         "asia-062"
-      ]
+      ],
+      "pantry": true,
+      "cat": "seasoning"
     },
     "坐板肉": {
       "display": "坐板肉",
       "recipes": [
         "asia-036"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "红薯粉": {
       "display": "红薯粉",
       "recipes": [
         "asia-036"
-      ]
+      ],
+      "pantry": false,
+      "cat": "grain"
     },
     "菜籽油": {
       "display": "菜籽油",
       "recipes": [
         "asia-036"
-      ]
+      ],
+      "pantry": true,
+      "cat": "veg"
     },
     "香油": {
       "display": "香油",
@@ -16323,29 +16820,36 @@ module.exports = {
         "asia-042",
         "asia-048",
         "asia-050",
-        "asia-060",
-        "asia-061"
-      ]
+        "asia-060"
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "蛤蜊": {
       "display": "蛤蜊",
       "recipes": [
         "asia-039"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seafood"
     },
     "辣椒": {
       "display": "辣椒",
       "recipes": [
         "asia-039",
         "western-011"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "白酒": {
       "display": "白酒",
       "recipes": [
         "asia-039",
         "western-006"
-      ]
+      ],
+      "pantry": true,
+      "cat": "seasoning"
     },
     "白葡萄酒": {
       "display": "白葡萄酒",
@@ -16353,7 +16857,9 @@ module.exports = {
         "asia-039",
         "western-012",
         "western-021"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "黄油": {
       "display": "黄油",
@@ -16368,105 +16874,140 @@ module.exports = {
         "baking-018",
         "baking-019",
         "baking-043"
-      ]
+      ],
+      "pantry": true,
+      "cat": "egg_dairy"
     },
     "龙头鱼": {
       "display": "龙头鱼",
       "recipes": [
         "asia-040"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seafood"
     },
     "红辣椒": {
       "display": "红辣椒",
       "recipes": [
         "asia-040"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "生蚝": {
       "display": "生蚝",
       "recipes": [
         "asia-041"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seafood"
     },
     "小米辣": {
       "display": "小米辣",
       "recipes": [
         "asia-041",
         "asia-050"
-      ]
+      ],
+      "pantry": false,
+      "cat": "grain"
     },
     "小青柠": {
       "display": "小青柠",
       "recipes": [
         "asia-041"
-      ]
+      ],
+      "pantry": false,
+      "cat": "fruit"
     },
     "晒干的口蘑": {
       "display": "晒干的口蘑",
       "recipes": [
         "asia-042"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "酸菜": {
       "display": "酸菜",
       "recipes": [
         "asia-043"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "猪骨高汤": {
       "display": "猪骨高汤",
       "recipes": [
         "asia-043"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "海米": {
       "display": "海米",
       "recipes": [
         "asia-043"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seafood"
     },
     "猪油": {
       "display": "猪油",
       "recipes": [
         "asia-043"
-      ]
+      ],
+      "pantry": true,
+      "cat": "meat"
     },
     "9度白醋": {
       "display": "9度白醋",
       "recipes": [
         "asia-044"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "土豆淀粉": {
       "display": "土豆淀粉",
       "recipes": [
         "asia-044"
-      ]
+      ],
+      "pantry": true,
+      "cat": "grain"
     },
     "菠菜": {
       "display": "菠菜",
       "recipes": [
         "asia-045"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "猪前蹄": {
       "display": "猪前蹄",
       "recipes": [
         "asia-046"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "白芸豆": {
       "display": "白芸豆",
       "recipes": [
         "asia-046"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "白胡椒粒": {
       "display": "白胡椒粒",
       "recipes": [
         "asia-046",
+        "asia-061",
         "asia-062"
-      ]
+      ],
+      "pantry": true,
+      "cat": "veg"
     },
     "白芷": {
       "display": "白芷",
@@ -16475,112 +17016,146 @@ module.exports = {
         "asia-052",
         "asia-053",
         "asia-055"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "当归": {
       "display": "当归",
       "recipes": [
         "asia-046",
         "asia-062"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "味精": {
       "display": "味精",
       "recipes": [
         "asia-046",
         "asia-048",
-        "asia-051"
-      ]
+        "asia-051",
+        "asia-061"
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "小米椒": {
       "display": "小米椒",
       "recipes": [
         "asia-046",
         "western-012"
-      ]
+      ],
+      "pantry": false,
+      "cat": "grain"
     },
     "红薯粉条": {
       "display": "红薯粉条",
       "recipes": [
         "asia-047"
-      ]
+      ],
+      "pantry": false,
+      "cat": "grain"
     },
     "粉丝": {
       "display": "粉丝",
       "recipes": [
         "asia-047"
-      ]
+      ],
+      "pantry": false,
+      "cat": "grain"
     },
     "芽菜": {
       "display": "芽菜",
       "recipes": [
         "asia-047"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "青蒜": {
       "display": "青蒜",
       "recipes": [
         "asia-047",
         "asia-055"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "青尖椒": {
       "display": "青尖椒",
       "recipes": [
         "asia-048",
         "western-015"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "彩椒": {
       "display": "彩椒",
       "recipes": [
         "asia-048"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "熟花生米": {
       "display": "熟花生米",
       "recipes": [
         "asia-048"
-      ]
+      ],
+      "pantry": false,
+      "cat": "grain"
     },
     "空心菜": {
       "display": "空心菜",
       "recipes": [
         "asia-049"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "小辣椒": {
       "display": "小辣椒",
       "recipes": [
         "asia-049"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "黄瓜": {
       "display": "黄瓜",
       "recipes": [
         "asia-050",
         "asia-060",
-        "asia-061",
         "drinks-002"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "鸡精": {
       "display": "鸡精",
       "recipes": [
         "asia-050"
-      ]
+      ],
+      "pantry": true,
+      "cat": "meat"
     },
     "牛腱子": {
       "display": "牛腱子",
       "recipes": [
         "asia-051"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "矿泉水": {
       "display": "矿泉水",
       "recipes": [
         "asia-051"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "芹菜": {
       "display": "芹菜",
@@ -16588,54 +17163,69 @@ module.exports = {
         "asia-051",
         "asia-054",
         "western-014"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "鸡粉": {
       "display": "鸡粉",
       "recipes": [
         "asia-051"
-      ]
+      ],
+      "pantry": true,
+      "cat": "meat"
     },
     "泡椒": {
       "display": "泡椒",
       "recipes": [
         "asia-051"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "陈皮": {
       "display": "陈皮",
       "recipes": [
         "asia-052",
         "asia-055"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "山奈": {
       "display": "山奈",
       "recipes": [
         "asia-052",
         "asia-055"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "草果": {
       "display": "草果",
       "recipes": [
         "asia-052",
         "asia-062"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "郫县豆瓣酱": {
       "display": "郫县豆瓣酱",
       "recipes": [
         "asia-052"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "黄豆酱": {
       "display": "黄豆酱",
       "recipes": [
         "asia-052",
-        "asia-060",
-        "asia-061"
-      ]
+        "asia-060"
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "白萝卜": {
       "display": "白萝卜",
@@ -16643,20 +17233,26 @@ module.exports = {
         "asia-053",
         "asia-055",
         "asia-056"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "枸杞": {
       "display": "枸杞",
       "recipes": [
         "asia-053"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "山楂": {
       "display": "山楂",
       "recipes": [
         "asia-053",
         "baking-017"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "番茄": {
       "display": "番茄",
@@ -16665,175 +17261,384 @@ module.exports = {
         "western-007",
         "western-015",
         "western-016"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "牛油果": {
       "display": "牛油果",
       "recipes": [
         "asia-054"
-      ]
+      ],
+      "pantry": true,
+      "cat": "meat"
     },
     "丁香": {
       "display": "丁香",
       "recipes": [
         "asia-054"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "番茄酱": {
       "display": "番茄酱",
       "recipes": [
         "asia-054"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "南姜": {
       "display": "南姜",
       "recipes": [
         "asia-055"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "小茴香": {
       "display": "小茴香",
       "recipes": [
         "asia-055"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "柱侯酱": {
       "display": "柱侯酱",
       "recipes": [
         "asia-055",
         "asia-056"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "海鲜酱": {
       "display": "海鲜酱",
       "recipes": [
         "asia-055"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "磨豉酱": {
       "display": "磨豉酱",
       "recipes": [
         "asia-055"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "无糖花生酱": {
       "display": "无糖花生酱",
       "recipes": [
         "asia-055"
-      ]
+      ],
+      "pantry": true,
+      "cat": "seasoning"
     },
     "南乳汁": {
       "display": "南乳汁",
       "recipes": [
         "asia-055"
-      ]
+      ],
+      "pantry": false,
+      "cat": "egg_dairy"
     },
     "五香粉": {
       "display": "五香粉",
       "recipes": [
         "asia-055",
         "asia-058"
-      ]
+      ],
+      "pantry": true,
+      "cat": "grain"
     },
     "广东米酒": {
       "display": "广东米酒",
       "recipes": [
         "asia-055"
-      ]
+      ],
+      "pantry": true,
+      "cat": "seasoning"
     },
     "螃蟹": {
       "display": "螃蟹",
       "recipes": [
         "asia-057"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seafood"
     },
     "陈醋": {
       "display": "陈醋",
       "recipes": [
         "asia-057"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "红葱头": {
       "display": "红葱头",
       "recipes": [
         "asia-058"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "玫瑰香露酒": {
       "display": "玫瑰香露酒",
       "recipes": [
         "asia-058"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "干黄酱": {
       "display": "干黄酱",
       "recipes": [
         "asia-059"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "甜面酱": {
       "display": "甜面酱",
       "recipes": [
         "asia-059",
-        "asia-060",
-        "asia-061"
-      ]
+        "asia-060"
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "葱油": {
       "display": "葱油",
       "recipes": [
         "asia-059"
-      ]
+      ],
+      "pantry": true,
+      "cat": "veg"
     },
     "猪颈肉": {
       "display": "猪颈肉",
       "recipes": [
-        "asia-060",
-        "asia-061"
-      ]
+        "asia-060"
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "梅花肉": {
       "display": "梅花肉",
       "recipes": [
-        "asia-060",
-        "asia-061"
-      ]
+        "asia-060"
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "小苏打": {
       "display": "小苏打",
       "recipes": [
         "asia-060",
-        "asia-061",
         "baking-012",
         "baking-027"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "红薯淀粉": {
       "display": "红薯淀粉",
       "recipes": [
-        "asia-060",
-        "asia-061"
-      ]
+        "asia-060"
+      ],
+      "pantry": true,
+      "cat": "grain"
     },
     "老桃仁": {
       "display": "老桃仁",
       "recipes": [
-        "asia-060",
+        "asia-060"
+      ],
+      "pantry": false,
+      "cat": "fruit"
+    },
+    "三年以上老母鸡": {
+      "display": "三年以上老母鸡",
+      "recipes": [
         "asia-061"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
+    },
+    "鸡脚": {
+      "display": "鸡脚",
+      "recipes": [
+        "asia-061"
+      ],
+      "pantry": false,
+      "cat": "meat"
+    },
+    "猪蹄": {
+      "display": "猪蹄",
+      "recipes": [
+        "asia-061"
+      ],
+      "pantry": false,
+      "cat": "meat"
+    },
+    "猪脊骨": {
+      "display": "猪脊骨",
+      "recipes": [
+        "asia-061"
+      ],
+      "pantry": false,
+      "cat": "meat"
+    },
+    "猪扇骨": {
+      "display": "猪扇骨",
+      "recipes": [
+        "asia-061"
+      ],
+      "pantry": false,
+      "cat": "meat"
+    },
+    "小金瓜": {
+      "display": "小金瓜",
+      "recipes": [
+        "asia-061"
+      ],
+      "pantry": false,
+      "cat": "veg"
+    },
+    "南瓜": {
+      "display": "南瓜",
+      "recipes": [
+        "asia-061",
+        "western-009"
+      ],
+      "pantry": false,
+      "cat": "veg"
+    },
+    "鸡汁": {
+      "display": "鸡汁",
+      "recipes": [
+        "asia-061"
+      ],
+      "pantry": false,
+      "cat": "meat"
+    },
+    "海参": {
+      "display": "海参",
+      "recipes": [
+        "asia-061"
+      ],
+      "pantry": false,
+      "cat": "other"
+    },
+    "蹄筋": {
+      "display": "蹄筋",
+      "recipes": [
+        "asia-061"
+      ],
+      "pantry": false,
+      "cat": "meat"
+    },
+    "瑶柱": {
+      "display": "瑶柱",
+      "recipes": [
+        "asia-061"
+      ],
+      "pantry": false,
+      "cat": "other"
+    },
+    "杏鲍菇": {
+      "display": "杏鲍菇",
+      "recipes": [
+        "asia-061"
+      ],
+      "pantry": false,
+      "cat": "other"
+    },
+    "素翅": {
+      "display": "素翅",
+      "recipes": [
+        "asia-061"
+      ],
+      "pantry": false,
+      "cat": "other"
+    },
+    "鱼翅": {
+      "display": "鱼翅",
+      "recipes": [
+        "asia-061"
+      ],
+      "pantry": false,
+      "cat": "seafood"
+    },
+    "鸽子蛋": {
+      "display": "鸽子蛋",
+      "recipes": [
+        "asia-061"
+      ],
+      "pantry": false,
+      "cat": "egg_dairy"
+    },
+    "鹌鹑蛋": {
+      "display": "鹌鹑蛋",
+      "recipes": [
+        "asia-061"
+      ],
+      "pantry": false,
+      "cat": "egg_dairy"
+    },
+    "鸟胶": {
+      "display": "鸟胶",
+      "recipes": [
+        "asia-061"
+      ],
+      "pantry": false,
+      "cat": "other"
+    },
+    "鱼胶": {
+      "display": "鱼胶",
+      "recipes": [
+        "asia-061"
+      ],
+      "pantry": false,
+      "cat": "seafood"
+    },
+    "鲍鱼": {
+      "display": "鲍鱼",
+      "recipes": [
+        "asia-061"
+      ],
+      "pantry": false,
+      "cat": "seafood"
+    },
+    "金华火腿": {
+      "display": "金华火腿",
+      "recipes": [
+        "asia-061"
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "鸡汤": {
       "display": "鸡汤",
       "recipes": [
         "asia-062",
         "western-021"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "甘草": {
       "display": "甘草",
       "recipes": [
         "asia-062"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "柠檬": {
       "display": "柠檬",
@@ -16843,20 +17648,26 @@ module.exports = {
         "baking-040",
         "baking-042",
         "baking-044"
-      ]
+      ],
+      "pantry": false,
+      "cat": "fruit"
     },
     "面包": {
       "display": "面包",
       "recipes": [
         "western-002",
         "western-020"
-      ]
+      ],
+      "pantry": false,
+      "cat": "grain"
     },
     "牛至": {
       "display": "牛至",
       "recipes": [
         "western-002"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "橄榄油": {
       "display": "橄榄油",
@@ -16877,31 +17688,41 @@ module.exports = {
         "western-021",
         "baking-033",
         "baking-034"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "红皮洋葱": {
       "display": "红皮洋葱",
       "recipes": [
         "western-004"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "红灯笼椒": {
       "display": "红灯笼椒",
       "recipes": [
         "western-004"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "红葡萄酒醋": {
       "display": "红葡萄酒醋",
       "recipes": [
         "western-004"
-      ]
+      ],
+      "pantry": true,
+      "cat": "seasoning"
     },
     "带骨厚猪排": {
       "display": "带骨厚猪排",
       "recipes": [
         "western-004"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "百里香": {
       "display": "百里香",
@@ -16909,32 +17730,42 @@ module.exports = {
         "western-004",
         "western-005",
         "western-006"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "罗勒叶": {
       "display": "罗勒叶",
       "recipes": [
         "western-004",
         "western-012"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "猪肋排": {
       "display": "猪肋排",
       "recipes": [
         "western-005"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "小土豆": {
       "display": "小土豆",
       "recipes": [
         "western-005"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "Hunt's烤肉酱": {
       "display": "Hunt's烤肉酱",
       "recipes": [
         "western-005"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "蜂蜜": {
       "display": "蜂蜜",
@@ -16947,7 +17778,9 @@ module.exports = {
         "baking-031",
         "baking-032",
         "baking-044"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "黑胡椒": {
       "display": "黑胡椒",
@@ -16956,56 +17789,74 @@ module.exports = {
         "western-010",
         "western-015",
         "western-020"
-      ]
+      ],
+      "pantry": true,
+      "cat": "veg"
     },
     "辣椒碎": {
       "display": "辣椒碎",
       "recipes": [
         "western-005"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "粗盐": {
       "display": "粗盐",
       "recipes": [
         "western-006"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "茴香籽": {
       "display": "茴香籽",
       "recipes": [
         "western-006"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "蛋清": {
       "display": "蛋清",
       "recipes": [
         "western-006"
-      ]
+      ],
+      "pantry": false,
+      "cat": "egg_dairy"
     },
     "意面": {
       "display": "意面",
       "recipes": [
         "western-007"
-      ]
+      ],
+      "pantry": false,
+      "cat": "grain"
     },
     "黑椒": {
       "display": "黑椒",
       "recipes": [
         "western-007",
         "western-016"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "欧芹碎": {
       "display": "欧芹碎",
       "recipes": [
         "western-007"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "夏洛特土豆": {
       "display": "夏洛特土豆",
       "recipes": [
         "western-008"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "全脂牛奶": {
       "display": "全脂牛奶",
@@ -17013,7 +17864,9 @@ module.exports = {
         "western-008",
         "baking-041",
         "baking-042"
-      ]
+      ],
+      "pantry": false,
+      "cat": "egg_dairy"
     },
     "无盐黄油": {
       "display": "无盐黄油",
@@ -17034,19 +17887,17 @@ module.exports = {
         "baking-029",
         "baking-037",
         "baking-038"
-      ]
+      ],
+      "pantry": true,
+      "cat": "egg_dairy"
     },
     "细海盐": {
       "display": "细海盐",
       "recipes": [
         "western-008"
-      ]
-    },
-    "南瓜": {
-      "display": "南瓜",
-      "recipes": [
-        "western-009"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "淡奶油": {
       "display": "淡奶油",
@@ -17063,89 +17914,117 @@ module.exports = {
         "baking-025",
         "baking-030",
         "baking-031"
-      ]
+      ],
+      "pantry": true,
+      "cat": "egg_dairy"
     },
     "鸡胸肉": {
       "display": "鸡胸肉",
       "recipes": [
         "western-010"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "白胡椒": {
       "display": "白胡椒",
       "recipes": [
         "western-010",
         "western-012"
-      ]
+      ],
+      "pantry": true,
+      "cat": "veg"
     },
     "青红甜椒": {
       "display": "青红甜椒",
       "recipes": [
         "western-011"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "孜然粒": {
       "display": "孜然粒",
       "recipes": [
         "western-011"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "海虹": {
       "display": "海虹",
       "recipes": [
         "western-012"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seafood"
     },
     "大虾": {
       "display": "大虾",
       "recipes": [
         "western-012"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seafood"
     },
     "扇贝": {
       "display": "扇贝",
       "recipes": [
         "western-012"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seafood"
     },
     "圣女果": {
       "display": "圣女果",
       "recipes": [
         "western-012"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "西红柿酱": {
       "display": "西红柿酱",
       "recipes": [
         "western-012"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "海盐": {
       "display": "海盐",
       "recipes": [
         "western-012",
         "western-020"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "章鱼": {
       "display": "章鱼",
       "recipes": [
         "western-013",
         "western-017"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seafood"
     },
     "肉豆蔻": {
       "display": "肉豆蔻",
       "recipes": [
         "western-013"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "烟熏红椒粉": {
       "display": "烟熏红椒粉",
       "recipes": [
         "western-013",
         "western-017"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "欧芹": {
       "display": "欧芹",
@@ -17156,227 +18035,301 @@ module.exports = {
         "western-019",
         "western-020",
         "western-021"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "安康鱼头": {
       "display": "安康鱼头",
       "recipes": [
         "western-014"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seafood"
     },
     "虾壳": {
       "display": "虾壳",
       "recipes": [
         "western-014"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seafood"
     },
     "任何其他虾蟹的壳": {
       "display": "任何其他虾蟹的壳",
       "recipes": [
         "western-014"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seafood"
     },
     "ñora": {
       "display": "ñora",
       "recipes": [
         "western-014"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "贝类": {
       "display": "贝类",
       "recipes": [
         "western-014"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seafood"
     },
     "圆米": {
       "display": "圆米",
       "recipes": [
         "western-014"
-      ]
+      ],
+      "pantry": false,
+      "cat": "grain"
     },
     "甜椒粉": {
       "display": "甜椒粉",
       "recipes": [
         "western-014",
         "western-015"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "海虾": {
       "display": "海虾",
       "recipes": [
         "western-014"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seafood"
     },
     "墨鱼": {
       "display": "墨鱼",
       "recipes": [
         "western-014"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seafood"
     },
     "贝类海鲜": {
       "display": "贝类海鲜",
       "recipes": [
         "western-014"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seafood"
     },
     "藏红花": {
       "display": "藏红花",
       "recipes": [
         "western-014",
         "western-021"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "墨鱼汁": {
       "display": "墨鱼汁",
       "recipes": [
         "western-014"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seafood"
     },
     "Alioli蒜泥": {
       "display": "Alioli蒜泥",
       "recipes": [
         "western-014"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "红甜椒": {
       "display": "红甜椒",
       "recipes": [
         "western-015"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "番茄膏": {
       "display": "番茄膏",
       "recipes": [
         "western-015"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "汉堡肉": {
       "display": "汉堡肉",
       "recipes": [
         "western-016"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "汉堡面包": {
       "display": "汉堡面包",
       "recipes": [
         "western-016"
-      ]
+      ],
+      "pantry": false,
+      "cat": "grain"
     },
     "生菜": {
       "display": "生菜",
       "recipes": [
         "western-016"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "糖化洋葱": {
       "display": "糖化洋葱",
       "recipes": [
         "western-016"
-      ]
+      ],
+      "pantry": true,
+      "cat": "veg"
     },
     "芝士": {
       "display": "芝士",
       "recipes": [
         "western-016"
-      ]
+      ],
+      "pantry": false,
+      "cat": "egg_dairy"
     },
     "烟熏培根": {
       "display": "烟熏培根",
       "recipes": [
         "western-016"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "酸黄瓜": {
       "display": "酸黄瓜",
       "recipes": [
         "western-016"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "荷包蛋": {
       "display": "荷包蛋",
       "recipes": [
         "western-016"
-      ]
+      ],
+      "pantry": false,
+      "cat": "egg_dairy"
     },
     "美乃滋": {
       "display": "美乃滋",
       "recipes": [
         "western-016"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "法式芥末酱": {
       "display": "法式芥末酱",
       "recipes": [
         "western-016"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "蕃茄酱": {
       "display": "蕃茄酱",
       "recipes": [
         "western-016"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "腌酸黄瓜汁": {
       "display": "腌酸黄瓜汁",
       "recipes": [
         "western-016"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "卡宴辣椒粉": {
       "display": "卡宴辣椒粉",
       "recipes": [
         "western-016"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "Brava酱": {
       "display": "Brava酱",
       "recipes": [
         "western-018"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "Brava白酱": {
       "display": "Brava白酱",
       "recipes": [
         "western-018"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "卡宴辣椒干": {
       "display": "卡宴辣椒干",
       "recipes": [
         "western-019"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "黑": {
       "display": "黑",
       "recipes": [
         "western-019"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "猪肉馅": {
       "display": "猪肉馅",
       "recipes": [
         "western-020"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "牛肉馅": {
       "display": "牛肉馅",
       "recipes": [
         "western-020"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "冷水": {
       "display": "冷水",
       "recipes": [
         "western-020",
         "baking-001"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "帕玛森芝士": {
       "display": "帕玛森芝士",
       "recipes": [
         "western-020",
         "western-021"
-      ]
+      ],
+      "pantry": false,
+      "cat": "egg_dairy"
     },
     "大号鸡蛋": {
       "display": "大号鸡蛋",
@@ -17384,38 +18337,50 @@ module.exports = {
         "western-020",
         "baking-041",
         "baking-044"
-      ]
+      ],
+      "pantry": false,
+      "cat": "egg_dairy"
     },
     "小牛膝": {
       "display": "小牛膝",
       "recipes": [
         "western-021"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "荞麦粉": {
       "display": "荞麦粉",
       "recipes": [
         "western-021"
-      ]
+      ],
+      "pantry": false,
+      "cat": "grain"
     },
     "迷迭香": {
       "display": "迷迭香",
       "recipes": [
         "western-021",
         "baking-033"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "柠檬皮": {
       "display": "柠檬皮",
       "recipes": [
         "western-021"
-      ]
+      ],
+      "pantry": false,
+      "cat": "fruit"
     },
     "烩饭米": {
       "display": "烩饭米",
       "recipes": [
         "western-021"
-      ]
+      ],
+      "pantry": false,
+      "cat": "grain"
     },
     "蛋黄": {
       "display": "蛋黄",
@@ -17429,13 +18394,17 @@ module.exports = {
         "baking-026",
         "baking-032",
         "baking-042"
-      ]
+      ],
+      "pantry": false,
+      "cat": "egg_dairy"
     },
     "玉米油": {
       "display": "玉米油",
       "recipes": [
         "baking-002"
-      ]
+      ],
+      "pantry": true,
+      "cat": "grain"
     },
     "细砂糖": {
       "display": "细砂糖",
@@ -17464,7 +18433,9 @@ module.exports = {
         "baking-032",
         "baking-039",
         "baking-040"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "低筋面粉": {
       "display": "低筋面粉",
@@ -17485,7 +18456,9 @@ module.exports = {
         "baking-032",
         "baking-037",
         "baking-038"
-      ]
+      ],
+      "pantry": false,
+      "cat": "grain"
     },
     "玉米粉": {
       "display": "玉米粉",
@@ -17493,32 +18466,42 @@ module.exports = {
         "baking-002",
         "baking-042",
         "baking-044"
-      ]
+      ],
+      "pantry": false,
+      "cat": "grain"
     },
     "耐高糖活性干酵母": {
       "display": "耐高糖活性干酵母",
       "recipes": [
         "baking-003"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "泡打粉": {
       "display": "泡打粉",
       "recipes": [
         "baking-003",
         "baking-016"
-      ]
+      ],
+      "pantry": true,
+      "cat": "grain"
     },
     "红砂糖": {
       "display": "红砂糖",
       "recipes": [
         "baking-003"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "肉桂粉": {
       "display": "肉桂粉",
       "recipes": [
         "baking-003"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "奶油奶酪": {
       "display": "奶油奶酪",
@@ -17532,7 +18515,9 @@ module.exports = {
         "baking-029",
         "baking-030",
         "baking-031"
-      ]
+      ],
+      "pantry": true,
+      "cat": "egg_dairy"
     },
     "香草精": {
       "display": "香草精",
@@ -17541,7 +18526,9 @@ module.exports = {
         "baking-029",
         "baking-032",
         "baking-041"
-      ]
+      ],
+      "pantry": true,
+      "cat": "seasoning"
     },
     "糖粉": {
       "display": "糖粉",
@@ -17553,14 +18540,18 @@ module.exports = {
         "baking-022",
         "baking-026",
         "baking-038"
-      ]
+      ],
+      "pantry": true,
+      "cat": "grain"
     },
     "砂糖": {
       "display": "砂糖",
       "recipes": [
         "baking-004",
         "baking-017"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "吉利丁片": {
       "display": "吉利丁片",
@@ -17571,46 +18562,60 @@ module.exports = {
         "baking-020",
         "baking-030",
         "baking-031"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "香草荚": {
       "display": "香草荚",
       "recipes": [
         "baking-004",
         "baking-024"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "如果不用香草，想用咖啡，抹茶粉": {
       "display": "如果不用香草，想用咖啡，抹茶粉",
       "recipes": [
         "baking-004"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "马斯卡彭奶油奶酪": {
       "display": "马斯卡彭奶油奶酪",
       "recipes": [
         "baking-005",
         "baking-044"
-      ]
+      ],
+      "pantry": true,
+      "cat": "egg_dairy"
     },
     "咖啡酒": {
       "display": "咖啡酒",
       "recipes": [
         "baking-005"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "手指饼干": {
       "display": "手指饼干",
       "recipes": [
         "baking-005"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "可可粉": {
       "display": "可可粉",
       "recipes": [
         "baking-005",
         "baking-012"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "高筋面粉": {
       "display": "高筋面粉",
@@ -17622,7 +18627,9 @@ module.exports = {
         "baking-034",
         "baking-035",
         "baking-039"
-      ]
+      ],
+      "pantry": false,
+      "cat": "grain"
     },
     "炼乳": {
       "display": "炼乳",
@@ -17630,82 +18637,108 @@ module.exports = {
         "baking-007",
         "baking-041",
         "baking-043"
-      ]
+      ],
+      "pantry": false,
+      "cat": "egg_dairy"
     },
     "杏仁粉": {
       "display": "杏仁粉",
       "recipes": [
         "baking-009",
         "baking-044"
-      ]
+      ],
+      "pantry": false,
+      "cat": "grain"
     },
     "吐司": {
       "display": "吐司",
       "recipes": [
         "baking-010",
         "baking-043"
-      ]
+      ],
+      "pantry": false,
+      "cat": "grain"
     },
     "紫薯": {
       "display": "紫薯",
       "recipes": [
         "baking-010",
         "baking-015"
-      ]
+      ],
+      "pantry": false,
+      "cat": "grain"
     },
     "山药": {
       "display": "山药",
       "recipes": [
         "baking-010"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "热水": {
       "display": "热水",
       "recipes": [
         "baking-011"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "味霖": {
       "display": "味霖",
       "recipes": [
         "baking-011"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "ButterMilk": {
       "display": "ButterMilk",
       "recipes": [
         "baking-012"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "红色素": {
       "display": "红色素",
       "recipes": [
         "baking-012"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "细盐": {
       "display": "细盐",
       "recipes": [
         "baking-012"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "香草精华": {
       "display": "香草精华",
       "recipes": [
         "baking-012"
-      ]
+      ],
+      "pantry": true,
+      "cat": "seasoning"
     },
     "色拉油": {
       "display": "色拉油",
       "recipes": [
         "baking-013"
-      ]
+      ],
+      "pantry": true,
+      "cat": "seasoning"
     },
     "抹茶粉": {
       "display": "抹茶粉",
       "recipes": [
         "baking-013"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "朗姆酒": {
       "display": "朗姆酒",
@@ -17714,62 +18747,82 @@ module.exports = {
         "baking-020",
         "baking-022",
         "baking-027"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "芒果泥": {
       "display": "芒果泥",
       "recipes": [
         "baking-014"
-      ]
+      ],
+      "pantry": false,
+      "cat": "fruit"
     },
     "动物性淡奶油": {
       "display": "动物性淡奶油",
       "recipes": [
         "baking-014"
-      ]
+      ],
+      "pantry": true,
+      "cat": "egg_dairy"
     },
     "芒果果肉": {
       "display": "芒果果肉",
       "recipes": [
         "baking-014"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "消化饼干": {
       "display": "消化饼干",
       "recipes": [
         "baking-014",
         "baking-029"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "果泥": {
       "display": "果泥",
       "recipes": [
         "baking-014"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "木薯粉": {
       "display": "木薯粉",
       "recipes": [
         "baking-015"
-      ]
+      ],
+      "pantry": false,
+      "cat": "grain"
     },
     "香芋": {
       "display": "香芋",
       "recipes": [
         "baking-015"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "仙草粉": {
       "display": "仙草粉",
       "recipes": [
         "baking-015"
-      ]
+      ],
+      "pantry": false,
+      "cat": "grain"
     },
     "白砂糖": {
       "display": "白砂糖",
       "recipes": [
         "baking-016"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "植物油": {
       "display": "植物油",
@@ -17777,82 +18830,108 @@ module.exports = {
         "baking-016",
         "baking-027",
         "baking-036"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "金桔": {
       "display": "金桔",
       "recipes": [
         "baking-017"
-      ]
+      ],
+      "pantry": false,
+      "cat": "fruit"
     },
     "红糖": {
       "display": "红糖",
       "recipes": [
         "baking-018",
         "baking-027"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "柠檬屑": {
       "display": "柠檬屑",
       "recipes": [
         "baking-019"
-      ]
+      ],
+      "pantry": false,
+      "cat": "fruit"
     },
     "覆盆子": {
       "display": "覆盆子",
       "recipes": [
         "baking-019"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "栗子茸": {
       "display": "栗子茸",
       "recipes": [
         "baking-020"
-      ]
+      ],
+      "pantry": false,
+      "cat": "fruit"
     },
     "巧克力酱": {
       "display": "巧克力酱",
       "recipes": [
         "baking-020"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "柠檬水": {
       "display": "柠檬水",
       "recipes": [
         "baking-021"
-      ]
+      ],
+      "pantry": true,
+      "cat": "fruit"
     },
     "菠萝汁": {
       "display": "菠萝汁",
       "recipes": [
         "baking-021"
-      ]
+      ],
+      "pantry": false,
+      "cat": "fruit"
     },
     "栗子泥": {
       "display": "栗子泥",
       "recipes": [
         "baking-022"
-      ]
+      ],
+      "pantry": false,
+      "cat": "fruit"
     },
     "核桃": {
       "display": "核桃",
       "recipes": [
         "baking-024"
-      ]
+      ],
+      "pantry": false,
+      "cat": "fruit"
     },
     "酸奶油": {
       "display": "酸奶油",
       "recipes": [
         "baking-024",
         "baking-029"
-      ]
+      ],
+      "pantry": true,
+      "cat": "egg_dairy"
     },
     "全蛋液": {
       "display": "全蛋液",
       "recipes": [
         "baking-024",
         "baking-026"
-      ]
+      ],
+      "pantry": false,
+      "cat": "egg_dairy"
     },
     "酸奶": {
       "display": "酸奶",
@@ -17860,37 +18939,49 @@ module.exports = {
         "baking-025",
         "baking-030",
         "baking-044"
-      ]
+      ],
+      "pantry": false,
+      "cat": "egg_dairy"
     },
     "酸奶菌粉": {
       "display": "酸奶菌粉",
       "recipes": [
         "baking-025"
-      ]
+      ],
+      "pantry": false,
+      "cat": "egg_dairy"
     },
     "奶粉": {
       "display": "奶粉",
       "recipes": [
         "baking-026"
-      ]
+      ],
+      "pantry": false,
+      "cat": "egg_dairy"
     },
     "耐高糖酵母": {
       "display": "耐高糖酵母",
       "recipes": [
         "baking-026"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "去籽红枣": {
       "display": "去籽红枣",
       "recipes": [
         "baking-027"
-      ]
+      ],
+      "pantry": false,
+      "cat": "fruit"
     },
     "核桃肉": {
       "display": "核桃肉",
       "recipes": [
         "baking-027"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "青柠汁": {
       "display": "青柠汁",
@@ -17899,32 +18990,42 @@ module.exports = {
         "baking-029",
         "baking-030",
         "baking-031"
-      ]
+      ],
+      "pantry": false,
+      "cat": "fruit"
     },
     "青柠皮蓉": {
       "display": "青柠皮蓉",
       "recipes": [
         "baking-028",
         "baking-029"
-      ]
+      ],
+      "pantry": false,
+      "cat": "fruit"
     },
     "L号鸡蛋": {
       "display": "L号鸡蛋",
       "recipes": [
         "baking-029"
-      ]
+      ],
+      "pantry": false,
+      "cat": "egg_dairy"
     },
     "重奶油": {
       "display": "重奶油",
       "recipes": [
         "baking-029"
-      ]
+      ],
+      "pantry": true,
+      "cat": "egg_dairy"
     },
     "柠檬皮蓉": {
       "display": "柠檬皮蓉",
       "recipes": [
         "baking-029"
-      ]
+      ],
+      "pantry": false,
+      "cat": "fruit"
     },
     "薄荷": {
       "display": "薄荷",
@@ -17933,52 +19034,68 @@ module.exports = {
         "baking-030",
         "baking-031",
         "drinks-002"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "蔓越莓": {
       "display": "蔓越莓",
       "recipes": [
         "baking-029"
-      ]
+      ],
+      "pantry": false,
+      "cat": "fruit"
     },
     "青柠片": {
       "display": "青柠片",
       "recipes": [
         "baking-029"
-      ]
+      ],
+      "pantry": false,
+      "cat": "fruit"
     },
     "青柠戚风": {
       "display": "青柠戚风",
       "recipes": [
         "baking-030",
         "baking-031"
-      ]
+      ],
+      "pantry": false,
+      "cat": "fruit"
     },
     "青柠皮屑": {
       "display": "青柠皮屑",
       "recipes": [
         "baking-030",
         "baking-031"
-      ]
+      ],
+      "pantry": false,
+      "cat": "fruit"
     },
     "镜面果胶": {
       "display": "镜面果胶",
       "recipes": [
         "baking-030",
         "baking-031"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "全蛋": {
       "display": "全蛋",
       "recipes": [
         "baking-032"
-      ]
+      ],
+      "pantry": false,
+      "cat": "egg_dairy"
     },
     "小麦粉": {
       "display": "小麦粉",
       "recipes": [
         "baking-033"
-      ]
+      ],
+      "pantry": false,
+      "cat": "grain"
     },
     "干酵母": {
       "display": "干酵母",
@@ -17988,7 +19105,9 @@ module.exports = {
         "baking-035",
         "baking-036",
         "baking-039"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "温热水": {
       "display": "温热水",
@@ -17996,260 +19115,356 @@ module.exports = {
         "baking-033",
         "baking-034",
         "baking-036"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "橄榄": {
       "display": "橄榄",
       "recipes": [
         "baking-033"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "干番茄": {
       "display": "干番茄",
       "recipes": [
         "baking-033"
-      ]
+      ],
+      "pantry": false,
+      "cat": "veg"
     },
     "披萨馅料": {
       "display": "披萨馅料",
       "recipes": [
         "baking-034"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "中筋": {
       "display": "中筋",
       "recipes": [
         "baking-035"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "室温水": {
       "display": "室温水",
       "recipes": [
         "baking-035"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "额外准备黄油和糖涂抹模具": {
       "display": "额外准备黄油和糖涂抹模具",
       "recipes": [
         "baking-037"
-      ]
+      ],
+      "pantry": true,
+      "cat": "egg_dairy"
     },
     "奶油": {
       "display": "奶油",
       "recipes": [
         "baking-038"
-      ]
+      ],
+      "pantry": true,
+      "cat": "egg_dairy"
     },
     "糖霜": {
       "display": "糖霜",
       "recipes": [
         "baking-038"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "水果": {
       "display": "水果",
       "recipes": [
         "baking-038"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "麦芽粉": {
       "display": "麦芽粉",
       "recipes": [
         "baking-039"
-      ]
+      ],
+      "pantry": false,
+      "cat": "grain"
     },
     "Cava": {
       "display": "Cava",
       "recipes": [
         "baking-040"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "橙子": {
       "display": "橙子",
       "recipes": [
         "baking-042",
         "drinks-002"
-      ]
+      ],
+      "pantry": false,
+      "cat": "fruit"
     },
     "肉桂棒": {
       "display": "肉桂棒",
       "recipes": [
         "baking-042"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "花奶": {
       "display": "花奶",
       "recipes": [
         "baking-043"
-      ]
+      ],
+      "pantry": false,
+      "cat": "egg_dairy"
     },
     "鹰栗粉": {
       "display": "鹰栗粉",
       "recipes": [
         "baking-043"
-      ]
+      ],
+      "pantry": false,
+      "cat": "grain"
     },
     "香水柠檬": {
       "display": "香水柠檬",
       "recipes": [
         "baking-044"
-      ]
+      ],
+      "pantry": true,
+      "cat": "fruit"
     },
     "特级初榨橄榄油": {
       "display": "特级初榨橄榄油",
       "recipes": [
         "baking-044"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "香草膏": {
       "display": "香草膏",
       "recipes": [
         "baking-044"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "一瓶红酒": {
       "display": "一瓶红酒",
       "recipes": [
         "drinks-001"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "丁香20-30个": {
       "display": "丁香20-30个",
       "recipes": [
         "drinks-001"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "八角2颗": {
       "display": "八角2颗",
       "recipes": [
         "drinks-001"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "肉桂棒1根": {
       "display": "肉桂棒1根",
       "recipes": [
         "drinks-001"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "冰糖3-5块": {
       "display": "冰糖3-5块",
       "recipes": [
         "drinks-001"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "苹果一个": {
       "display": "苹果一个",
       "recipes": [
         "drinks-001"
-      ]
+      ],
+      "pantry": false,
+      "cat": "fruit"
     },
     "橙子一到两个": {
       "display": "橙子一到两个",
       "recipes": [
         "drinks-001"
-      ]
+      ],
+      "pantry": false,
+      "cat": "fruit"
     },
     "200mlPimm'sNo.1": {
       "display": "200mlPimm'sNo.1",
       "recipes": [
         "drinks-002"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "600ml柠檬汽水": {
       "display": "600ml柠檬汽水",
       "recipes": [
         "drinks-002"
-      ]
+      ],
+      "pantry": true,
+      "cat": "fruit"
     },
     "草莓": {
       "display": "草莓",
       "recipes": [
         "drinks-002"
-      ]
+      ],
+      "pantry": false,
+      "cat": "fruit"
     },
     "750ML红酒": {
       "display": "750ML红酒",
       "recipes": [
         "drinks-003"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "半杯白兰地": {
       "display": "半杯白兰地",
       "recipes": [
         "drinks-003"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "1颗橙子": {
       "display": "1颗橙子",
       "recipes": [
         "drinks-003"
-      ]
+      ],
+      "pantry": false,
+      "cat": "fruit"
     },
     "1个苹果": {
       "display": "1个苹果",
       "recipes": [
         "drinks-003"
-      ]
+      ],
+      "pantry": false,
+      "cat": "fruit"
     },
     "1个柠檬": {
       "display": "1个柠檬",
       "recipes": [
         "drinks-003"
-      ]
+      ],
+      "pantry": false,
+      "cat": "fruit"
     },
     "1个肉桂棒": {
       "display": "1个肉桂棒",
       "recipes": [
         "drinks-003"
-      ]
+      ],
+      "pantry": false,
+      "cat": "meat"
     },
     "250ML新鲜橙汁": {
       "display": "250ML新鲜橙汁",
       "recipes": [
         "drinks-003"
-      ]
+      ],
+      "pantry": false,
+      "cat": "fruit"
     },
     "汽水": {
       "display": "汽水",
       "recipes": [
         "drinks-003"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "¼白朗姆": {
       "display": "¼白朗姆",
       "recipes": [
         "drinks-004"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "¼青柠汁": {
       "display": "¼青柠汁",
       "recipes": [
         "drinks-004"
-      ]
+      ],
+      "pantry": false,
+      "cat": "fruit"
     },
     "2": {
       "display": "2",
       "recipes": [
         "drinks-004"
-      ]
+      ],
+      "pantry": false,
+      "cat": "other"
     },
     "4气泡水": {
       "display": "4气泡水",
       "recipes": [
         "drinks-004"
-      ]
+      ],
+      "pantry": true,
+      "cat": "other"
     },
     "薄荷叶": {
       "display": "薄荷叶",
       "recipes": [
         "drinks-004"
-      ]
+      ],
+      "pantry": false,
+      "cat": "seasoning"
     },
     "青柠": {
       "display": "青柠",
       "recipes": [
         "drinks-004"
-      ]
+      ],
+      "pantry": false,
+      "cat": "fruit"
     }
+  },
+  "ingredientCategories": {
+    "meat": "肉禽",
+    "seafood": "海鲜",
+    "egg_dairy": "蛋奶",
+    "grain": "主食",
+    "veg": "蔬菜",
+    "fruit": "水果",
+    "seasoning": "调料酱汁",
+    "other": "其他"
   }
 };

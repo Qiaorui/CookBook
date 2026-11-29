@@ -151,3 +151,41 @@
   color: var(--faint-2);
   padding-left: 16rpx;
 }
+
+/* 常用食材分组 */
+.ig-group {
+  margin-bottom: 14rpx;
+}
+.ig-group:last-child {
+  margin-bottom: 0;
+}
+.ig-label {
+  font-size: 23rpx;
+  color: var(--muted);
+  font-weight: 600;
+  margin: 6rpx 4rpx 12rpx;
+}
+.ig-group .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+}
+
+/* 折叠后「继续加食材」 */
+.add-more {
+  text-align: center;
+  font-size: 27rpx;
+  color: var(--primary);
+  background: #fff;
+  border: 1rpx dashed var(--primary-soft);
+  border-radius: var(--r-md);
+  padding: 20rpx 0;
+  margin-bottom: 18rpx;
+}
+/* 展开面板底部收起按钮 */
+.picker-collapse {
+  text-align: center;
+  font-size: 24rpx;
+  color: var(--muted);
+  padding: 20rpx 0 6rpx;
+}

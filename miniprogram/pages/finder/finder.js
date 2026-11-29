@@ -4,12 +4,13 @@ const guard = require('../../utils/guard.js')
 Page({
   data: {
     picked: [],       // 已选食材关键词
-    suggestions: [],  // 推荐常见食材（高频）
+    grouped: [],      // 常用食材按分类分组: [{cat,label,items:[kw...]}]
     query: '',        // 搜索食材
     searchHits: [],   // 搜索结果
     results: [],      // 能做的菜（瘦身版列表项）
     hasSearched: false,
     total: 0,
+    pickerOpen: false, // 加料面板展开时，常用食材区重新铺开
   },
 
   onShow() {
@@ -17,15 +18,26 @@ Page({
   },
 
   onLoad() {
-    // 取高频食材做「常用」推荐：按使用它的菜数排序
+    // 常用推荐：排除基础调料(pantry)，按分类分组，每组按使用菜数取前若干
     const idx = app.globalData.ingredients
-    const list = Object.keys(idx)
-      .map(kw => ({ kw, n: idx[kw].recipes.length }))
-      .filter(x => x.n >= 3)          // 至少 3 道菜用到才算「常见」
-      .sort((a, b) => b.n - a.n)
-      .slice(0, 30)
-      .map(x => x.kw)
-    this.setData({ suggestions: list })
+    const labels = app.globalData.ingredientCategories || {}
+    const order = ['veg', 'meat', 'seafood', 'egg_dairy', 'grain', 'fruit', 'seasoning', 'other']
+    const buckets = {}
+    Object.keys(idx).forEach(kw => {
+      const e = idx[kw]
+      if (e.pantry) return           // 基础调料不推荐
+      if (e.recipes.length < 3) return // 至少 3 道菜才算常见
+      const cat = e.cat || 'other'
+      ;(buckets[cat] = buckets[cat] || []).push(kw)
+    })
+    const grouped = []
+    order.forEach(cat => {
+      const arr = buckets[cat]
+      if (!arr) return
+      arr.sort((a, b) => idx[b].recipes.length - idx[a].recipes.length)
+      grouped.push({ cat, label: labels[cat] || '其他', items: arr.slice(0, 12) })
+    })
+    this.setData({ grouped })
   },
 
   onQuery(e) {
@@ -47,7 +59,8 @@ Page({
     const i = picked.indexOf(kw)
     if (i >= 0) picked.splice(i, 1)
     else picked.push(kw)
-    this.setData({ picked })
+    // 选完自动收起食材区（结果立刻上移）；想继续加再点「继续加食材」
+    this.setData({ picked, pickerOpen: false })
     this.compute()
   },
 
@@ -58,9 +71,13 @@ Page({
   },
 
   clearPicked() {
-    this.setData({ picked: [] })
+    this.setData({ picked: [], pickerOpen: false })
     this.compute()
   },
+
+  // 手动展开/收起「加食材」面板
+  openPicker() { this.setData({ pickerOpen: true }) },
+  closePicker() { this.setData({ pickerOpen: false }) },
 
   compute() {
     if (this.data.picked.length === 0) {
