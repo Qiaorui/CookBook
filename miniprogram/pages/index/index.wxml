@@ -34,7 +34,7 @@
       <view wx:for="{{recent}}" wx:key="id" class="recent-item"
             hover-class="card-hover" data-id="{{item.id}}" bindtap="goDetail">
         <view class="recent-thumb" style="{{item.coverStyle}}">
-          <image wx:if="{{item.cover}}" class="thumb-img" src="{{item.cover}}" mode="aspectFill" />
+          <image wx:if="{{item.cover}}" class="thumb-img" src="{{item.cover}}" mode="aspectFill" lazy-load />
           <text wx:else class="recent-emoji">{{item.emoji}}</text>
         </view>
         <view class="recent-name">{{item.name}}</view>
@@ -51,7 +51,7 @@
   <view wx:for="{{list}}" wx:key="id" class="card recipe-card" hover-class="card-hover"
         data-id="{{item.id}}" bindtap="goDetail">
     <view class="thumb" style="{{item.coverStyle}}">
-      <image wx:if="{{item.cover}}" class="thumb-img" src="{{item.cover}}" mode="aspectFill" />
+      <image wx:if="{{item.cover}}" class="thumb-img" src="{{item.cover}}" mode="aspectFill" lazy-load />
       <text wx:else class="thumb-emoji">{{item.emoji}}</text>
     </view>
     <view class="recipe-main">

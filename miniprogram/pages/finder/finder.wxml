@@ -66,7 +66,7 @@
   <view wx:for="{{results}}" wx:key="id" class="card recipe-card" hover-class="card-hover"
         data-id="{{item.id}}" bindtap="goDetail">
     <view class="thumb" style="{{item.coverStyle}}">
-      <image wx:if="{{item.cover}}" class="thumb-img" src="{{item.cover}}" mode="aspectFill" />
+      <image wx:if="{{item.cover}}" class="thumb-img" src="{{item.cover}}" mode="aspectFill" lazy-load />
       <text wx:else class="thumb-emoji">{{item.emoji}}</text>
     </view>
     <view class="recipe-main">
