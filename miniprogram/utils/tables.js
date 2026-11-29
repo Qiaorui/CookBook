@@ -1,14 +1,14 @@
-// 桌子（局）领域逻辑：家庭日常（常设）+ 聚餐局（临时、可分享）
+// 桌子（局）领域逻辑：日常（常设）+ 聚餐局（临时、可分享）
 //
 // 数据模型（云模式）：
 //   tables      集合：每张桌一条 { name, type:'family'|'party', status:'open'|'archived', createdAt }
 //   table_items 集合：每点一道一条 { tableId, recipeId, createdAt }
-// 本机模式（未开云）：current_table 指向本地家庭桌，items 存本地缓存，行为一致。
+// 本机模式 / 宾客的本机日常：current_table 指向本地桌，items 只存本地缓存，行为一致但不上云。
 //
-// 设计要点：
-//   - 菜品按 tableId 隔离 => 聚餐局与家庭日常天然不冲突。
-//   - 本地按 tableId 缓存一份菜品 id 列表，页面同步读缓存；云操作后刷新缓存。
-//   - 无登录体系时，客户端可读全部数据；此处仅做 UX 层隔离（见 README 说明）。
+// 桌子指针上的 local:true 表示「本机桌」——其菜品只进本地缓存、绝不写云。
+//   - 家人/管理员：日常 = 云桌(type:'family')，全家共享
+//   - 宾客：日常 = 本机桌(type:'family', local:true)，自己玩
+//   - 聚餐：所有人都是云桌(type:'party')，共享
 const cloud = require('./cloud.js')
 
 const TABLES_COL = 'tables'
@@ -16,7 +16,9 @@ const ITEMS_COL = 'table_items'
 const KEY_CURRENT = 'current_table'
 const CACHE_PREFIX = 'tbl_items_'
 
-const LOCAL_FAMILY = { id: 'local-family', name: '家庭日常', type: 'family' }
+const DAILY_NAME = '日常'
+// 宾客的本机日常桌（永不上云）
+const LOCAL_DAILY = { id: 'local-daily', name: DAILY_NAME, type: 'family', local: true }
 
 function _db() {
   return wx.cloud.database()
@@ -57,28 +59,44 @@ function _removeCache(tableId, recipeId) {
   _setItems(tableId, getItems(tableId).filter(x => x !== recipeId))
 }
 
-// ---------- 家庭日常 ----------
-async function ensureFamily() {
+// ---------- 日常 ----------
+// allowFamily=false（宾客）：用本机日常（永不上云），自己玩。
+// allowFamily=true（家人/管理员）：用云端共享的日常桌；云不可用时回退本机。
+async function ensureDaily(allowFamily) {
+  // 宾客：本机日常
+  if (allowFamily === false) {
+    setCurrent(LOCAL_DAILY)
+    return LOCAL_DAILY
+  }
   if (!cloud.enabled()) {
-    setCurrent(LOCAL_FAMILY)
-    return LOCAL_FAMILY
+    const ptr = { id: 'local-family', name: DAILY_NAME, type: 'family', local: true }
+    setCurrent(ptr)
+    return ptr
   }
   try {
-    const res = await _col(TABLES_COL).where({ type: 'family' }).limit(1).get()
-    let t = res.data && res.data[0]
+    // 取家庭桌。不用 orderBy（避免依赖复合索引），取回后在本地选最早创建的，
+    // 确保多人落到同一张（避免各看各的）。
+    const res = await _col(TABLES_COL).where({ type: 'family' }).limit(20).get()
+    let list = res.data || []
+    let t = null
+    if (list.length) {
+      list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0))
+      t = list[0]
+    }
     if (!t) {
       const add = await _col(TABLES_COL).add({
-        data: { name: '家庭日常', type: 'family', status: 'open', createdAt: Date.now() },
+        data: { name: DAILY_NAME, type: 'family', status: 'open', createdAt: Date.now() },
       })
-      t = { _id: add._id, name: '家庭日常', type: 'family', status: 'open' }
+      t = { _id: add._id, name: DAILY_NAME, type: 'family', status: 'open' }
     }
     const ptr = { id: t._id, name: t.name, type: 'family' }
     setCurrent(ptr)
     return ptr
   } catch (e) {
-    console.error('[tables] 取家庭桌失败，回退本机:', e)
-    setCurrent(LOCAL_FAMILY)
-    return LOCAL_FAMILY
+    console.error('[tables] 取日常桌失败，回退本机:', e)
+    const ptr = { id: 'local-family', name: DAILY_NAME, type: 'family', local: true }
+    setCurrent(ptr)
+    return ptr
   }
 }
 
@@ -106,17 +124,12 @@ async function isPartyOpen(tableId) {
   }
 }
 
-// 确保有当前桌（默认家庭日常）。
-// allowFamily=false（客人）时：不自动落到家庭桌，返回 null（需经分享链接加入聚餐局）。
+// 确保有当前桌。
 // 若当前停在「已结束(archived)」的聚餐局：不清空，保留并标记 closed:true（页面据此只读）。
+// 若无当前桌：家人落云端日常，宾客落本机日常。
 async function ensureCurrent(allowFamily) {
   const cur = getCurrent()
-  if (cur && cur.id && cur.id !== LOCAL_FAMILY.id) {
-    // 家庭桌但无权用 -> 清
-    if (cur.type === 'family' && allowFamily === false) {
-      wx.removeStorageSync(KEY_CURRENT)
-      return null
-    }
+  if (cur && cur.id) {
     // 聚餐局：校验状态，回写 closed 标记（保留当前桌，不踢人）
     if (cur.type === 'party') {
       const open = await isPartyOpen(cur.id)
@@ -124,13 +137,18 @@ async function ensureCurrent(allowFamily) {
       setCurrent(updated)
       return updated
     }
+    // 日常桌：
+    if (cur.type === 'family') {
+      // 宾客：只认本机日常
+      if (allowFamily === false) return ensureDaily(false)
+      // 家人/管理员：总是重新解析到「同一张」云端日常桌（最早的），
+      // 避免旧缓存里的本机占位桌 / 错误家庭桌导致各看各的
+      return ensureDaily(true)
+    }
     return cur
   }
-  if (allowFamily === false) {
-    wx.removeStorageSync(KEY_CURRENT)
-    return null
-  }
-  return ensureFamily()
+  // 没有任何当前桌：家人 -> 云端日常；宾客 -> 本机日常
+  return ensureDaily(allowFamily)
 }
 
 // ---------- 聚餐局 ----------
@@ -160,7 +178,7 @@ async function createParty(name) {
   } catch (e) {
     // 多半是 tables 集合未创建 / 无权限。降级为本机局，并抛出标记让页面提示。
     console.error('[tables] 开聚餐局上云失败，降级本机局:', e)
-    const ptr = { id: 'local-party-' + _uid(), name: nm, type: 'party', localOnly: true }
+    const ptr = { id: 'local-party-' + _uid(), name: nm, type: 'party', localOnly: true, local: true }
     setCurrent(ptr)
     return ptr
   }
@@ -198,10 +216,9 @@ async function joinParty(tableId) {
   }
 }
 
-// 回到家庭日常（仅家人/管理员可调；客人调用返回 null）
-async function backToFamily(allowFamily) {
-  if (allowFamily === false) return null
-  return ensureFamily()
+// 回到「日常」。家人回云端日常，宾客回本机日常（都可用）。
+async function backToDaily(allowFamily) {
+  return ensureDaily(allowFamily)
 }
 
 // 归档当前聚餐局（吃完）。
@@ -231,10 +248,10 @@ async function archiveCurrent(allowFamily) {
     }
   }
   if (allowFamily === false) {
-    wx.removeStorageSync(KEY_CURRENT)
-    return { ok: true }
+    // 宾客：回本机日常
+    return ensureDaily(false).then(() => ({ ok: true }))
   }
-  await ensureFamily()
+  await ensureDaily(true)
   return { ok: true }
 }
 
@@ -277,7 +294,6 @@ async function switchTo(ptr) {
   await pullCurrent()
   return next
 }
-
 // 已归档（历史）聚餐局列表。
 // scope='all'（家人/管理员）看全部；scope='mine'（宾客）只看自己参与过的。
 async function listArchivedParties(scope) {
@@ -328,7 +344,8 @@ async function addItem(recipeId) {
   if (!cur || cur.closed) return
   // 本地缓存优先更新（UI 立即响应）
   _addCache(cur.id, recipeId)
-  if (!cloud.enabled()) return
+  // 本机桌（宾客日常 / 本地局）：只进本地，不上云
+  if (!cloud.enabled() || cur.local) return
   try {
     // 防御：确认该局仍未结束（防止往已归档的桌写数据）
     if (cur.type === 'party') {
@@ -348,7 +365,7 @@ async function removeItem(recipeId) {
   const cur = getCurrent()
   if (!cur) return
   _removeCache(cur.id, recipeId)
-  if (!cloud.enabled()) return
+  if (!cloud.enabled() || cur.local) return
   try {
     const res = await _col(ITEMS_COL).where({ tableId: cur.id, recipeId }).limit(100).get()
     await Promise.all((res.data || []).map(d => _col(ITEMS_COL).doc(d._id).remove().catch(() => {})))
@@ -361,7 +378,7 @@ async function clearTable() {
   const cur = getCurrent()
   if (!cur) return
   _setItems(cur.id, [])
-  if (!cloud.enabled()) return
+  if (!cloud.enabled() || cur.local) return
   try {
     const res = await _col(ITEMS_COL).where({ tableId: cur.id }).limit(100).get()
     await Promise.all((res.data || []).map(d => _col(ITEMS_COL).doc(d._id).remove().catch(() => {})))
@@ -373,9 +390,11 @@ async function clearTable() {
 }
 
 // 拉取当前桌的菜品到本地缓存（云模式；以云端为准）
+// 本机桌直接返回本地缓存，不联网。
 async function pullCurrent() {
   const cur = getCurrent()
-  if (!cur || !cloud.enabled()) return getItems(cur ? cur.id : '')
+  if (!cur) return []
+  if (!cloud.enabled() || cur.local) return getItems(cur.id)
   try {
     const ids = []
     let skip = 0
@@ -406,7 +425,7 @@ let _watchTableId = null
 function watchCurrent(onChange) {
   if (!cloud.enabled()) return function noop() {}
   const cur = getCurrent()
-  if (!cur || !cur.id) return function noop() {}
+  if (!cur || !cur.id || cur.local) return function noop() {} // 本机桌无需实时监听
 
   // 先解绑旧的
   unwatch()
@@ -454,8 +473,8 @@ module.exports = {
   getCurrent,
   setCurrent,
   ensureCurrent,
-  ensureFamily,
-  backToFamily,
+  ensureDaily,
+  backToDaily,
   createParty,
   joinParty,
   archiveCurrent,

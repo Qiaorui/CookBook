@@ -101,7 +101,8 @@
 
 <!-- 底部固定操作栏 -->
 <view class="action-bar" wx:if="{{recipe}}">
-  <view wx:if="{{wished}}" class="bar-status" bindtap="goShopping">✓ 已加入点菜 · 去采购 →</view>
+  <button class="bar-share" open-type="share" hover-class="btn-hover">分享</button>
+  <view wx:if="{{wished}}" class="bar-status" bindtap="goShopping">✓ 已加入点菜</view>
   <button class="bar-btn {{wished ? 'ghost compact' : 'primary'}}" bindtap="onWish" hover-class="btn-hover">
     {{wished ? '移除' : '＋ 加入点菜清单'}}
   </button>

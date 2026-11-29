@@ -11,6 +11,7 @@ Page({
     doneCount: 0,
     percent: 0,
     collapsed: {},   // { 类目名: true }
+    expandedFrom: {}, // { 食材名: true } 展开"用于哪些菜"
     tableName: '',
   },
 
@@ -33,27 +34,45 @@ Page({
     const raw = store.buildShopping(wish)
     const checked = store.getChecked()
     const collapsed = this.data.collapsed || {}
+    const expandedFrom = this.data.expandedFrom || {}   // { 食材名: true } 保留展开态
+    const cats = app.globalData.materialCategories || {}
+    const labels = app.globalData.ingredientCategories || {}
+    // 分组顺序（超市动线）：蔬菜→肉禽→海鲜→蛋奶→主食→水果→调料→其他
+    const CAT_ORDER = ['veg', 'meat', 'seafood', 'egg_dairy', 'grain', 'fruit', 'seasoning', 'other']
 
     const groups = {}
     const order = []
     raw.forEach(it => {
-      // 按第一个来源菜的类目分组（用 id 查，避免同名菜误分组）
-      const r = app.getRecipe(it.fromIds && it.fromIds[0]) || wish.find(w => w.name === it.from[0])
-      const gname = r ? r.categoryName : '其他'
+      // 按食材类别分组
+      const cat = cats[it.name] || 'other'
+      const gname = labels[cat] || '其他'
       if (!groups[gname]) {
-        groups[gname] = []
+        groups[gname] = { cat, items: [] }
         order.push(gname)
       }
-      groups[gname].push({
+      const fromText = it.from.join('、')
+      groups[gname].items.push({
         name: it.name,
         amountText: it.amountText,
         from: it.from,
+        fromText,
+        fromCount: it.from.length,
+        // 短(能一行放下)就直接全显示；长才折叠可展开。约 22 个字符内视为"能放下"
+        collapsible: fromText.length > 22,
+        expandedFrom: !!expandedFrom[it.name],
         checked: !!checked[it.name],
       })
     })
 
+    // 按固定类别顺序排序分组
+    order.sort((a, b) => {
+      const ia = CAT_ORDER.indexOf(groups[a].cat)
+      const ib = CAT_ORDER.indexOf(groups[b].cat)
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib)
+    })
+
     const groupedArr = order.map(g => {
-      const items = groups[g]
+      const items = groups[g].items
       return {
         name: g,
         items,
@@ -103,6 +122,16 @@ Page({
     const item = this.data.groups[group].items[index]
     item.checked = !item.checked
     this.persistAndRefresh()
+  },
+
+  // 展开/收起「用于哪些菜」
+  toggleFrom(e) {
+    const { group, index } = e.currentTarget.dataset
+    const item = this.data.groups[group].items[index]
+    const expandedFrom = Object.assign({}, this.data.expandedFrom)
+    expandedFrom[item.name] = !item.expandedFrom
+    item.expandedFrom = !item.expandedFrom
+    this.setData({ expandedFrom, ['groups[' + group + '].items[' + index + '].expandedFrom']: item.expandedFrom })
   },
 
   // 整组勾选 / 取消

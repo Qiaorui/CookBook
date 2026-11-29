@@ -55,3 +55,46 @@
   color: var(--ink-2);
   white-space: pre-wrap;
 }
+
+/* 速查表格 */
+.ref-table-wrap {
+  margin-top: 16rpx;
+  border: 1rpx solid var(--line);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+.ref-th-row, .ref-tr {
+  display: flex;
+  align-items: stretch;
+}
+.ref-th-row {
+  background: var(--card-sunken);
+}
+.ref-th {
+  flex: 1;
+  padding: 14rpx 18rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: var(--primary);
+  border-right: 1rpx solid var(--line);
+}
+.ref-th:last-child { border-right: none; }
+.ref-tr:nth-child(even) { background: rgba(245, 237, 226, 0.4); }
+.ref-td {
+  flex: 1;
+  padding: 14rpx 18rpx;
+  font-size: 25rpx;
+  color: var(--ink);
+  line-height: 1.5;
+  border-right: 1rpx solid var(--line);
+  border-top: 1rpx solid var(--line);
+}
+.ref-td:last-child { border-right: none; }
+.ref-caption {
+  padding: 10rpx 18rpx;
+  font-size: 22rpx;
+  color: var(--faint);
+  text-align: center;
+  border-top: 1rpx solid var(--line);
+  background: var(--card-sunken);
+}

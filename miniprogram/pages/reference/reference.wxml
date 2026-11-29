@@ -20,7 +20,18 @@
     <view class="ref-name">{{ref.name}}</view>
     <view class="card ref-card" wx:for="{{ref.sections}}" wx:key="title" wx:for-item="sec">
       <view class="ref-title">{{sec.title}}</view>
-      <view class="ref-text">{{sec.text}}</view>
+      <view wx:if="{{sec.text}}" class="ref-text">{{sec.text}}</view>
+
+      <!-- 表格 -->
+      <view wx:for="{{sec.tables}}" wx:key="caption" wx:for-item="tb" class="ref-table-wrap">
+        <view wx:if="{{tb.headers.length}}" class="ref-th-row">
+          <view class="ref-th" wx:for="{{tb.headers}}" wx:for-item="h" wx:for-index="hi" wx:key="hi">{{h}}</view>
+        </view>
+        <view class="ref-tr" wx:for="{{tb.rows}}" wx:key="index" wx:for-item="row" wx:for-index="ri">
+          <view class="ref-td" wx:for="{{row}}" wx:for-item="cell" wx:for-index="ci" wx:key="ci">{{cell}}</view>
+        </view>
+        <view wx:if="{{tb.caption}}" class="ref-caption">{{tb.caption}}</view>
+      </view>
     </view>
   </view>
 </view>

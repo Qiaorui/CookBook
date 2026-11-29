@@ -15127,17 +15127,110 @@ module.exports = {
         {
           "title": "酱汁",
           "subtitle": null,
-          "text": "烤的时候再撒上盐，辣椒粉和孜然。所以腌制时可以淡一点。\n牛肉腌料\n¼ 洋葱，½ 胡萝卜，姜片，蒜片，胡椒粉，盐，生抽，蛋清，淀粉\n排骨腌料\n葱姜蒜， 盐， 生抽， 蛋清，淀粉\n奥尔良鸡翅腌料\n盐，甜椒粉，辣椒粉，生抽，糖， 胡椒粉，姜粉, 洋葱粉，大蒜粉，百里香，罗勒，牛至，植物油\n烤的时候用蜂蜜化水，熟了以后用蜂蜜水刷一层\n羊肉腌料\n洋葱，蛋清\n荷兰酱\n青瓜酸乳酪酱 (Tzatziki)\n塔塔酱\n蛋黄酱\n青酱"
+          "text": "烤的时候再撒上盐，辣椒粉和孜然。所以腌制时可以淡一点。\n牛肉腌料\n¼ 洋葱，½ 胡萝卜，姜片，蒜片，胡椒粉，盐，生抽，蛋清，淀粉\n排骨腌料\n葱姜蒜， 盐， 生抽， 蛋清，淀粉\n奥尔良鸡翅腌料\n盐，甜椒粉，辣椒粉，生抽，糖， 胡椒粉，姜粉, 洋葱粉，大蒜粉，百里香，罗勒，牛至，植物油\n烤的时候用蜂蜜化水，熟了以后用蜂蜜水刷一层\n羊肉腌料\n洋葱，蛋清\n荷兰酱\n青瓜酸乳酪酱 (Tzatziki)\n塔塔酱\n蛋黄酱\n青酱",
+          "tables": []
         },
         {
           "title": "Brava",
           "subtitle": null,
-          "text": "[H]\n |l||c| \n 材料 & 份量 \n 番茄 & 1kg \n 洋葱 & 300g \n 大蒜 & 2瓣 \n Cayena（一种辣椒干） & 2片 \n carne de ñora & 2勺 \n paprika 甜味 & 2g \n paprika 辣味 & 3g \n 伍斯特酱 & 10ml \n 番茄膏 & 100g \n 盐 & \n 黑胡椒 & \n 橄榄油 & \n 材料表\n 番茄去皮切块，洋葱切碎\n 起一口煮锅，倒入橄榄油小火，倒入洋葱炒至美拉德反应。\n 然后倒入两种Paprika（根据自己喜好可以调整倒入的量）快速翻炒。Paprika很容易焦，适当炒一下后即可倒入热水避免焦锅。\n 放入Cayena，两勺Ñora和番茄膏，翻炒均匀后加入适量盐和黑胡椒调味。\n 底味辣味确认后，倒入番茄翻炒，并倒入伍斯特酱。之后盖盖小火慢炖2小时，期间每15分钟翻拌一下避免糊底。\n 煮完后用破壁机打成酱汁即可。"
+          "text": "番茄去皮切块，洋葱切碎\n 起一口煮锅，倒入橄榄油小火，倒入洋葱炒至美拉德反应。\n 然后倒入两种Paprika（根据自己喜好可以调整倒入的量）快速翻炒。Paprika很容易焦，适当炒一下后即可倒入热水避免焦锅。\n 放入Cayena，两勺Ñora和番茄膏，翻炒均匀后加入适量盐和黑胡椒调味。\n 底味辣味确认后，倒入番茄翻炒，并倒入伍斯特酱。之后盖盖小火慢炖2小时，期间每15分钟翻拌一下避免糊底。\n 煮完后用破壁机打成酱汁即可。",
+          "tables": [
+            {
+              "caption": "材料表",
+              "headers": [
+                "材料",
+                "份量"
+              ],
+              "rows": [
+                [
+                  "番茄",
+                  "1kg"
+                ],
+                [
+                  "洋葱",
+                  "300g"
+                ],
+                [
+                  "大蒜",
+                  "2瓣"
+                ],
+                [
+                  "Cayena（一种辣椒干）",
+                  "2片"
+                ],
+                [
+                  "carne de ñora",
+                  "2勺"
+                ],
+                [
+                  "paprika 甜味",
+                  "2g"
+                ],
+                [
+                  "paprika 辣味",
+                  "3g"
+                ],
+                [
+                  "伍斯特酱",
+                  "10ml"
+                ],
+                [
+                  "番茄膏",
+                  "100g"
+                ],
+                [
+                  "盐",
+                  ""
+                ],
+                [
+                  "黑胡椒",
+                  ""
+                ],
+                [
+                  "橄榄油",
+                  ""
+                ]
+              ],
+              "ncols": 2
+            }
+          ]
         },
         {
           "title": "Alioli（蒜味蛋黄酱）",
           "subtitle": null,
-          "text": "[H]\n |l||c| \n 材料 & 份量 \n 大蒜 & 2瓣 \n 盐 & 少量 \n 柠檬 & 半个 \n 鸡蛋 & 1个 \n 葵花油 & 大量 \n 材料表\n 蒜去皮切片，放入搅拌器用的容器中，加入一个鸡蛋，少量盐，和两倍于鸡蛋体积的葵花油。\n 用搅拌器（带刀片的）抵住容器底部开始搅拌。可以看到底部会有白色的酱开始慢慢流出来，直到整体都差不多蛋黄酱的形态后，倒入少量柠檬汁去腥，再慢慢继续倒入葵花油，期间搅拌器继续进行搅拌。\n 葵花油的量越多，最后Alioli口感越厚重（油越多，流动性越差），可以根据自己喜好的口感来。亦可根据喜好将一部分葵花油换成橄榄油，但不建议更换50%以上的油为橄榄油，会有苦味。"
+          "text": "蒜去皮切片，放入搅拌器用的容器中，加入一个鸡蛋，少量盐，和两倍于鸡蛋体积的葵花油。\n 用搅拌器（带刀片的）抵住容器底部开始搅拌。可以看到底部会有白色的酱开始慢慢流出来，直到整体都差不多蛋黄酱的形态后，倒入少量柠檬汁去腥，再慢慢继续倒入葵花油，期间搅拌器继续进行搅拌。\n 葵花油的量越多，最后Alioli口感越厚重（油越多，流动性越差），可以根据自己喜好的口感来。亦可根据喜好将一部分葵花油换成橄榄油，但不建议更换50%以上的油为橄榄油，会有苦味。",
+          "tables": [
+            {
+              "caption": "材料表",
+              "headers": [
+                "材料",
+                "份量"
+              ],
+              "rows": [
+                [
+                  "大蒜",
+                  "2瓣"
+                ],
+                [
+                  "盐",
+                  "少量"
+                ],
+                [
+                  "柠檬",
+                  "半个"
+                ],
+                [
+                  "鸡蛋",
+                  "1个"
+                ],
+                [
+                  "葵花油",
+                  "大量"
+                ]
+              ],
+              "ncols": 2
+            }
+          ]
         }
       ]
     },
@@ -15149,7 +15242,8 @@ module.exports = {
         {
           "title": "奶酪",
           "subtitle": null,
-          "text": "Mozzarella\n奶香，一点点酸味，软\nTierno\n微咸，中等硬度，柔和\nGouda\n酸，咸，微软\nMaasdam\n气味很酸， 浓厚，咸，不推荐\nCheddar\n香，中等硬度\nSemicurado\n酸，中等硬度\nCurado\n普通\nEmmenta\n香，奶味，硬\nEdam\n奶香，没有酸味或咸味，软糖口感\nHavarti\n咸，中等偏软\nOveja\n咸，中等硬度\nCrema\n硬"
+          "text": "Mozzarella\n奶香，一点点酸味，软\nTierno\n微咸，中等硬度，柔和\nGouda\n酸，咸，微软\nMaasdam\n气味很酸， 浓厚，咸，不推荐\nCheddar\n香，中等硬度\nSemicurado\n酸，中等硬度\nCurado\n普通\nEmmenta\n香，奶味，硬\nEdam\n奶香，没有酸味或咸味，软糖口感\nHavarti\n咸，中等偏软\nOveja\n咸，中等硬度\nCrema\n硬",
+          "tables": []
         }
       ]
     },
@@ -15161,42 +15255,73 @@ module.exports = {
         {
           "title": "小技巧",
           "subtitle": "油炸时的温度控制",
-          "text": "[h]\n |l||c| \n 温度 & 作用 \n 90-130 & 滑炒 \n 130-170 & 炸熟。 比如炸鸡的第一次炸制时，先用这个温度炸熟 \n 170-230 & 炸菜，上色，定型。 比如松鼠鱼，脆皮，复炸 \n 油炸温度控制表"
+          "text": "",
+          "tables": [
+            {
+              "caption": "油炸温度控制表",
+              "headers": [
+                "温度",
+                "作用"
+              ],
+              "rows": [
+                [
+                  "90-130",
+                  "滑炒"
+                ],
+                [
+                  "130-170",
+                  "炸熟。 比如炸鸡的第一次炸制时，先用这个温度炸熟"
+                ],
+                [
+                  "170-230",
+                  "炸菜，上色，定型。 比如松鼠鱼，脆皮，复炸"
+                ]
+              ],
+              "ncols": 2
+            }
+          ]
         },
         {
           "title": "小技巧",
           "subtitle": "荤菜去腥臭",
-          "text": "可以在最后烹调阶段加入柚子皮或橘皮进行去腥。"
+          "text": "可以在最后烹调阶段加入柚子皮或橘皮进行去腥。",
+          "tables": []
         },
         {
           "title": "小技巧",
           "subtitle": "淀粉和面粉挂糊的区别",
-          "text": "淀粉脆，面粉韧。"
+          "text": "淀粉脆，面粉韧。",
+          "tables": []
         },
         {
           "title": "小技巧",
           "subtitle": "淀粉之间的用途区别",
-          "text": "基本上玉米淀粉是最全能的。\n玉米淀粉用来勾芡油炸，颜色好味道香\n土豆淀粉用来嫩肉做酱，颜色透明光亮\n红薯淀粉用作粉皮油炸，口感滑韧干爽"
+          "text": "基本上玉米淀粉是最全能的。\n玉米淀粉用来勾芡油炸，颜色好味道香\n土豆淀粉用来嫩肉做酱，颜色透明光亮\n红薯淀粉用作粉皮油炸，口感滑韧干爽",
+          "tables": []
         },
         {
           "title": "小技巧",
           "subtitle": "甜点装饰",
-          "text": "部分甜品撒一点跳跳粉，吃起来有惊喜。"
+          "text": "部分甜品撒一点跳跳粉，吃起来有惊喜。",
+          "tables": []
         },
         {
           "title": "小技巧",
           "subtitle": "谷氨酸钠",
-          "text": "鸡精主要成分。番茄含有大量"
+          "text": "鸡精主要成分。番茄含有大量",
+          "tables": []
         },
         {
           "title": "小技巧",
           "subtitle": "戚风烤制注意事项",
-          "text": "1、放中层还是下层？——放下层。\n2、为什么会分层，底部出现布丁层？——蛋白霜和芝士面糊翻拌不均匀会出现布丁层。\n3、为什么会开裂？——温度过高或者蛋白打发太硬就容易开裂，可以试下及时降温。\n4、烤不熟拿出来后，可以回炉再烤吗？——如果刚拿出来就发现不熟，可以立刻回炉再烤，但会回缩，如果出炉已经晾凉一段时间了，就不要回炉了，会变硬的。\n5、长不高或者回缩厉害是什么原因？——蛋白没打发到位会长不高，蛋白打发过硬长高太快就会回缩厉害。\n6、收腰是什么原因？——是还没烤熟。"
+          "text": "1、放中层还是下层？——放下层。\n2、为什么会分层，底部出现布丁层？——蛋白霜和芝士面糊翻拌不均匀会出现布丁层。\n3、为什么会开裂？——温度过高或者蛋白打发太硬就容易开裂，可以试下及时降温。\n4、烤不熟拿出来后，可以回炉再烤吗？——如果刚拿出来就发现不熟，可以立刻回炉再烤，但会回缩，如果出炉已经晾凉一段时间了，就不要回炉了，会变硬的。\n5、长不高或者回缩厉害是什么原因？——蛋白没打发到位会长不高，蛋白打发过硬长高太快就会回缩厉害。\n6、收腰是什么原因？——是还没烤熟。",
+          "tables": []
         },
         {
           "title": "小技巧",
           "subtitle": "果酱制作方法",
-          "text": "所有的水果果酱都是一个做法，只是根据水果本身的含水量、甜度，控制加糖和柠檬汁的量。水果去皮去核后切块，加糖放置2小时左右。2小时后它会出汁。然后把它放一口煮锅里开中火煮开后转小火熬至自己想要的程度即可。熬好后，将柠檬汁挤进去静置。自然冷却后就得到果酱了。只要你把容器瓶事先消毒，放进去保存的话，能放半年到一年。"
+          "text": "所有的水果果酱都是一个做法，只是根据水果本身的含水量、甜度，控制加糖和柠檬汁的量。水果去皮去核后切块，加糖放置2小时左右。2小时后它会出汁。然后把它放一口煮锅里开中火煮开后转小火熬至自己想要的程度即可。熬好后，将柠檬汁挤进去静置。自然冷却后就得到果酱了。只要你把容器瓶事先消毒，放进去保存的话，能放半年到一年。",
+          "tables": []
         }
       ]
     }
@@ -15213,7 +15338,8 @@ module.exports = {
         "asia-059"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "排骨": {
       "display": "排骨",
@@ -15224,7 +15350,8 @@ module.exports = {
         "asia-043"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "糖": {
       "display": "糖",
@@ -15262,7 +15389,8 @@ module.exports = {
         "drinks-003"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "盐": {
       "display": "盐",
@@ -15347,7 +15475,8 @@ module.exports = {
         "baking-043"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "酱油": {
       "display": "酱油",
@@ -15390,7 +15519,8 @@ module.exports = {
         "asia-062"
       ],
       "pantry": true,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "黄酒": {
       "display": "黄酒",
@@ -15413,7 +15543,8 @@ module.exports = {
         "asia-062"
       ],
       "pantry": true,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "大葱": {
       "display": "大葱",
@@ -15439,21 +15570,35 @@ module.exports = {
         "western-014"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": true
     },
-    "生姜": {
-      "display": "生姜",
+    "姜": {
+      "display": "姜",
       "recipes": [
         "asia-001",
         "asia-002",
         "asia-003",
         "asia-004",
+        "asia-005",
         "asia-006",
+        "asia-007",
+        "asia-010",
+        "asia-012",
         "asia-013",
         "asia-014",
         "asia-015",
+        "asia-018",
+        "asia-020",
         "asia-023",
         "asia-030",
+        "asia-031",
+        "asia-032",
+        "asia-034",
+        "asia-035",
+        "asia-036",
+        "asia-041",
+        "asia-042",
         "asia-043",
         "asia-044",
         "asia-046",
@@ -15464,11 +15609,16 @@ module.exports = {
         "asia-053",
         "asia-054",
         "asia-055",
+        "asia-056",
+        "asia-057",
+        "asia-060",
+        "asia-061",
         "asia-062",
         "western-009"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": true
     },
     "八角": {
       "display": "八角",
@@ -15486,7 +15636,8 @@ module.exports = {
         "asia-062"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "桂皮": {
       "display": "桂皮",
@@ -15498,7 +15649,8 @@ module.exports = {
         "asia-062"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "香叶": {
       "display": "香叶",
@@ -15514,7 +15666,8 @@ module.exports = {
         "western-015"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "花椒": {
       "display": "花椒",
@@ -15525,7 +15678,8 @@ module.exports = {
         "asia-032"
       ],
       "pantry": true,
-      "cat": "veg"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "小葱": {
       "display": "小葱",
@@ -15545,7 +15699,8 @@ module.exports = {
         "western-011"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": true
     },
     "小萝卜": {
       "display": "小萝卜",
@@ -15553,7 +15708,8 @@ module.exports = {
         "asia-002"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "橘子皮": {
       "display": "橘子皮",
@@ -15561,7 +15717,8 @@ module.exports = {
         "asia-002"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "柚子皮": {
       "display": "柚子皮",
@@ -15569,7 +15726,8 @@ module.exports = {
         "asia-002"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "蒜": {
       "display": "蒜",
@@ -15581,7 +15739,11 @@ module.exports = {
         "asia-008",
         "asia-009",
         "asia-011",
+        "asia-013",
+        "asia-015",
         "asia-016",
+        "asia-020",
+        "asia-023",
         "asia-024",
         "asia-030",
         "asia-031",
@@ -15591,6 +15753,10 @@ module.exports = {
         "asia-040",
         "asia-041",
         "asia-044",
+        "asia-048",
+        "asia-049",
+        "asia-052",
+        "asia-055",
         "asia-056",
         "asia-058",
         "western-002",
@@ -15602,10 +15768,14 @@ module.exports = {
         "western-011",
         "western-012",
         "western-014",
-        "western-015"
+        "western-015",
+        "western-019",
+        "western-020",
+        "western-021"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": true
     },
     "香菜": {
       "display": "香菜",
@@ -15619,7 +15789,8 @@ module.exports = {
         "western-011"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": true
     },
     "白蔻": {
       "display": "白蔻",
@@ -15629,7 +15800,8 @@ module.exports = {
         "asia-055"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": true
     },
     "冰糖": {
       "display": "冰糖",
@@ -15643,7 +15815,8 @@ module.exports = {
         "baking-017"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "猪里脊": {
       "display": "猪里脊",
@@ -15652,7 +15825,8 @@ module.exports = {
         "asia-044"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "胡椒粉": {
       "display": "胡椒粉",
@@ -15672,7 +15846,8 @@ module.exports = {
         "western-009"
       ],
       "pantry": true,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "料酒": {
       "display": "料酒",
@@ -15700,7 +15875,8 @@ module.exports = {
         "asia-054"
       ],
       "pantry": true,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "淀粉": {
       "display": "淀粉",
@@ -15716,7 +15892,8 @@ module.exports = {
         "asia-045"
       ],
       "pantry": true,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "米醋": {
       "display": "米醋",
@@ -15726,7 +15903,8 @@ module.exports = {
         "asia-006"
       ],
       "pantry": true,
-      "cat": "grain"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "牛五花肉": {
       "display": "牛五花肉",
@@ -15734,7 +15912,8 @@ module.exports = {
         "asia-005"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "洋葱": {
       "display": "洋葱",
@@ -15761,31 +15940,8 @@ module.exports = {
         "western-021"
       ],
       "pantry": false,
-      "cat": "veg"
-    },
-    "姜": {
-      "display": "姜",
-      "recipes": [
-        "asia-005",
-        "asia-007",
-        "asia-010",
-        "asia-012",
-        "asia-018",
-        "asia-020",
-        "asia-031",
-        "asia-032",
-        "asia-034",
-        "asia-035",
-        "asia-036",
-        "asia-041",
-        "asia-042",
-        "asia-056",
-        "asia-057",
-        "asia-060",
-        "asia-061"
-      ],
-      "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "味醂": {
       "display": "味醂",
@@ -15794,7 +15950,8 @@ module.exports = {
         "asia-006"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "清酒": {
       "display": "清酒",
@@ -15804,13 +15961,15 @@ module.exports = {
         "asia-039"
       ],
       "pantry": true,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "白糖": {
       "display": "白糖",
       "recipes": [
         "asia-005",
         "asia-006",
+        "asia-022",
         "asia-044",
         "asia-047",
         "asia-055",
@@ -15821,7 +15980,8 @@ module.exports = {
         "baking-043"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "浓缩日式高汤": {
       "display": "浓缩日式高汤",
@@ -15829,7 +15989,8 @@ module.exports = {
         "asia-005"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "浓缩日式荞麦面蘸料": {
       "display": "浓缩日式荞麦面蘸料",
@@ -15837,7 +15998,8 @@ module.exports = {
         "asia-005"
       ],
       "pantry": false,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "鸡腿肉": {
       "display": "鸡腿肉",
@@ -15847,7 +16009,8 @@ module.exports = {
         "asia-024"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "鸡蛋": {
       "display": "鸡蛋",
@@ -15865,6 +16028,7 @@ module.exports = {
         "western-001",
         "western-003",
         "western-011",
+        "western-020",
         "baking-010",
         "baking-011",
         "baking-012",
@@ -15873,14 +16037,21 @@ module.exports = {
         "baking-019",
         "baking-022",
         "baking-023",
+        "baking-024",
+        "baking-026",
         "baking-027",
         "baking-028",
+        "baking-029",
+        "baking-032",
         "baking-037",
         "baking-038",
-        "baking-043"
+        "baking-041",
+        "baking-043",
+        "baking-044"
       ],
       "pantry": false,
-      "cat": "egg_dairy"
+      "cat": "egg_dairy",
+      "aromatic": false
     },
     "柠檬汁": {
       "display": "柠檬汁",
@@ -15894,7 +16065,8 @@ module.exports = {
         "baking-025"
       ],
       "pantry": false,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "鸡肉": {
       "display": "鸡肉",
@@ -15902,7 +16074,8 @@ module.exports = {
         "asia-007"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "栗子": {
       "display": "栗子",
@@ -15911,7 +16084,8 @@ module.exports = {
         "baking-020"
       ],
       "pantry": false,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "葱": {
       "display": "葱",
@@ -15931,7 +16105,8 @@ module.exports = {
         "asia-061"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": true
     },
     "老抽": {
       "display": "老抽",
@@ -15942,7 +16117,8 @@ module.exports = {
         "asia-054"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "胡萝卜": {
       "display": "胡萝卜",
@@ -15962,7 +16138,8 @@ module.exports = {
         "western-015"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "土豆": {
       "display": "土豆",
@@ -15980,7 +16157,8 @@ module.exports = {
         "western-018"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "花椒粉": {
       "display": "花椒粉",
@@ -15994,7 +16172,8 @@ module.exports = {
         "asia-021"
       ],
       "pantry": true,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "干辣椒": {
       "display": "干辣椒",
@@ -16005,7 +16184,8 @@ module.exports = {
         "asia-062"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "带脂肪的猪肉": {
       "display": "带脂肪的猪肉",
@@ -16013,13 +16193,15 @@ module.exports = {
         "asia-009"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "牛奶": {
       "display": "牛奶",
       "recipes": [
         "asia-009",
         "asia-018",
+        "western-008",
         "baking-002",
         "baking-003",
         "baking-004",
@@ -16038,10 +16220,13 @@ module.exports = {
         "baking-036",
         "baking-037",
         "baking-038",
+        "baking-041",
+        "baking-042",
         "baking-043"
       ],
       "pantry": false,
-      "cat": "egg_dairy"
+      "cat": "egg_dairy",
+      "aromatic": false
     },
     "黑椒粉": {
       "display": "黑椒粉",
@@ -16049,7 +16234,8 @@ module.exports = {
         "asia-009"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "辣椒粉": {
       "display": "辣椒粉",
@@ -16060,7 +16246,8 @@ module.exports = {
         "asia-021"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "孜然": {
       "display": "孜然",
@@ -16071,7 +16258,8 @@ module.exports = {
         "western-015"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "鸡": {
       "display": "鸡",
@@ -16082,7 +16270,8 @@ module.exports = {
         "asia-035"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "香菇": {
       "display": "香菇",
@@ -16091,7 +16280,8 @@ module.exports = {
         "asia-042"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "茄子": {
       "display": "茄子",
@@ -16100,7 +16290,8 @@ module.exports = {
         "asia-023"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "蒸鱼豉油": {
       "display": "蒸鱼豉油",
@@ -16109,7 +16300,8 @@ module.exports = {
         "asia-012"
       ],
       "pantry": true,
-      "cat": "seafood"
+      "cat": "seafood",
+      "aromatic": false
     },
     "辣椒酱": {
       "display": "辣椒酱",
@@ -16117,7 +16309,8 @@ module.exports = {
         "asia-011"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "孜然粉": {
       "display": "孜然粉",
@@ -16126,7 +16319,8 @@ module.exports = {
         "asia-017"
       ],
       "pantry": true,
-      "cat": "grain"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "鲈鱼": {
       "display": "鲈鱼",
@@ -16135,7 +16329,8 @@ module.exports = {
         "western-006"
       ],
       "pantry": false,
-      "cat": "seafood"
+      "cat": "seafood",
+      "aromatic": false
     },
     "红椒": {
       "display": "红椒",
@@ -16145,7 +16340,8 @@ module.exports = {
         "western-014"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "鱿鱼": {
       "display": "鱿鱼",
@@ -16156,7 +16352,8 @@ module.exports = {
         "western-014"
       ],
       "pantry": false,
-      "cat": "seafood"
+      "cat": "seafood",
+      "aromatic": false
     },
     "韭菜": {
       "display": "韭菜",
@@ -16164,26 +16361,8 @@ module.exports = {
         "asia-013"
       ],
       "pantry": false,
-      "cat": "veg"
-    },
-    "大蒜": {
-      "display": "大蒜",
-      "recipes": [
-        "asia-013",
-        "asia-015",
-        "asia-020",
-        "asia-023",
-        "asia-048",
-        "asia-049",
-        "asia-052",
-        "asia-055",
-        "western-014",
-        "western-019",
-        "western-020",
-        "western-021"
-      ],
-      "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "虾": {
       "display": "虾",
@@ -16193,7 +16372,8 @@ module.exports = {
         "western-019"
       ],
       "pantry": false,
-      "cat": "seafood"
+      "cat": "seafood",
+      "aromatic": false
     },
     "面包糠": {
       "display": "面包糠",
@@ -16202,7 +16382,8 @@ module.exports = {
         "baking-043"
       ],
       "pantry": false,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "椒盐": {
       "display": "椒盐",
@@ -16211,7 +16392,8 @@ module.exports = {
         "asia-040"
       ],
       "pantry": true,
-      "cat": "veg"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "玉米淀粉": {
       "display": "玉米淀粉",
@@ -16223,7 +16405,8 @@ module.exports = {
         "baking-038"
       ],
       "pantry": true,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "面粉": {
       "display": "面粉",
@@ -16237,7 +16420,8 @@ module.exports = {
         "baking-033"
       ],
       "pantry": false,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "牛腩": {
       "display": "牛腩",
@@ -16245,17 +16429,23 @@ module.exports = {
         "asia-015"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "西红柿": {
       "display": "西红柿",
       "recipes": [
         "asia-015",
+        "asia-054",
+        "western-007",
         "western-011",
-        "western-014"
+        "western-014",
+        "western-015",
+        "western-016"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "豆腐": {
       "display": "豆腐",
@@ -16263,7 +16453,8 @@ module.exports = {
         "asia-016"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "蚝油": {
       "display": "蚝油",
@@ -16275,7 +16466,8 @@ module.exports = {
         "asia-058"
       ],
       "pantry": true,
-      "cat": "seafood"
+      "cat": "seafood",
+      "aromatic": false
     },
     "饮用水": {
       "display": "饮用水",
@@ -16285,7 +16477,8 @@ module.exports = {
         "baking-041"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "生抽": {
       "display": "生抽",
@@ -16293,7 +16486,8 @@ module.exports = {
         "asia-017"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "油": {
       "display": "油",
@@ -16305,7 +16499,8 @@ module.exports = {
         "western-003"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "咖喱块": {
       "display": "咖喱块",
@@ -16313,7 +16508,8 @@ module.exports = {
         "asia-018"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "西兰花": {
       "display": "西兰花",
@@ -16321,7 +16517,8 @@ module.exports = {
         "asia-018"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "花生酱": {
       "display": "花生酱",
@@ -16330,7 +16527,8 @@ module.exports = {
         "asia-056"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "花菜": {
       "display": "花菜",
@@ -16338,7 +16536,8 @@ module.exports = {
         "asia-019"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "鸡腿": {
       "display": "鸡腿",
@@ -16347,7 +16546,8 @@ module.exports = {
         "asia-042"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "卤水豆腐": {
       "display": "卤水豆腐",
@@ -16355,7 +16555,8 @@ module.exports = {
         "asia-021"
       ],
       "pantry": true,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "嫩豆腐": {
       "display": "嫩豆腐",
@@ -16363,7 +16564,8 @@ module.exports = {
         "asia-021"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "青蒜苗": {
       "display": "青蒜苗",
@@ -16371,7 +16573,8 @@ module.exports = {
         "asia-021"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": true
     },
     "牛肉": {
       "display": "牛肉",
@@ -16385,7 +16588,8 @@ module.exports = {
         "western-015"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "郫县豆瓣": {
       "display": "郫县豆瓣",
@@ -16394,7 +16598,8 @@ module.exports = {
         "asia-047"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "豆豉": {
       "display": "豆豉",
@@ -16402,7 +16607,8 @@ module.exports = {
         "asia-021"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "高汤": {
       "display": "高汤",
@@ -16410,7 +16616,8 @@ module.exports = {
         "asia-021"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "水": {
       "display": "水",
@@ -16430,7 +16637,8 @@ module.exports = {
         "baking-040"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "水淀粉": {
       "display": "水淀粉",
@@ -16440,7 +16648,8 @@ module.exports = {
         "asia-061"
       ],
       "pantry": true,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "苹果": {
       "display": "苹果",
@@ -16451,7 +16660,8 @@ module.exports = {
         "baking-021"
       ],
       "pantry": false,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "香蕉": {
       "display": "香蕉",
@@ -16459,7 +16669,8 @@ module.exports = {
         "asia-022"
       ],
       "pantry": false,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "红薯": {
       "display": "红薯",
@@ -16468,7 +16679,8 @@ module.exports = {
         "baking-015"
       ],
       "pantry": false,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "清水": {
       "display": "清水",
@@ -16477,15 +16689,8 @@ module.exports = {
         "baking-043"
       ],
       "pantry": true,
-      "cat": "other"
-    },
-    "绵白糖": {
-      "display": "绵白糖",
-      "recipes": [
-        "asia-022"
-      ],
-      "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "白醋": {
       "display": "白醋",
@@ -16496,7 +16701,8 @@ module.exports = {
         "baking-012"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "青椒": {
       "display": "青椒",
@@ -16508,7 +16714,8 @@ module.exports = {
         "asia-052"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "开水": {
       "display": "开水",
@@ -16516,7 +16723,8 @@ module.exports = {
         "asia-023"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "花椒粒": {
       "display": "花椒粒",
@@ -16527,7 +16735,8 @@ module.exports = {
         "asia-062"
       ],
       "pantry": true,
-      "cat": "veg"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "剩米饭": {
       "display": "剩米饭",
@@ -16537,7 +16746,8 @@ module.exports = {
         "asia-027"
       ],
       "pantry": false,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "菠萝": {
       "display": "菠萝",
@@ -16545,7 +16755,8 @@ module.exports = {
         "asia-025"
       ],
       "pantry": false,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "青豆": {
       "display": "青豆",
@@ -16556,7 +16767,8 @@ module.exports = {
         "asia-029"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "腊肠": {
       "display": "腊肠",
@@ -16565,7 +16777,8 @@ module.exports = {
         "asia-026"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "中筋面粉": {
       "display": "中筋面粉",
@@ -16576,7 +16789,8 @@ module.exports = {
         "baking-036"
       ],
       "pantry": false,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "沸水": {
       "display": "沸水",
@@ -16584,7 +16798,8 @@ module.exports = {
         "asia-028"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "常温水": {
       "display": "常温水",
@@ -16592,7 +16807,8 @@ module.exports = {
         "asia-028"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "胡椒": {
       "display": "胡椒",
@@ -16606,7 +16822,8 @@ module.exports = {
         "baking-033"
       ],
       "pantry": true,
-      "cat": "veg"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "糯米": {
       "display": "糯米",
@@ -16614,7 +16831,8 @@ module.exports = {
         "asia-029"
       ],
       "pantry": false,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "冬笋": {
       "display": "冬笋",
@@ -16622,7 +16840,8 @@ module.exports = {
         "asia-029"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "干红辣椒": {
       "display": "干红辣椒",
@@ -16630,7 +16849,8 @@ module.exports = {
         "asia-031"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "豆瓣酱": {
       "display": "豆瓣酱",
@@ -16640,7 +16860,8 @@ module.exports = {
         "asia-059"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "啤酒": {
       "display": "啤酒",
@@ -16649,7 +16870,8 @@ module.exports = {
         "western-001"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "猪肉": {
       "display": "猪肉",
@@ -16657,7 +16879,8 @@ module.exports = {
         "asia-032"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "新鲜面条": {
       "display": "新鲜面条",
@@ -16665,7 +16888,8 @@ module.exports = {
         "asia-032"
       ],
       "pantry": false,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "宜宾芽菜": {
       "display": "宜宾芽菜",
@@ -16673,7 +16897,8 @@ module.exports = {
         "asia-032"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "辣椒油": {
       "display": "辣椒油",
@@ -16681,7 +16906,8 @@ module.exports = {
         "asia-032"
       ],
       "pantry": true,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "花椒油": {
       "display": "花椒油",
@@ -16690,7 +16916,8 @@ module.exports = {
         "asia-046"
       ],
       "pantry": true,
-      "cat": "veg"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "醋": {
       "display": "醋",
@@ -16703,7 +16930,8 @@ module.exports = {
         "baking-001"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "花生": {
       "display": "花生",
@@ -16711,7 +16939,8 @@ module.exports = {
         "asia-032"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "虾仁": {
       "display": "虾仁",
@@ -16719,7 +16948,8 @@ module.exports = {
         "asia-033"
       ],
       "pantry": false,
-      "cat": "seafood"
+      "cat": "seafood",
+      "aromatic": false
     },
     "蛋白": {
       "display": "蛋白",
@@ -16729,7 +16959,8 @@ module.exports = {
         "baking-040"
       ],
       "pantry": false,
-      "cat": "egg_dairy"
+      "cat": "egg_dairy",
+      "aromatic": false
     },
     "白胡椒粉": {
       "display": "白胡椒粉",
@@ -16743,7 +16974,8 @@ module.exports = {
         "western-019"
       ],
       "pantry": true,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "蛏子": {
       "display": "蛏子",
@@ -16751,7 +16983,8 @@ module.exports = {
         "asia-034"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "豆豉酱": {
       "display": "豆豉酱",
@@ -16759,7 +16992,8 @@ module.exports = {
         "asia-034"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "冰块": {
       "display": "冰块",
@@ -16767,7 +17001,8 @@ module.exports = {
         "asia-035"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "鱼露": {
       "display": "鱼露",
@@ -16775,7 +17010,8 @@ module.exports = {
         "asia-035"
       ],
       "pantry": false,
-      "cat": "seafood"
+      "cat": "seafood",
+      "aromatic": false
     },
     "米酒": {
       "display": "米酒",
@@ -16787,7 +17023,8 @@ module.exports = {
         "asia-062"
       ],
       "pantry": true,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "坐板肉": {
       "display": "坐板肉",
@@ -16795,7 +17032,8 @@ module.exports = {
         "asia-036"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "红薯粉": {
       "display": "红薯粉",
@@ -16803,7 +17041,8 @@ module.exports = {
         "asia-036"
       ],
       "pantry": false,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "菜籽油": {
       "display": "菜籽油",
@@ -16811,7 +17050,8 @@ module.exports = {
         "asia-036"
       ],
       "pantry": true,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "香油": {
       "display": "香油",
@@ -16823,7 +17063,8 @@ module.exports = {
         "asia-060"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "蛤蜊": {
       "display": "蛤蜊",
@@ -16831,7 +17072,8 @@ module.exports = {
         "asia-039"
       ],
       "pantry": false,
-      "cat": "seafood"
+      "cat": "seafood",
+      "aromatic": false
     },
     "辣椒": {
       "display": "辣椒",
@@ -16840,7 +17082,8 @@ module.exports = {
         "western-011"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "白酒": {
       "display": "白酒",
@@ -16849,7 +17092,8 @@ module.exports = {
         "western-006"
       ],
       "pantry": true,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "白葡萄酒": {
       "display": "白葡萄酒",
@@ -16859,7 +17103,8 @@ module.exports = {
         "western-021"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "黄油": {
       "display": "黄油",
@@ -16876,7 +17121,8 @@ module.exports = {
         "baking-043"
       ],
       "pantry": true,
-      "cat": "egg_dairy"
+      "cat": "egg_dairy",
+      "aromatic": false
     },
     "龙头鱼": {
       "display": "龙头鱼",
@@ -16884,7 +17130,8 @@ module.exports = {
         "asia-040"
       ],
       "pantry": false,
-      "cat": "seafood"
+      "cat": "seafood",
+      "aromatic": false
     },
     "红辣椒": {
       "display": "红辣椒",
@@ -16892,7 +17139,8 @@ module.exports = {
         "asia-040"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "生蚝": {
       "display": "生蚝",
@@ -16900,7 +17148,8 @@ module.exports = {
         "asia-041"
       ],
       "pantry": false,
-      "cat": "seafood"
+      "cat": "seafood",
+      "aromatic": false
     },
     "小米辣": {
       "display": "小米辣",
@@ -16909,7 +17158,8 @@ module.exports = {
         "asia-050"
       ],
       "pantry": false,
-      "cat": "grain"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "小青柠": {
       "display": "小青柠",
@@ -16917,7 +17167,8 @@ module.exports = {
         "asia-041"
       ],
       "pantry": false,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "晒干的口蘑": {
       "display": "晒干的口蘑",
@@ -16925,7 +17176,8 @@ module.exports = {
         "asia-042"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "酸菜": {
       "display": "酸菜",
@@ -16933,7 +17185,8 @@ module.exports = {
         "asia-043"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "猪骨高汤": {
       "display": "猪骨高汤",
@@ -16941,7 +17194,8 @@ module.exports = {
         "asia-043"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "海米": {
       "display": "海米",
@@ -16949,7 +17203,8 @@ module.exports = {
         "asia-043"
       ],
       "pantry": false,
-      "cat": "seafood"
+      "cat": "seafood",
+      "aromatic": false
     },
     "猪油": {
       "display": "猪油",
@@ -16957,7 +17212,8 @@ module.exports = {
         "asia-043"
       ],
       "pantry": true,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "9度白醋": {
       "display": "9度白醋",
@@ -16965,7 +17221,8 @@ module.exports = {
         "asia-044"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "土豆淀粉": {
       "display": "土豆淀粉",
@@ -16973,7 +17230,8 @@ module.exports = {
         "asia-044"
       ],
       "pantry": true,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "菠菜": {
       "display": "菠菜",
@@ -16981,7 +17239,8 @@ module.exports = {
         "asia-045"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "猪前蹄": {
       "display": "猪前蹄",
@@ -16989,7 +17248,8 @@ module.exports = {
         "asia-046"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "白芸豆": {
       "display": "白芸豆",
@@ -16997,7 +17257,8 @@ module.exports = {
         "asia-046"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "白胡椒粒": {
       "display": "白胡椒粒",
@@ -17007,7 +17268,8 @@ module.exports = {
         "asia-062"
       ],
       "pantry": true,
-      "cat": "veg"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "白芷": {
       "display": "白芷",
@@ -17018,7 +17280,8 @@ module.exports = {
         "asia-055"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": true
     },
     "当归": {
       "display": "当归",
@@ -17027,7 +17290,8 @@ module.exports = {
         "asia-062"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "味精": {
       "display": "味精",
@@ -17038,7 +17302,8 @@ module.exports = {
         "asia-061"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "小米椒": {
       "display": "小米椒",
@@ -17047,7 +17312,8 @@ module.exports = {
         "western-012"
       ],
       "pantry": false,
-      "cat": "grain"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "红薯粉条": {
       "display": "红薯粉条",
@@ -17055,7 +17321,8 @@ module.exports = {
         "asia-047"
       ],
       "pantry": false,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "粉丝": {
       "display": "粉丝",
@@ -17063,7 +17330,8 @@ module.exports = {
         "asia-047"
       ],
       "pantry": false,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "芽菜": {
       "display": "芽菜",
@@ -17071,7 +17339,8 @@ module.exports = {
         "asia-047"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "青蒜": {
       "display": "青蒜",
@@ -17080,7 +17349,8 @@ module.exports = {
         "asia-055"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": true
     },
     "青尖椒": {
       "display": "青尖椒",
@@ -17089,7 +17359,8 @@ module.exports = {
         "western-015"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "彩椒": {
       "display": "彩椒",
@@ -17097,7 +17368,8 @@ module.exports = {
         "asia-048"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "熟花生米": {
       "display": "熟花生米",
@@ -17105,7 +17377,8 @@ module.exports = {
         "asia-048"
       ],
       "pantry": false,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "空心菜": {
       "display": "空心菜",
@@ -17113,7 +17386,8 @@ module.exports = {
         "asia-049"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "小辣椒": {
       "display": "小辣椒",
@@ -17121,7 +17395,8 @@ module.exports = {
         "asia-049"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "黄瓜": {
       "display": "黄瓜",
@@ -17131,7 +17406,8 @@ module.exports = {
         "drinks-002"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "鸡精": {
       "display": "鸡精",
@@ -17139,7 +17415,8 @@ module.exports = {
         "asia-050"
       ],
       "pantry": true,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "牛腱子": {
       "display": "牛腱子",
@@ -17147,7 +17424,8 @@ module.exports = {
         "asia-051"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "矿泉水": {
       "display": "矿泉水",
@@ -17155,7 +17433,8 @@ module.exports = {
         "asia-051"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "芹菜": {
       "display": "芹菜",
@@ -17165,7 +17444,8 @@ module.exports = {
         "western-014"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "鸡粉": {
       "display": "鸡粉",
@@ -17173,7 +17453,8 @@ module.exports = {
         "asia-051"
       ],
       "pantry": true,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "泡椒": {
       "display": "泡椒",
@@ -17181,7 +17462,8 @@ module.exports = {
         "asia-051"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "陈皮": {
       "display": "陈皮",
@@ -17190,7 +17472,8 @@ module.exports = {
         "asia-055"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": true
     },
     "山奈": {
       "display": "山奈",
@@ -17199,7 +17482,8 @@ module.exports = {
         "asia-055"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": true
     },
     "草果": {
       "display": "草果",
@@ -17208,7 +17492,8 @@ module.exports = {
         "asia-062"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": true
     },
     "郫县豆瓣酱": {
       "display": "郫县豆瓣酱",
@@ -17216,7 +17501,8 @@ module.exports = {
         "asia-052"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "黄豆酱": {
       "display": "黄豆酱",
@@ -17225,7 +17511,8 @@ module.exports = {
         "asia-060"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "白萝卜": {
       "display": "白萝卜",
@@ -17235,7 +17522,8 @@ module.exports = {
         "asia-056"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "枸杞": {
       "display": "枸杞",
@@ -17243,7 +17531,8 @@ module.exports = {
         "asia-053"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "山楂": {
       "display": "山楂",
@@ -17252,18 +17541,8 @@ module.exports = {
         "baking-017"
       ],
       "pantry": false,
-      "cat": "other"
-    },
-    "番茄": {
-      "display": "番茄",
-      "recipes": [
-        "asia-054",
-        "western-007",
-        "western-015",
-        "western-016"
-      ],
-      "pantry": false,
-      "cat": "veg"
+      "cat": "other",
+      "aromatic": false
     },
     "牛油果": {
       "display": "牛油果",
@@ -17271,7 +17550,8 @@ module.exports = {
         "asia-054"
       ],
       "pantry": true,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "丁香": {
       "display": "丁香",
@@ -17279,7 +17559,8 @@ module.exports = {
         "asia-054"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "番茄酱": {
       "display": "番茄酱",
@@ -17287,7 +17568,8 @@ module.exports = {
         "asia-054"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "南姜": {
       "display": "南姜",
@@ -17295,7 +17577,8 @@ module.exports = {
         "asia-055"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": true
     },
     "小茴香": {
       "display": "小茴香",
@@ -17303,7 +17586,8 @@ module.exports = {
         "asia-055"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": true
     },
     "柱侯酱": {
       "display": "柱侯酱",
@@ -17312,7 +17596,8 @@ module.exports = {
         "asia-056"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "海鲜酱": {
       "display": "海鲜酱",
@@ -17320,7 +17605,8 @@ module.exports = {
         "asia-055"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "磨豉酱": {
       "display": "磨豉酱",
@@ -17328,7 +17614,8 @@ module.exports = {
         "asia-055"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "无糖花生酱": {
       "display": "无糖花生酱",
@@ -17336,7 +17623,8 @@ module.exports = {
         "asia-055"
       ],
       "pantry": true,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "南乳汁": {
       "display": "南乳汁",
@@ -17344,7 +17632,8 @@ module.exports = {
         "asia-055"
       ],
       "pantry": false,
-      "cat": "egg_dairy"
+      "cat": "egg_dairy",
+      "aromatic": false
     },
     "五香粉": {
       "display": "五香粉",
@@ -17353,7 +17642,8 @@ module.exports = {
         "asia-058"
       ],
       "pantry": true,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "广东米酒": {
       "display": "广东米酒",
@@ -17361,7 +17651,8 @@ module.exports = {
         "asia-055"
       ],
       "pantry": true,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "螃蟹": {
       "display": "螃蟹",
@@ -17369,7 +17660,8 @@ module.exports = {
         "asia-057"
       ],
       "pantry": false,
-      "cat": "seafood"
+      "cat": "seafood",
+      "aromatic": false
     },
     "陈醋": {
       "display": "陈醋",
@@ -17377,7 +17669,8 @@ module.exports = {
         "asia-057"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "红葱头": {
       "display": "红葱头",
@@ -17385,7 +17678,8 @@ module.exports = {
         "asia-058"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": true
     },
     "玫瑰香露酒": {
       "display": "玫瑰香露酒",
@@ -17393,7 +17687,8 @@ module.exports = {
         "asia-058"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "干黄酱": {
       "display": "干黄酱",
@@ -17401,7 +17696,8 @@ module.exports = {
         "asia-059"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "甜面酱": {
       "display": "甜面酱",
@@ -17410,7 +17706,8 @@ module.exports = {
         "asia-060"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "葱油": {
       "display": "葱油",
@@ -17418,7 +17715,8 @@ module.exports = {
         "asia-059"
       ],
       "pantry": true,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": true
     },
     "猪颈肉": {
       "display": "猪颈肉",
@@ -17426,7 +17724,8 @@ module.exports = {
         "asia-060"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "梅花肉": {
       "display": "梅花肉",
@@ -17434,7 +17733,8 @@ module.exports = {
         "asia-060"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "小苏打": {
       "display": "小苏打",
@@ -17444,7 +17744,8 @@ module.exports = {
         "baking-027"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "红薯淀粉": {
       "display": "红薯淀粉",
@@ -17452,7 +17753,8 @@ module.exports = {
         "asia-060"
       ],
       "pantry": true,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "老桃仁": {
       "display": "老桃仁",
@@ -17460,7 +17762,8 @@ module.exports = {
         "asia-060"
       ],
       "pantry": false,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "三年以上老母鸡": {
       "display": "三年以上老母鸡",
@@ -17468,7 +17771,8 @@ module.exports = {
         "asia-061"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "鸡脚": {
       "display": "鸡脚",
@@ -17476,7 +17780,8 @@ module.exports = {
         "asia-061"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "猪蹄": {
       "display": "猪蹄",
@@ -17484,7 +17789,8 @@ module.exports = {
         "asia-061"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "猪脊骨": {
       "display": "猪脊骨",
@@ -17492,7 +17798,8 @@ module.exports = {
         "asia-061"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "猪扇骨": {
       "display": "猪扇骨",
@@ -17500,7 +17807,8 @@ module.exports = {
         "asia-061"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "小金瓜": {
       "display": "小金瓜",
@@ -17508,7 +17816,8 @@ module.exports = {
         "asia-061"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "南瓜": {
       "display": "南瓜",
@@ -17517,7 +17826,8 @@ module.exports = {
         "western-009"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "鸡汁": {
       "display": "鸡汁",
@@ -17525,7 +17835,8 @@ module.exports = {
         "asia-061"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "海参": {
       "display": "海参",
@@ -17533,7 +17844,8 @@ module.exports = {
         "asia-061"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "蹄筋": {
       "display": "蹄筋",
@@ -17541,7 +17853,8 @@ module.exports = {
         "asia-061"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "瑶柱": {
       "display": "瑶柱",
@@ -17549,7 +17862,8 @@ module.exports = {
         "asia-061"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "杏鲍菇": {
       "display": "杏鲍菇",
@@ -17557,7 +17871,8 @@ module.exports = {
         "asia-061"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "素翅": {
       "display": "素翅",
@@ -17565,7 +17880,8 @@ module.exports = {
         "asia-061"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "鱼翅": {
       "display": "鱼翅",
@@ -17573,7 +17889,8 @@ module.exports = {
         "asia-061"
       ],
       "pantry": false,
-      "cat": "seafood"
+      "cat": "seafood",
+      "aromatic": false
     },
     "鸽子蛋": {
       "display": "鸽子蛋",
@@ -17581,7 +17898,8 @@ module.exports = {
         "asia-061"
       ],
       "pantry": false,
-      "cat": "egg_dairy"
+      "cat": "egg_dairy",
+      "aromatic": false
     },
     "鹌鹑蛋": {
       "display": "鹌鹑蛋",
@@ -17589,7 +17907,8 @@ module.exports = {
         "asia-061"
       ],
       "pantry": false,
-      "cat": "egg_dairy"
+      "cat": "egg_dairy",
+      "aromatic": false
     },
     "鸟胶": {
       "display": "鸟胶",
@@ -17597,7 +17916,8 @@ module.exports = {
         "asia-061"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "鱼胶": {
       "display": "鱼胶",
@@ -17605,7 +17925,8 @@ module.exports = {
         "asia-061"
       ],
       "pantry": false,
-      "cat": "seafood"
+      "cat": "seafood",
+      "aromatic": false
     },
     "鲍鱼": {
       "display": "鲍鱼",
@@ -17613,7 +17934,8 @@ module.exports = {
         "asia-061"
       ],
       "pantry": false,
-      "cat": "seafood"
+      "cat": "seafood",
+      "aromatic": false
     },
     "金华火腿": {
       "display": "金华火腿",
@@ -17621,7 +17943,8 @@ module.exports = {
         "asia-061"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "鸡汤": {
       "display": "鸡汤",
@@ -17630,7 +17953,8 @@ module.exports = {
         "western-021"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "甘草": {
       "display": "甘草",
@@ -17638,7 +17962,8 @@ module.exports = {
         "asia-062"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": true
     },
     "柠檬": {
       "display": "柠檬",
@@ -17650,7 +17975,8 @@ module.exports = {
         "baking-044"
       ],
       "pantry": false,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "面包": {
       "display": "面包",
@@ -17659,7 +17985,8 @@ module.exports = {
         "western-020"
       ],
       "pantry": false,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "牛至": {
       "display": "牛至",
@@ -17667,7 +17994,8 @@ module.exports = {
         "western-002"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": true
     },
     "橄榄油": {
       "display": "橄榄油",
@@ -17690,7 +18018,8 @@ module.exports = {
         "baking-034"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "红皮洋葱": {
       "display": "红皮洋葱",
@@ -17698,7 +18027,8 @@ module.exports = {
         "western-004"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "红灯笼椒": {
       "display": "红灯笼椒",
@@ -17706,7 +18036,8 @@ module.exports = {
         "western-004"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "红葡萄酒醋": {
       "display": "红葡萄酒醋",
@@ -17714,7 +18045,8 @@ module.exports = {
         "western-004"
       ],
       "pantry": true,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "带骨厚猪排": {
       "display": "带骨厚猪排",
@@ -17722,7 +18054,8 @@ module.exports = {
         "western-004"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "百里香": {
       "display": "百里香",
@@ -17732,7 +18065,8 @@ module.exports = {
         "western-006"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": true
     },
     "罗勒叶": {
       "display": "罗勒叶",
@@ -17741,7 +18075,8 @@ module.exports = {
         "western-012"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": true
     },
     "猪肋排": {
       "display": "猪肋排",
@@ -17749,7 +18084,8 @@ module.exports = {
         "western-005"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "小土豆": {
       "display": "小土豆",
@@ -17757,7 +18093,8 @@ module.exports = {
         "western-005"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "Hunt's烤肉酱": {
       "display": "Hunt's烤肉酱",
@@ -17765,7 +18102,8 @@ module.exports = {
         "western-005"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "蜂蜜": {
       "display": "蜂蜜",
@@ -17780,7 +18118,8 @@ module.exports = {
         "baking-044"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "黑胡椒": {
       "display": "黑胡椒",
@@ -17791,7 +18130,8 @@ module.exports = {
         "western-020"
       ],
       "pantry": true,
-      "cat": "veg"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "辣椒碎": {
       "display": "辣椒碎",
@@ -17799,7 +18139,8 @@ module.exports = {
         "western-005"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "粗盐": {
       "display": "粗盐",
@@ -17807,7 +18148,8 @@ module.exports = {
         "western-006"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "茴香籽": {
       "display": "茴香籽",
@@ -17815,7 +18157,8 @@ module.exports = {
         "western-006"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": true
     },
     "蛋清": {
       "display": "蛋清",
@@ -17823,7 +18166,8 @@ module.exports = {
         "western-006"
       ],
       "pantry": false,
-      "cat": "egg_dairy"
+      "cat": "egg_dairy",
+      "aromatic": false
     },
     "意面": {
       "display": "意面",
@@ -17831,7 +18175,8 @@ module.exports = {
         "western-007"
       ],
       "pantry": false,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "黑椒": {
       "display": "黑椒",
@@ -17840,7 +18185,8 @@ module.exports = {
         "western-016"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "欧芹碎": {
       "display": "欧芹碎",
@@ -17848,7 +18194,8 @@ module.exports = {
         "western-007"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": true
     },
     "夏洛特土豆": {
       "display": "夏洛特土豆",
@@ -17856,17 +18203,8 @@ module.exports = {
         "western-008"
       ],
       "pantry": false,
-      "cat": "veg"
-    },
-    "全脂牛奶": {
-      "display": "全脂牛奶",
-      "recipes": [
-        "western-008",
-        "baking-041",
-        "baking-042"
-      ],
-      "pantry": false,
-      "cat": "egg_dairy"
+      "cat": "veg",
+      "aromatic": false
     },
     "无盐黄油": {
       "display": "无盐黄油",
@@ -17889,7 +18227,8 @@ module.exports = {
         "baking-038"
       ],
       "pantry": true,
-      "cat": "egg_dairy"
+      "cat": "egg_dairy",
+      "aromatic": false
     },
     "细海盐": {
       "display": "细海盐",
@@ -17897,7 +18236,8 @@ module.exports = {
         "western-008"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "淡奶油": {
       "display": "淡奶油",
@@ -17916,7 +18256,8 @@ module.exports = {
         "baking-031"
       ],
       "pantry": true,
-      "cat": "egg_dairy"
+      "cat": "egg_dairy",
+      "aromatic": false
     },
     "鸡胸肉": {
       "display": "鸡胸肉",
@@ -17924,7 +18265,8 @@ module.exports = {
         "western-010"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "白胡椒": {
       "display": "白胡椒",
@@ -17933,7 +18275,8 @@ module.exports = {
         "western-012"
       ],
       "pantry": true,
-      "cat": "veg"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "青红甜椒": {
       "display": "青红甜椒",
@@ -17941,7 +18284,8 @@ module.exports = {
         "western-011"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "孜然粒": {
       "display": "孜然粒",
@@ -17949,7 +18293,8 @@ module.exports = {
         "western-011"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "海虹": {
       "display": "海虹",
@@ -17957,7 +18302,8 @@ module.exports = {
         "western-012"
       ],
       "pantry": false,
-      "cat": "seafood"
+      "cat": "seafood",
+      "aromatic": false
     },
     "大虾": {
       "display": "大虾",
@@ -17965,7 +18311,8 @@ module.exports = {
         "western-012"
       ],
       "pantry": false,
-      "cat": "seafood"
+      "cat": "seafood",
+      "aromatic": false
     },
     "扇贝": {
       "display": "扇贝",
@@ -17973,7 +18320,8 @@ module.exports = {
         "western-012"
       ],
       "pantry": false,
-      "cat": "seafood"
+      "cat": "seafood",
+      "aromatic": false
     },
     "圣女果": {
       "display": "圣女果",
@@ -17981,7 +18329,8 @@ module.exports = {
         "western-012"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "西红柿酱": {
       "display": "西红柿酱",
@@ -17989,7 +18338,8 @@ module.exports = {
         "western-012"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "海盐": {
       "display": "海盐",
@@ -17998,7 +18348,8 @@ module.exports = {
         "western-020"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "章鱼": {
       "display": "章鱼",
@@ -18007,7 +18358,8 @@ module.exports = {
         "western-017"
       ],
       "pantry": false,
-      "cat": "seafood"
+      "cat": "seafood",
+      "aromatic": false
     },
     "肉豆蔻": {
       "display": "肉豆蔻",
@@ -18015,7 +18367,8 @@ module.exports = {
         "western-013"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "烟熏红椒粉": {
       "display": "烟熏红椒粉",
@@ -18024,7 +18377,8 @@ module.exports = {
         "western-017"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "欧芹": {
       "display": "欧芹",
@@ -18037,7 +18391,8 @@ module.exports = {
         "western-021"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": true
     },
     "安康鱼头": {
       "display": "安康鱼头",
@@ -18045,7 +18400,8 @@ module.exports = {
         "western-014"
       ],
       "pantry": false,
-      "cat": "seafood"
+      "cat": "seafood",
+      "aromatic": false
     },
     "虾壳": {
       "display": "虾壳",
@@ -18053,7 +18409,8 @@ module.exports = {
         "western-014"
       ],
       "pantry": false,
-      "cat": "seafood"
+      "cat": "seafood",
+      "aromatic": false
     },
     "任何其他虾蟹的壳": {
       "display": "任何其他虾蟹的壳",
@@ -18061,7 +18418,8 @@ module.exports = {
         "western-014"
       ],
       "pantry": false,
-      "cat": "seafood"
+      "cat": "seafood",
+      "aromatic": false
     },
     "ñora": {
       "display": "ñora",
@@ -18069,7 +18427,8 @@ module.exports = {
         "western-014"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "贝类": {
       "display": "贝类",
@@ -18077,7 +18436,8 @@ module.exports = {
         "western-014"
       ],
       "pantry": false,
-      "cat": "seafood"
+      "cat": "seafood",
+      "aromatic": false
     },
     "圆米": {
       "display": "圆米",
@@ -18085,7 +18445,8 @@ module.exports = {
         "western-014"
       ],
       "pantry": false,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "甜椒粉": {
       "display": "甜椒粉",
@@ -18094,7 +18455,8 @@ module.exports = {
         "western-015"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "海虾": {
       "display": "海虾",
@@ -18102,7 +18464,8 @@ module.exports = {
         "western-014"
       ],
       "pantry": false,
-      "cat": "seafood"
+      "cat": "seafood",
+      "aromatic": false
     },
     "墨鱼": {
       "display": "墨鱼",
@@ -18110,7 +18473,8 @@ module.exports = {
         "western-014"
       ],
       "pantry": false,
-      "cat": "seafood"
+      "cat": "seafood",
+      "aromatic": false
     },
     "贝类海鲜": {
       "display": "贝类海鲜",
@@ -18118,7 +18482,8 @@ module.exports = {
         "western-014"
       ],
       "pantry": false,
-      "cat": "seafood"
+      "cat": "seafood",
+      "aromatic": false
     },
     "藏红花": {
       "display": "藏红花",
@@ -18127,7 +18492,8 @@ module.exports = {
         "western-021"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "墨鱼汁": {
       "display": "墨鱼汁",
@@ -18135,7 +18501,8 @@ module.exports = {
         "western-014"
       ],
       "pantry": false,
-      "cat": "seafood"
+      "cat": "seafood",
+      "aromatic": false
     },
     "Alioli蒜泥": {
       "display": "Alioli蒜泥",
@@ -18143,7 +18510,8 @@ module.exports = {
         "western-014"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": true
     },
     "红甜椒": {
       "display": "红甜椒",
@@ -18151,7 +18519,8 @@ module.exports = {
         "western-015"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "番茄膏": {
       "display": "番茄膏",
@@ -18159,7 +18528,8 @@ module.exports = {
         "western-015"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "汉堡肉": {
       "display": "汉堡肉",
@@ -18167,7 +18537,8 @@ module.exports = {
         "western-016"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "汉堡面包": {
       "display": "汉堡面包",
@@ -18175,7 +18546,8 @@ module.exports = {
         "western-016"
       ],
       "pantry": false,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "生菜": {
       "display": "生菜",
@@ -18183,7 +18555,8 @@ module.exports = {
         "western-016"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "糖化洋葱": {
       "display": "糖化洋葱",
@@ -18191,7 +18564,8 @@ module.exports = {
         "western-016"
       ],
       "pantry": true,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "芝士": {
       "display": "芝士",
@@ -18199,7 +18573,8 @@ module.exports = {
         "western-016"
       ],
       "pantry": false,
-      "cat": "egg_dairy"
+      "cat": "egg_dairy",
+      "aromatic": false
     },
     "烟熏培根": {
       "display": "烟熏培根",
@@ -18207,7 +18582,8 @@ module.exports = {
         "western-016"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "酸黄瓜": {
       "display": "酸黄瓜",
@@ -18215,7 +18591,8 @@ module.exports = {
         "western-016"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "荷包蛋": {
       "display": "荷包蛋",
@@ -18223,7 +18600,8 @@ module.exports = {
         "western-016"
       ],
       "pantry": false,
-      "cat": "egg_dairy"
+      "cat": "egg_dairy",
+      "aromatic": false
     },
     "美乃滋": {
       "display": "美乃滋",
@@ -18231,7 +18609,8 @@ module.exports = {
         "western-016"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "法式芥末酱": {
       "display": "法式芥末酱",
@@ -18239,7 +18618,8 @@ module.exports = {
         "western-016"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "蕃茄酱": {
       "display": "蕃茄酱",
@@ -18247,7 +18627,8 @@ module.exports = {
         "western-016"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "腌酸黄瓜汁": {
       "display": "腌酸黄瓜汁",
@@ -18255,7 +18636,8 @@ module.exports = {
         "western-016"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "卡宴辣椒粉": {
       "display": "卡宴辣椒粉",
@@ -18263,7 +18645,8 @@ module.exports = {
         "western-016"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "Brava酱": {
       "display": "Brava酱",
@@ -18271,7 +18654,8 @@ module.exports = {
         "western-018"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "Brava白酱": {
       "display": "Brava白酱",
@@ -18279,7 +18663,8 @@ module.exports = {
         "western-018"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "卡宴辣椒干": {
       "display": "卡宴辣椒干",
@@ -18287,7 +18672,8 @@ module.exports = {
         "western-019"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "黑": {
       "display": "黑",
@@ -18295,7 +18681,8 @@ module.exports = {
         "western-019"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "猪肉馅": {
       "display": "猪肉馅",
@@ -18303,7 +18690,8 @@ module.exports = {
         "western-020"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "牛肉馅": {
       "display": "牛肉馅",
@@ -18311,7 +18699,8 @@ module.exports = {
         "western-020"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "冷水": {
       "display": "冷水",
@@ -18320,7 +18709,8 @@ module.exports = {
         "baking-001"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "帕玛森芝士": {
       "display": "帕玛森芝士",
@@ -18329,17 +18719,8 @@ module.exports = {
         "western-021"
       ],
       "pantry": false,
-      "cat": "egg_dairy"
-    },
-    "大号鸡蛋": {
-      "display": "大号鸡蛋",
-      "recipes": [
-        "western-020",
-        "baking-041",
-        "baking-044"
-      ],
-      "pantry": false,
-      "cat": "egg_dairy"
+      "cat": "egg_dairy",
+      "aromatic": false
     },
     "小牛膝": {
       "display": "小牛膝",
@@ -18347,7 +18728,8 @@ module.exports = {
         "western-021"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "荞麦粉": {
       "display": "荞麦粉",
@@ -18355,7 +18737,8 @@ module.exports = {
         "western-021"
       ],
       "pantry": false,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "迷迭香": {
       "display": "迷迭香",
@@ -18364,7 +18747,8 @@ module.exports = {
         "baking-033"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": true
     },
     "柠檬皮": {
       "display": "柠檬皮",
@@ -18372,7 +18756,8 @@ module.exports = {
         "western-021"
       ],
       "pantry": false,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "烩饭米": {
       "display": "烩饭米",
@@ -18380,7 +18765,8 @@ module.exports = {
         "western-021"
       ],
       "pantry": false,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "蛋黄": {
       "display": "蛋黄",
@@ -18396,7 +18782,8 @@ module.exports = {
         "baking-042"
       ],
       "pantry": false,
-      "cat": "egg_dairy"
+      "cat": "egg_dairy",
+      "aromatic": false
     },
     "玉米油": {
       "display": "玉米油",
@@ -18404,7 +18791,8 @@ module.exports = {
         "baking-002"
       ],
       "pantry": true,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "细砂糖": {
       "display": "细砂糖",
@@ -18435,7 +18823,8 @@ module.exports = {
         "baking-040"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "低筋面粉": {
       "display": "低筋面粉",
@@ -18458,7 +18847,8 @@ module.exports = {
         "baking-038"
       ],
       "pantry": false,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "玉米粉": {
       "display": "玉米粉",
@@ -18468,7 +18858,8 @@ module.exports = {
         "baking-044"
       ],
       "pantry": false,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "耐高糖活性干酵母": {
       "display": "耐高糖活性干酵母",
@@ -18476,7 +18867,8 @@ module.exports = {
         "baking-003"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "泡打粉": {
       "display": "泡打粉",
@@ -18485,7 +18877,8 @@ module.exports = {
         "baking-016"
       ],
       "pantry": true,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "红砂糖": {
       "display": "红砂糖",
@@ -18493,7 +18886,8 @@ module.exports = {
         "baking-003"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "肉桂粉": {
       "display": "肉桂粉",
@@ -18501,7 +18895,8 @@ module.exports = {
         "baking-003"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "奶油奶酪": {
       "display": "奶油奶酪",
@@ -18517,7 +18912,8 @@ module.exports = {
         "baking-031"
       ],
       "pantry": true,
-      "cat": "egg_dairy"
+      "cat": "egg_dairy",
+      "aromatic": false
     },
     "香草精": {
       "display": "香草精",
@@ -18528,7 +18924,8 @@ module.exports = {
         "baking-041"
       ],
       "pantry": true,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": true
     },
     "糖粉": {
       "display": "糖粉",
@@ -18542,7 +18939,8 @@ module.exports = {
         "baking-038"
       ],
       "pantry": true,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "砂糖": {
       "display": "砂糖",
@@ -18551,7 +18949,8 @@ module.exports = {
         "baking-017"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "吉利丁片": {
       "display": "吉利丁片",
@@ -18564,7 +18963,8 @@ module.exports = {
         "baking-031"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "香草荚": {
       "display": "香草荚",
@@ -18573,7 +18973,8 @@ module.exports = {
         "baking-024"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": true
     },
     "如果不用香草，想用咖啡，抹茶粉": {
       "display": "如果不用香草，想用咖啡，抹茶粉",
@@ -18581,7 +18982,8 @@ module.exports = {
         "baking-004"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": true
     },
     "马斯卡彭奶油奶酪": {
       "display": "马斯卡彭奶油奶酪",
@@ -18590,7 +18992,8 @@ module.exports = {
         "baking-044"
       ],
       "pantry": true,
-      "cat": "egg_dairy"
+      "cat": "egg_dairy",
+      "aromatic": false
     },
     "咖啡酒": {
       "display": "咖啡酒",
@@ -18598,7 +19001,8 @@ module.exports = {
         "baking-005"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "手指饼干": {
       "display": "手指饼干",
@@ -18606,7 +19010,8 @@ module.exports = {
         "baking-005"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "可可粉": {
       "display": "可可粉",
@@ -18615,7 +19020,8 @@ module.exports = {
         "baking-012"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "高筋面粉": {
       "display": "高筋面粉",
@@ -18629,7 +19035,8 @@ module.exports = {
         "baking-039"
       ],
       "pantry": false,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "炼乳": {
       "display": "炼乳",
@@ -18639,7 +19046,8 @@ module.exports = {
         "baking-043"
       ],
       "pantry": false,
-      "cat": "egg_dairy"
+      "cat": "egg_dairy",
+      "aromatic": false
     },
     "杏仁粉": {
       "display": "杏仁粉",
@@ -18648,7 +19056,8 @@ module.exports = {
         "baking-044"
       ],
       "pantry": false,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "吐司": {
       "display": "吐司",
@@ -18657,7 +19066,8 @@ module.exports = {
         "baking-043"
       ],
       "pantry": false,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "紫薯": {
       "display": "紫薯",
@@ -18666,7 +19076,8 @@ module.exports = {
         "baking-015"
       ],
       "pantry": false,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "山药": {
       "display": "山药",
@@ -18674,7 +19085,8 @@ module.exports = {
         "baking-010"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "热水": {
       "display": "热水",
@@ -18682,7 +19094,8 @@ module.exports = {
         "baking-011"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "味霖": {
       "display": "味霖",
@@ -18690,7 +19103,8 @@ module.exports = {
         "baking-011"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "ButterMilk": {
       "display": "ButterMilk",
@@ -18698,7 +19112,8 @@ module.exports = {
         "baking-012"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "红色素": {
       "display": "红色素",
@@ -18706,7 +19121,8 @@ module.exports = {
         "baking-012"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "细盐": {
       "display": "细盐",
@@ -18714,7 +19130,8 @@ module.exports = {
         "baking-012"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "香草精华": {
       "display": "香草精华",
@@ -18722,7 +19139,8 @@ module.exports = {
         "baking-012"
       ],
       "pantry": true,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": true
     },
     "色拉油": {
       "display": "色拉油",
@@ -18730,7 +19148,8 @@ module.exports = {
         "baking-013"
       ],
       "pantry": true,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "抹茶粉": {
       "display": "抹茶粉",
@@ -18738,7 +19157,8 @@ module.exports = {
         "baking-013"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "朗姆酒": {
       "display": "朗姆酒",
@@ -18749,7 +19169,8 @@ module.exports = {
         "baking-027"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "芒果泥": {
       "display": "芒果泥",
@@ -18757,7 +19178,8 @@ module.exports = {
         "baking-014"
       ],
       "pantry": false,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "动物性淡奶油": {
       "display": "动物性淡奶油",
@@ -18765,7 +19187,8 @@ module.exports = {
         "baking-014"
       ],
       "pantry": true,
-      "cat": "egg_dairy"
+      "cat": "egg_dairy",
+      "aromatic": false
     },
     "芒果果肉": {
       "display": "芒果果肉",
@@ -18773,7 +19196,8 @@ module.exports = {
         "baking-014"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "消化饼干": {
       "display": "消化饼干",
@@ -18782,7 +19206,8 @@ module.exports = {
         "baking-029"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "果泥": {
       "display": "果泥",
@@ -18790,7 +19215,8 @@ module.exports = {
         "baking-014"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "木薯粉": {
       "display": "木薯粉",
@@ -18798,7 +19224,8 @@ module.exports = {
         "baking-015"
       ],
       "pantry": false,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "香芋": {
       "display": "香芋",
@@ -18806,7 +19233,8 @@ module.exports = {
         "baking-015"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "仙草粉": {
       "display": "仙草粉",
@@ -18814,7 +19242,8 @@ module.exports = {
         "baking-015"
       ],
       "pantry": false,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "白砂糖": {
       "display": "白砂糖",
@@ -18822,7 +19251,8 @@ module.exports = {
         "baking-016"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "植物油": {
       "display": "植物油",
@@ -18832,7 +19262,8 @@ module.exports = {
         "baking-036"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "金桔": {
       "display": "金桔",
@@ -18840,7 +19271,8 @@ module.exports = {
         "baking-017"
       ],
       "pantry": false,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "红糖": {
       "display": "红糖",
@@ -18849,7 +19281,8 @@ module.exports = {
         "baking-027"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "柠檬屑": {
       "display": "柠檬屑",
@@ -18857,7 +19290,8 @@ module.exports = {
         "baking-019"
       ],
       "pantry": false,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "覆盆子": {
       "display": "覆盆子",
@@ -18865,7 +19299,8 @@ module.exports = {
         "baking-019"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "栗子茸": {
       "display": "栗子茸",
@@ -18873,7 +19308,8 @@ module.exports = {
         "baking-020"
       ],
       "pantry": false,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "巧克力酱": {
       "display": "巧克力酱",
@@ -18881,7 +19317,8 @@ module.exports = {
         "baking-020"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "柠檬水": {
       "display": "柠檬水",
@@ -18889,7 +19326,8 @@ module.exports = {
         "baking-021"
       ],
       "pantry": true,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "菠萝汁": {
       "display": "菠萝汁",
@@ -18897,7 +19335,8 @@ module.exports = {
         "baking-021"
       ],
       "pantry": false,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "栗子泥": {
       "display": "栗子泥",
@@ -18905,7 +19344,8 @@ module.exports = {
         "baking-022"
       ],
       "pantry": false,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "核桃": {
       "display": "核桃",
@@ -18913,7 +19353,8 @@ module.exports = {
         "baking-024"
       ],
       "pantry": false,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "酸奶油": {
       "display": "酸奶油",
@@ -18922,16 +19363,8 @@ module.exports = {
         "baking-029"
       ],
       "pantry": true,
-      "cat": "egg_dairy"
-    },
-    "全蛋液": {
-      "display": "全蛋液",
-      "recipes": [
-        "baking-024",
-        "baking-026"
-      ],
-      "pantry": false,
-      "cat": "egg_dairy"
+      "cat": "egg_dairy",
+      "aromatic": false
     },
     "酸奶": {
       "display": "酸奶",
@@ -18941,7 +19374,8 @@ module.exports = {
         "baking-044"
       ],
       "pantry": false,
-      "cat": "egg_dairy"
+      "cat": "egg_dairy",
+      "aromatic": false
     },
     "酸奶菌粉": {
       "display": "酸奶菌粉",
@@ -18949,7 +19383,8 @@ module.exports = {
         "baking-025"
       ],
       "pantry": false,
-      "cat": "egg_dairy"
+      "cat": "egg_dairy",
+      "aromatic": false
     },
     "奶粉": {
       "display": "奶粉",
@@ -18957,7 +19392,8 @@ module.exports = {
         "baking-026"
       ],
       "pantry": false,
-      "cat": "egg_dairy"
+      "cat": "egg_dairy",
+      "aromatic": false
     },
     "耐高糖酵母": {
       "display": "耐高糖酵母",
@@ -18965,7 +19401,8 @@ module.exports = {
         "baking-026"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "去籽红枣": {
       "display": "去籽红枣",
@@ -18973,7 +19410,8 @@ module.exports = {
         "baking-027"
       ],
       "pantry": false,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "核桃肉": {
       "display": "核桃肉",
@@ -18981,7 +19419,8 @@ module.exports = {
         "baking-027"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "青柠汁": {
       "display": "青柠汁",
@@ -18992,7 +19431,8 @@ module.exports = {
         "baking-031"
       ],
       "pantry": false,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "青柠皮蓉": {
       "display": "青柠皮蓉",
@@ -19001,15 +19441,8 @@ module.exports = {
         "baking-029"
       ],
       "pantry": false,
-      "cat": "fruit"
-    },
-    "L号鸡蛋": {
-      "display": "L号鸡蛋",
-      "recipes": [
-        "baking-029"
-      ],
-      "pantry": false,
-      "cat": "egg_dairy"
+      "cat": "fruit",
+      "aromatic": false
     },
     "重奶油": {
       "display": "重奶油",
@@ -19017,7 +19450,8 @@ module.exports = {
         "baking-029"
       ],
       "pantry": true,
-      "cat": "egg_dairy"
+      "cat": "egg_dairy",
+      "aromatic": false
     },
     "柠檬皮蓉": {
       "display": "柠檬皮蓉",
@@ -19025,7 +19459,8 @@ module.exports = {
         "baking-029"
       ],
       "pantry": false,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "薄荷": {
       "display": "薄荷",
@@ -19036,7 +19471,8 @@ module.exports = {
         "drinks-002"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": true
     },
     "蔓越莓": {
       "display": "蔓越莓",
@@ -19044,7 +19480,8 @@ module.exports = {
         "baking-029"
       ],
       "pantry": false,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "青柠片": {
       "display": "青柠片",
@@ -19052,7 +19489,8 @@ module.exports = {
         "baking-029"
       ],
       "pantry": false,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "青柠戚风": {
       "display": "青柠戚风",
@@ -19061,7 +19499,8 @@ module.exports = {
         "baking-031"
       ],
       "pantry": false,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "青柠皮屑": {
       "display": "青柠皮屑",
@@ -19070,7 +19509,8 @@ module.exports = {
         "baking-031"
       ],
       "pantry": false,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "镜面果胶": {
       "display": "镜面果胶",
@@ -19079,15 +19519,8 @@ module.exports = {
         "baking-031"
       ],
       "pantry": false,
-      "cat": "seasoning"
-    },
-    "全蛋": {
-      "display": "全蛋",
-      "recipes": [
-        "baking-032"
-      ],
-      "pantry": false,
-      "cat": "egg_dairy"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "小麦粉": {
       "display": "小麦粉",
@@ -19095,7 +19528,8 @@ module.exports = {
         "baking-033"
       ],
       "pantry": false,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "干酵母": {
       "display": "干酵母",
@@ -19107,7 +19541,8 @@ module.exports = {
         "baking-039"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "温热水": {
       "display": "温热水",
@@ -19117,7 +19552,8 @@ module.exports = {
         "baking-036"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "橄榄": {
       "display": "橄榄",
@@ -19125,7 +19561,8 @@ module.exports = {
         "baking-033"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "干番茄": {
       "display": "干番茄",
@@ -19133,7 +19570,8 @@ module.exports = {
         "baking-033"
       ],
       "pantry": false,
-      "cat": "veg"
+      "cat": "veg",
+      "aromatic": false
     },
     "披萨馅料": {
       "display": "披萨馅料",
@@ -19141,7 +19579,8 @@ module.exports = {
         "baking-034"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "中筋": {
       "display": "中筋",
@@ -19149,7 +19588,8 @@ module.exports = {
         "baking-035"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "室温水": {
       "display": "室温水",
@@ -19157,7 +19597,8 @@ module.exports = {
         "baking-035"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "额外准备黄油和糖涂抹模具": {
       "display": "额外准备黄油和糖涂抹模具",
@@ -19165,7 +19606,8 @@ module.exports = {
         "baking-037"
       ],
       "pantry": true,
-      "cat": "egg_dairy"
+      "cat": "egg_dairy",
+      "aromatic": false
     },
     "奶油": {
       "display": "奶油",
@@ -19173,7 +19615,8 @@ module.exports = {
         "baking-038"
       ],
       "pantry": true,
-      "cat": "egg_dairy"
+      "cat": "egg_dairy",
+      "aromatic": false
     },
     "糖霜": {
       "display": "糖霜",
@@ -19181,7 +19624,8 @@ module.exports = {
         "baking-038"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "水果": {
       "display": "水果",
@@ -19189,7 +19633,8 @@ module.exports = {
         "baking-038"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "麦芽粉": {
       "display": "麦芽粉",
@@ -19197,7 +19642,8 @@ module.exports = {
         "baking-039"
       ],
       "pantry": false,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "Cava": {
       "display": "Cava",
@@ -19205,7 +19651,8 @@ module.exports = {
         "baking-040"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "橙子": {
       "display": "橙子",
@@ -19214,7 +19661,8 @@ module.exports = {
         "drinks-002"
       ],
       "pantry": false,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "肉桂棒": {
       "display": "肉桂棒",
@@ -19222,7 +19670,8 @@ module.exports = {
         "baking-042"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "花奶": {
       "display": "花奶",
@@ -19230,7 +19679,8 @@ module.exports = {
         "baking-043"
       ],
       "pantry": false,
-      "cat": "egg_dairy"
+      "cat": "egg_dairy",
+      "aromatic": false
     },
     "鹰栗粉": {
       "display": "鹰栗粉",
@@ -19238,7 +19688,8 @@ module.exports = {
         "baking-043"
       ],
       "pantry": false,
-      "cat": "grain"
+      "cat": "grain",
+      "aromatic": false
     },
     "香水柠檬": {
       "display": "香水柠檬",
@@ -19246,7 +19697,8 @@ module.exports = {
         "baking-044"
       ],
       "pantry": true,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "特级初榨橄榄油": {
       "display": "特级初榨橄榄油",
@@ -19254,7 +19706,8 @@ module.exports = {
         "baking-044"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "香草膏": {
       "display": "香草膏",
@@ -19262,7 +19715,8 @@ module.exports = {
         "baking-044"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": true
     },
     "一瓶红酒": {
       "display": "一瓶红酒",
@@ -19270,7 +19724,8 @@ module.exports = {
         "drinks-001"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "丁香20-30个": {
       "display": "丁香20-30个",
@@ -19278,7 +19733,8 @@ module.exports = {
         "drinks-001"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "八角2颗": {
       "display": "八角2颗",
@@ -19286,7 +19742,8 @@ module.exports = {
         "drinks-001"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "肉桂棒1根": {
       "display": "肉桂棒1根",
@@ -19294,7 +19751,8 @@ module.exports = {
         "drinks-001"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "冰糖3-5块": {
       "display": "冰糖3-5块",
@@ -19302,7 +19760,8 @@ module.exports = {
         "drinks-001"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "苹果一个": {
       "display": "苹果一个",
@@ -19310,7 +19769,8 @@ module.exports = {
         "drinks-001"
       ],
       "pantry": false,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "橙子一到两个": {
       "display": "橙子一到两个",
@@ -19318,7 +19778,8 @@ module.exports = {
         "drinks-001"
       ],
       "pantry": false,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "200mlPimm'sNo.1": {
       "display": "200mlPimm'sNo.1",
@@ -19326,7 +19787,8 @@ module.exports = {
         "drinks-002"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "600ml柠檬汽水": {
       "display": "600ml柠檬汽水",
@@ -19334,7 +19796,8 @@ module.exports = {
         "drinks-002"
       ],
       "pantry": true,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "草莓": {
       "display": "草莓",
@@ -19342,7 +19805,8 @@ module.exports = {
         "drinks-002"
       ],
       "pantry": false,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "750ML红酒": {
       "display": "750ML红酒",
@@ -19350,7 +19814,8 @@ module.exports = {
         "drinks-003"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": false
     },
     "半杯白兰地": {
       "display": "半杯白兰地",
@@ -19358,7 +19823,8 @@ module.exports = {
         "drinks-003"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "1颗橙子": {
       "display": "1颗橙子",
@@ -19366,7 +19832,8 @@ module.exports = {
         "drinks-003"
       ],
       "pantry": false,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "1个苹果": {
       "display": "1个苹果",
@@ -19374,7 +19841,8 @@ module.exports = {
         "drinks-003"
       ],
       "pantry": false,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "1个柠檬": {
       "display": "1个柠檬",
@@ -19382,7 +19850,8 @@ module.exports = {
         "drinks-003"
       ],
       "pantry": false,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "1个肉桂棒": {
       "display": "1个肉桂棒",
@@ -19390,7 +19859,8 @@ module.exports = {
         "drinks-003"
       ],
       "pantry": false,
-      "cat": "meat"
+      "cat": "meat",
+      "aromatic": false
     },
     "250ML新鲜橙汁": {
       "display": "250ML新鲜橙汁",
@@ -19398,7 +19868,8 @@ module.exports = {
         "drinks-003"
       ],
       "pantry": false,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "汽水": {
       "display": "汽水",
@@ -19406,7 +19877,8 @@ module.exports = {
         "drinks-003"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "¼白朗姆": {
       "display": "¼白朗姆",
@@ -19414,7 +19886,8 @@ module.exports = {
         "drinks-004"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "¼青柠汁": {
       "display": "¼青柠汁",
@@ -19422,7 +19895,8 @@ module.exports = {
         "drinks-004"
       ],
       "pantry": false,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     },
     "2": {
       "display": "2",
@@ -19430,7 +19904,8 @@ module.exports = {
         "drinks-004"
       ],
       "pantry": false,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "4气泡水": {
       "display": "4气泡水",
@@ -19438,7 +19913,8 @@ module.exports = {
         "drinks-004"
       ],
       "pantry": true,
-      "cat": "other"
+      "cat": "other",
+      "aromatic": false
     },
     "薄荷叶": {
       "display": "薄荷叶",
@@ -19446,7 +19922,8 @@ module.exports = {
         "drinks-004"
       ],
       "pantry": false,
-      "cat": "seasoning"
+      "cat": "seasoning",
+      "aromatic": true
     },
     "青柠": {
       "display": "青柠",
@@ -19454,7 +19931,8 @@ module.exports = {
         "drinks-004"
       ],
       "pantry": false,
-      "cat": "fruit"
+      "cat": "fruit",
+      "aromatic": false
     }
   },
   "ingredientCategories": {
@@ -19466,5 +19944,466 @@ module.exports = {
     "fruit": "水果",
     "seasoning": "调料酱汁",
     "other": "其他"
+  },
+  "ingredientSynonyms": {
+    "番茄": "西红柿",
+    "生姜": "姜",
+    "大蒜": "蒜",
+    "蒜瓣": "蒜",
+    "蒜头": "蒜",
+    "香葱": "小葱",
+    "马铃薯": "土豆",
+    "大号鸡蛋": "鸡蛋",
+    "L号鸡蛋": "鸡蛋",
+    "全蛋": "鸡蛋",
+    "全蛋液": "鸡蛋",
+    "全脂牛奶": "牛奶",
+    "绵白糖": "白糖"
+  },
+  "materialCategories": {
+    "五花肉/排骨": "meat",
+    "糖(最好是冰糖)": "seasoning",
+    "盐": "seasoning",
+    "酱油": "seasoning",
+    "黄酒": "seasoning",
+    "大葱": "veg",
+    "生姜": "veg",
+    "八角": "seasoning",
+    "桂皮": "seasoning",
+    "香叶": "seasoning",
+    "花椒": "seasoning",
+    "小葱（装饰）": "veg",
+    "小萝卜": "veg",
+    "橘子皮/柚子皮": "other",
+    "蒜": "veg",
+    "香菜": "veg",
+    "白蔻": "seasoning",
+    "五花肉": "meat",
+    "冰糖": "other",
+    "小葱": "veg",
+    "猪里脊": "meat",
+    "糖": "seasoning",
+    "胡椒粉": "seasoning",
+    "料酒": "seasoning",
+    "淀粉": "grain",
+    "米醋": "seasoning",
+    "牛五花肉": "meat",
+    "洋葱": "veg",
+    "姜": "veg",
+    "味醂": "seasoning",
+    "清酒": "seasoning",
+    "白糖": "seasoning",
+    "浓缩日式高汤": "other",
+    "浓缩日式荞麦面蘸料": "grain",
+    "鸡腿肉": "meat",
+    "鸡蛋": "egg_dairy",
+    "米醋或柠檬汁": "seasoning",
+    "鸡肉": "meat",
+    "栗子": "fruit",
+    "葱": "veg",
+    "老抽": "seasoning",
+    "胡萝卜": "veg",
+    "土豆": "veg",
+    "花椒粉": "seasoning",
+    "干辣椒": "veg",
+    "带脂肪的猪肉": "meat",
+    "牛奶": "egg_dairy",
+    "黑椒粉": "seasoning",
+    "辣椒粉": "seasoning",
+    "孜然": "seasoning",
+    "鸡": "meat",
+    "香菇": "veg",
+    "茄子": "veg",
+    "蒸鱼豉油": "seafood",
+    "辣椒酱": "seasoning",
+    "孜然粉": "seasoning",
+    "鲈鱼": "seafood",
+    "红椒": "veg",
+    "鱿鱼": "seafood",
+    "韭菜": "veg",
+    "大蒜": "veg",
+    "虾": "seafood",
+    "面包糠": "grain",
+    "椒盐": "seasoning",
+    "玉米淀粉/面粉": "grain",
+    "牛腩": "meat",
+    "西红柿": "veg",
+    "豆腐": "veg",
+    "蚝油": "seafood",
+    "饮用水": "other",
+    "生抽": "seasoning",
+    "油": "seasoning",
+    "咖喱块": "seasoning",
+    "西兰花": "veg",
+    "花生酱": "seasoning",
+    "花菜": "veg",
+    "鸡腿": "meat",
+    "卤水豆腐/嫩豆腐": "veg",
+    "青蒜苗": "veg",
+    "牛肉": "meat",
+    "郫县豆瓣": "seasoning",
+    "豆豉": "seasoning",
+    "高汤/水": "other",
+    "水淀粉": "grain",
+    "苹果/香蕉/红薯": "fruit",
+    "清水": "other",
+    "绵白糖": "seasoning",
+    "白醋": "seasoning",
+    "青椒": "veg",
+    "开水": "other",
+    "花椒粒": "seasoning",
+    "剩米饭": "grain",
+    "菠萝": "fruit",
+    "青豆": "veg",
+    "腊肠": "meat",
+    "中筋面粉": "grain",
+    "沸水": "other",
+    "常温水": "other",
+    "面粉": "grain",
+    "胡椒": "seasoning",
+    "糯米": "grain",
+    "排骨": "meat",
+    "冬笋": "veg",
+    "水": "other",
+    "干红辣椒": "veg",
+    "豆瓣酱": "seasoning",
+    "啤酒": "seasoning",
+    "猪肉": "meat",
+    "新鲜面条": "grain",
+    "宜宾芽菜": "seasoning",
+    "辣椒油": "veg",
+    "花椒油": "seasoning",
+    "醋": "seasoning",
+    "花生": "other",
+    "虾仁": "seafood",
+    "蛋白": "egg_dairy",
+    "白胡椒粉": "seasoning",
+    "蛏子": "other",
+    "豆豉酱": "seasoning",
+    "冰块": "other",
+    "鱼露": "seafood",
+    "米酒/料酒": "seasoning",
+    "坐板肉": "meat",
+    "红薯粉": "grain",
+    "菜籽油": "veg",
+    "香油": "seasoning",
+    "鸡蛋 + 水": "egg_dairy",
+    "蛤蜊": "seafood",
+    "辣椒": "veg",
+    "清酒/白酒/白葡萄酒": "seasoning",
+    "黄油": "egg_dairy",
+    "龙头鱼（九肚鱼）": "seafood",
+    "红辣椒": "veg",
+    "生蚝": "seafood",
+    "小米辣": "seasoning",
+    "小青柠": "fruit",
+    "晒干的口蘑/香菇": "veg",
+    "酸菜": "veg",
+    "猪骨高汤": "meat",
+    "海米": "seafood",
+    "猪油": "meat",
+    "9度白醋": "seasoning",
+    "土豆淀粉": "grain",
+    "菠菜": "veg",
+    "猪前蹄": "meat",
+    "白芸豆（大）": "veg",
+    "白胡椒粒": "seasoning",
+    "白芷": "seasoning",
+    "当归": "other",
+    "味精": "seasoning",
+    "小米椒": "seasoning",
+    "红薯粉条 / 粉丝": "grain",
+    "芽菜": "seasoning",
+    "青蒜": "veg",
+    "青尖椒": "veg",
+    "彩椒": "veg",
+    "熟花生米": "grain",
+    "空心菜": "veg",
+    "小辣椒": "veg",
+    "米酒": "seasoning",
+    "黄瓜": "veg",
+    "小米辣（配色用）": "seasoning",
+    "鸡精": "meat",
+    "牛腱子": "meat",
+    "矿泉水": "other",
+    "芹菜": "veg",
+    "味精/鸡粉": "seasoning",
+    "泡椒": "seasoning",
+    "陈皮": "other",
+    "山奈": "other",
+    "草果": "other",
+    "郫县豆瓣酱": "seasoning",
+    "黄豆酱": "seasoning",
+    "料酒/黄酒": "seasoning",
+    "白萝卜": "veg",
+    "枸杞": "other",
+    "山楂": "other",
+    "番茄": "veg",
+    "牛油果": "meat",
+    "丁香": "other",
+    "番茄酱": "seasoning",
+    "南姜": "veg",
+    "小茴香": "other",
+    "柱侯酱": "seasoning",
+    "海鲜酱": "seasoning",
+    "磨豉酱": "seasoning",
+    "无糖花生酱": "seasoning",
+    "南乳汁": "egg_dairy",
+    "五香粉": "grain",
+    "广东米酒": "seasoning",
+    "螃蟹": "seafood",
+    "陈醋": "seasoning",
+    "红葱头": "veg",
+    "玫瑰香露酒（可选）": "seasoning",
+    "干黄酱": "seasoning",
+    "甜面酱": "seasoning",
+    "葱油": "veg",
+    "猪颈肉/梅花肉": "meat",
+    "小苏打": "seasoning",
+    "红薯淀粉": "grain",
+    "老桃仁": "fruit",
+    "三年以上老母鸡": "meat",
+    "鸡脚": "meat",
+    "猪蹄": "meat",
+    "猪脊骨": "meat",
+    "猪扇骨": "meat",
+    "小金瓜": "veg",
+    "南瓜": "veg",
+    "鸡汁": "meat",
+    "水淀粉（用土豆粉）": "grain",
+    "海参": "other",
+    "蹄筋": "meat",
+    "瑶柱": "other",
+    "杏鲍菇": "other",
+    "素翅/鱼翅": "other",
+    "鸽子蛋/鹌鹑蛋": "egg_dairy",
+    "鸟胶/鱼胶": "other",
+    "鲍鱼": "seafood",
+    "金华火腿": "meat",
+    "米酒 / 黄酒": "seasoning",
+    "鸡汤": "meat",
+    "甘草": "seasoning",
+    "柠檬": "fruit",
+    "面包": "grain",
+    "牛至": "meat",
+    "橄榄油": "seasoning",
+    "红皮洋葱": "veg",
+    "红灯笼椒": "veg",
+    "红葡萄酒醋": "seasoning",
+    "带骨厚猪排": "meat",
+    "百里香": "seasoning",
+    "罗勒叶": "seasoning",
+    "猪肋排": "meat",
+    "小土豆": "veg",
+    "Hunt's 烤肉酱": "meat",
+    "蜂蜜": "other",
+    "黑胡椒": "seasoning",
+    "辣椒碎": "veg",
+    "粗盐": "seasoning",
+    "茴香籽": "other",
+    "蛋清": "egg_dairy",
+    "白酒": "seasoning",
+    "意面": "grain",
+    "黑椒": "veg",
+    "欧芹碎": "veg",
+    "夏洛特土豆": "veg",
+    "全脂牛奶": "egg_dairy",
+    "无盐黄油": "egg_dairy",
+    "细海盐": "seasoning",
+    "白胡椒粉（可选）": "seasoning",
+    "蒜（可选）": "veg",
+    "淡奶油": "egg_dairy",
+    "鸡胸肉": "meat",
+    "白胡椒": "seasoning",
+    "青红甜椒": "veg",
+    "孜然粒": "seasoning",
+    "海虹": "seafood",
+    "大虾": "seafood",
+    "扇贝": "seafood",
+    "圣女果": "other",
+    "白葡萄酒": "seasoning",
+    "西红柿酱": "seasoning",
+    "海盐": "seasoning",
+    "章鱼": "seafood",
+    "肉豆蔻": "meat",
+    "烟熏红椒粉": "seasoning",
+    "欧芹": "veg",
+    "安康鱼头": "seafood",
+    "虾壳或任何其他虾蟹的壳": "seafood",
+    "ñora （西班牙干椒）": "other",
+    "贝类": "seafood",
+    "圆米": "grain",
+    "甜椒粉": "seasoning",
+    "海虾": "seafood",
+    "墨鱼 或 鱿鱼": "seafood",
+    "贝类海鲜": "seafood",
+    "藏红花": "seasoning",
+    "墨鱼汁": "seafood",
+    "Alioli蒜泥": "veg",
+    "红甜椒": "veg",
+    "番茄膏": "veg",
+    "汉堡肉": "meat",
+    "汉堡面包": "grain",
+    "生菜": "veg",
+    "糖化洋葱": "veg",
+    "芝士": "egg_dairy",
+    "烟熏培根": "meat",
+    "酸黄瓜": "veg",
+    "荷包蛋": "egg_dairy",
+    "美乃滋": "other",
+    "法式芥末酱": "seasoning",
+    "蕃茄酱": "seasoning",
+    "腌酸黄瓜汁": "veg",
+    "卡宴辣椒粉": "seasoning",
+    "Brava酱": "seasoning",
+    "Brava白酱": "seasoning",
+    "卡宴辣椒干": "veg",
+    "黑/白胡椒粉": "other",
+    "猪肉馅": "meat",
+    "牛肉馅": "meat",
+    "面包（欧包）": "grain",
+    "冷水": "other",
+    "帕玛森芝士": "egg_dairy",
+    "大号鸡蛋": "egg_dairy",
+    "小牛膝": "meat",
+    "荞麦粉": "grain",
+    "迷迭香": "seasoning",
+    "柠檬皮": "fruit",
+    "烩饭米": "grain",
+    "柠檬汁/醋": "fruit",
+    "蛋黄": "egg_dairy",
+    "玉米油": "grain",
+    "细砂糖": "seasoning",
+    "低筋面粉": "grain",
+    "玉米粉": "grain",
+    "柠檬汁": "fruit",
+    "耐高糖活性干酵母": "seasoning",
+    "泡打粉": "grain",
+    "红砂糖": "seasoning",
+    "肉桂粉": "meat",
+    "奶油奶酪": "egg_dairy",
+    "香草精": "seasoning",
+    "糖粉": "grain",
+    "砂糖": "seasoning",
+    "吉利丁片": "other",
+    "香草荚": "seasoning",
+    "如果不用香草，想用咖啡，抹茶粉": "seasoning",
+    "马斯卡彭奶油奶酪": "egg_dairy",
+    "咖啡酒": "seasoning",
+    "手指饼干": "other",
+    "可可粉": "seasoning",
+    "低筋面粉+高筋面粉": "grain",
+    "苹果": "fruit",
+    "高筋面粉": "grain",
+    "炼乳": "egg_dairy",
+    "杏仁粉": "grain",
+    "吐司": "grain",
+    "紫薯": "grain",
+    "山药": "veg",
+    "热水": "other",
+    "味霖": "seasoning",
+    "Butter Milk": "other",
+    "红色素": "seasoning",
+    "细盐": "seasoning",
+    "香草精华": "seasoning",
+    "色拉油": "seasoning",
+    "抹茶粉": "seasoning",
+    "朗姆酒": "seasoning",
+    "芒果泥": "fruit",
+    "动物性淡奶油": "egg_dairy",
+    "芒果果肉": "meat",
+    "消化饼干": "other",
+    "果泥": "other",
+    "木薯粉": "grain",
+    "红薯": "grain",
+    "香芋": "veg",
+    "仙草粉": "grain",
+    "白砂糖": "seasoning",
+    "植物油": "seasoning",
+    "山楂/金桔": "other",
+    "冰糖/砂糖": "other",
+    "红糖": "seasoning",
+    "柠檬屑": "fruit",
+    "覆盆子": "other",
+    "栗子茸": "fruit",
+    "巧克力酱": "seasoning",
+    "柠檬水": "fruit",
+    "菠萝汁": "fruit",
+    "栗子泥": "fruit",
+    "玉米淀粉": "grain",
+    "无盐黄油（发酵型）": "egg_dairy",
+    "核桃": "fruit",
+    "奶油奶酪(kiri)": "egg_dairy",
+    "酸奶油": "egg_dairy",
+    "全蛋液": "egg_dairy",
+    "酸奶": "egg_dairy",
+    "酸奶菌粉": "egg_dairy",
+    "奶粉": "egg_dairy",
+    "耐高糖酵母": "seasoning",
+    "糖粉（细砂糖）": "grain",
+    "去籽红枣": "fruit",
+    "核桃肉": "meat",
+    "盐（可选）": "seasoning",
+    "青柠汁": "fruit",
+    "青柠皮蓉": "fruit",
+    "L号鸡蛋": "egg_dairy",
+    "重奶油": "egg_dairy",
+    "青柠皮蓉（可选）": "fruit",
+    "柠檬皮蓉（可选）": "fruit",
+    "薄荷（可选）": "seasoning",
+    "蔓越莓（可选）": "fruit",
+    "青柠片（可选）": "fruit",
+    "青柠戚风": "fruit",
+    "青柠皮屑": "fruit",
+    "镜面果胶": "seasoning",
+    "薄荷": "seasoning",
+    "全蛋": "egg_dairy",
+    "香草精(可选)": "seasoning",
+    "小麦粉": "grain",
+    "干酵母": "seasoning",
+    "温热水": "other",
+    "橄榄": "other",
+    "干番茄": "veg",
+    "披萨馅料": "other",
+    "中筋/高筋面粉": "other",
+    "室温水": "other",
+    "额外准备黄油和糖涂抹模具": "egg_dairy",
+    "奶油": "egg_dairy",
+    "糖粉/糖霜": "grain",
+    "水果（比如榴莲肉，芒果）": "other",
+    "麦芽粉（如果高筋面粉中不含麦芽粉需要额外添加）": "grain",
+    "Cava": "other",
+    "橙子": "fruit",
+    "肉桂棒": "meat",
+    "花奶": "egg_dairy",
+    "鹰栗粉(玉米淀粉)": "grain",
+    "吐司/面包糠+鸡蛋": "grain",
+    "香水柠檬（黄色的）": "fruit",
+    "特级初榨橄榄油": "seasoning",
+    "玉米粉（不是淀粉，polenta）": "grain",
+    "香草膏": "seasoning",
+    "一瓶红酒": "seasoning",
+    "丁香20-30个": "other",
+    "八角2颗": "seasoning",
+    "肉桂棒1根": "meat",
+    "冰糖3-5块": "other",
+    "苹果一个": "fruit",
+    "橙子一到两个": "fruit",
+    "200ml Pimm's No.1": "other",
+    "600ml 柠檬汽水": "fruit",
+    "草莓": "fruit",
+    "750ML红酒": "seasoning",
+    "半杯白兰地（或其他烈酒）": "other",
+    "1颗橙子": "fruit",
+    "1个苹果": "fruit",
+    "1个柠檬": "fruit",
+    "1个肉桂棒（可选）": "meat",
+    "250ML新鲜橙汁": "fruit",
+    "汽水（可选）": "other",
+    "¼ 白朗姆": "other",
+    "¼ 青柠汁": "fruit",
+    "2/4 气泡水": "other",
+    "薄荷叶": "seasoning",
+    "青柠": "fruit"
   }
 };

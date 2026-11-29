@@ -140,9 +140,10 @@
   line-height: 1.4;
 }
 .shop-from {
-  font-size: 21rpx;
-  color: var(--faint);
+  font-size: 22rpx;
+  color: var(--muted);
   margin-top: 2rpx;
+  line-height: 1.4;
 }
 .shop-amount {
   flex-shrink: 0;
@@ -168,4 +169,25 @@
   border-radius: var(--r-pill);
   margin-right: 12rpx;
   vertical-align: middle;
+}
+
+/* 「用于哪些菜」展开 */
+.from-caret {
+  margin-left: 6rpx;
+  font-size: 20rpx;
+  color: var(--faint);
+  display: inline-block;
+  transition: transform var(--dur) var(--ease);
+}
+.from-caret.open {
+  transform: rotate(180deg);
+}
+.from-list {
+  margin-top: 8rpx;
+  padding-left: 4rpx;
+}
+.from-item {
+  font-size: 22rpx;
+  color: var(--ink-2);
+  line-height: 1.6;
 }

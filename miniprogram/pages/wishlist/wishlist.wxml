@@ -1,31 +1,36 @@
 <view class="page">
-  <!-- 当前桌 banner（客人未加入任何局时不显示） -->
+  <!-- 当前桌 banner -->
   <view wx:if="{{!noTable}}" class="table-card {{isParty ? 'party' : 'family'}} {{closed ? 'closed' : ''}}">
     <view class="tc-glow"></view>
     <view class="tc-main">
-      <view class="tc-icon">{{closed ? '🏁' : (isParty ? '🎉' : '🏠')}}</view>
+      <view class="tc-icon">{{closed ? '🏁' : (isParty ? '🎉' : '🍽️')}}</view>
       <view class="tc-text">
         <view class="tc-title">
           {{table.name}}
           <text wx:if="{{closed}}" class="tc-closed-badge">已结束</text>
+          <text wx:if="{{isLocal && !isParty}}" class="tc-local-badge">本机</text>
         </view>
         <view class="tc-sub">
           <text wx:if="{{items.length}}">共 {{items.length}} 道菜</text>
           <text wx:else>没点菜</text>
           <text class="tc-sub-sep">·</text>
-          <text>{{closed ? '仅查看' : (isParty ? '实时同步' : '点菜清单')}}</text>
+          <text wx:if="{{closed}}">仅查看</text>
+          <text wx:elif="{{isParty}}">实时同步</text>
+          <text wx:elif="{{isLocal}}">仅自己可见</text>
+          <text wx:else>全家共享</text>
         </view>
       </view>
     </view>
     <view class="tc-actions">
       <block wx:if="{{isParty}}">
-        <button wx:if="{{allowFamily && !closed}}" class="tc-btn ghost" bindtap="backToFamily" hover-class="btn-hover">回家庭</button>
+        <!-- 回日常：始终显示（已结束的局也能回去，避免卡死） -->
+        <button class="tc-btn {{closed ? 'solid' : 'ghost'}}" bindtap="backToFamily" hover-class="btn-hover">回日常</button>
         <button wx:if="{{allowFamily && !closed}}" class="tc-btn solid" bindtap="archiveParty" hover-class="btn-hover">结束</button>
-        <button wx:if="{{closed || !allowFamily}}" class="tc-btn ghost" bindtap="goHistory" hover-class="btn-hover">历史</button>
+        <button wx:if="{{!closed && (closed || !allowFamily)}}" class="tc-btn ghost" bindtap="goHistory" hover-class="btn-hover">历史</button>
       </block>
       <block wx:else>
         <button class="tc-btn ghost" bindtap="goHistory" hover-class="btn-hover">历史</button>
-        <button class="tc-btn solid" bindtap="openPartyPicker" hover-class="btn-hover">开一局聚餐</button>
+        <button wx:if="{{allowFamily}}" class="tc-btn solid" bindtap="openPartyPicker" hover-class="btn-hover">开一局聚餐</button>
       </block>
     </view>
   </view>
@@ -40,25 +45,13 @@
     </view>
   </view>
 
-  <!-- 客人未加入任何聚餐局：引导 -->
-  <block wx:if="{{noTable && tab === 'ordered'}}">
-    <view class="empty">
-      <view class="empty-emoji">🎉</view>
-      <view>还没有加入聚餐</view>
-      <view class="empty-hint">请让主人家发「分享卡片」给你，点开即可进入一起点菜</view>
-      <view wx:if="{{allowFamily}}" class="notable-actions">
-        <text class="t-act-lg" bindtap="openPartyPicker">开一局聚餐</text>
-      </view>
-    </view>
-  </block>
-
   <!-- ================= 已点 ================= -->
   <block wx:if="{{tab === 'ordered' && !noTable}}">
     <view class="hero">
       <view class="hero-row">
         <view>
           <view class="hero-title">点菜</view>
-          <view class="hero-sub">{{isParty ? '聚餐局' : '家庭日常'}} · {{closed ? '共' : '已点'}} {{items.length}} 道</view>
+          <view class="hero-sub">{{isParty ? '聚餐局' : '日常'}} · {{closed ? '共' : '已点'}} {{items.length}} 道</view>
         </view>
         <view wx:if="{{items.length && !closed}}" class="clear" bindtap="clearAll">清空</view>
       </view>
@@ -116,9 +109,9 @@
     <!-- 新增输入 -->
     <view class="wish-form card">
       <input class="wish-input" placeholder="想吃什么？比如：糖醋小排、火锅…" value="{{newWish}}"
-             bindinput="onWishInput" confirm-type="done" bindconfirm="addWish" />
+             bindinput="onWishInput" confirm-type="next" />
       <input class="wish-note" placeholder="备注（可选）：少辣 / 周末做 / 买什么食材" value="{{newNote}}"
-             bindinput="onNoteInput" />
+             bindinput="onNoteInput" confirm-type="done" bindconfirm="addWish" />
       <view class="wish-add" bindtap="addWish">加入心愿单</view>
     </view>
 
@@ -133,9 +126,11 @@
       <view class="wish-check" data-id="{{item.id}}" catchtap="toggleWishDone">
         <view class="check-box {{item.done ? 'on' : ''}}">{{item.done ? '✓' : ''}}</view>
       </view>
-      <view class="wish-body">
+      <view class="wish-body" data-id="{{item.id}}" bindtap="toggleWishExpand">
         <view class="wish-text">{{item.text}}</view>
-        <view wx:if="{{item.note}}" class="wish-note-text">{{item.note}}</view>
+        <view wx:if="{{item.note}}" class="wish-note-text {{item.expanded ? 'expand' : ''}}">
+          <text class="wish-note-label">备注</text>{{item.note}}
+        </view>
       </view>
       <view class="remove" data-id="{{item.id}}" catchtap="deleteWish">✕</view>
     </view>

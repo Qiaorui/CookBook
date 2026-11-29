@@ -18,16 +18,21 @@ Page({
   },
 
   onLoad() {
-    // 常用推荐：排除基础调料(pantry)，按分类分组，每组按使用菜数取前若干
+    // 常用推荐：排除基础调料(pantry)，按分类分组；香辛料单独归"香辛料"组并垫底。
     const idx = app.globalData.ingredients
     const labels = app.globalData.ingredientCategories || {}
-    const order = ['veg', 'meat', 'seafood', 'egg_dairy', 'grain', 'fruit', 'seasoning', 'other']
+    const order = ['veg', 'meat', 'seafood', 'egg_dairy', 'grain', 'fruit', 'seasoning', 'aromatic', 'other']
+    // 脏碎词过滤：纯数字、单字、含 ml/g/L 量词残片、菜名残片
+    const isJunk = kw => /^\d+$/.test(kw) || kw.length <= 1 ||
+      /\d+\s*(ml|g|L|个|颗|根|片|勺|杯)/i.test(kw) ||
+      /戚风|蛋糕|慕斯|炒饭|炖|备注|装饰|可选|配菜|蘸料|馅料/.test(kw)
     const buckets = {}
     Object.keys(idx).forEach(kw => {
       const e = idx[kw]
       if (e.pantry) return           // 基础调料不推荐
-      if (e.recipes.length < 3) return // 至少 3 道菜才算常见
-      const cat = e.cat || 'other'
+      if (e.recipes.length < 2) return // 至少 2 道菜才算常见（降到2，救回茄子/香菇/鸡腿等）
+      if (isJunk(kw)) return
+      const cat = e.aromatic ? 'aromatic' : (e.cat || 'other')
       ;(buckets[cat] = buckets[cat] || []).push(kw)
     })
     const grouped = []
@@ -35,22 +40,27 @@ Page({
       const arr = buckets[cat]
       if (!arr) return
       arr.sort((a, b) => idx[b].recipes.length - idx[a].recipes.length)
-      grouped.push({ cat, label: labels[cat] || '其他', items: arr.slice(0, 12) })
+      grouped.push({ cat, label: cat === 'aromatic' ? '香辛料' : (labels[cat] || '其他'), items: arr.slice(0, 16) })
     })
     this.setData({ grouped })
   },
 
   onQuery(e) {
-    const q = e.detail.value.trim()
+    const raw = e.detail.value.trim()
     const idx = app.globalData.ingredients
+    const syn = app.globalData.ingredientSynonyms || {}
     let hits = []
-    if (q) {
+    if (raw) {
+      // 同义词搜索：直接把输入也当同义词搜（输"番茄"也能命中"西红柿"的关键词）
+      const terms = [raw]
+      if (syn[raw]) terms.push(syn[raw])
+      const seen = {}
       hits = Object.keys(idx)
-        .filter(kw => kw.indexOf(q) >= 0)
+        .filter(kw => terms.some(t => kw.indexOf(t) >= 0))
         .sort((a, b) => idx[b].recipes.length - idx[a].recipes.length)
         .slice(0, 40)
     }
-    this.setData({ query: q, searchHits: hits })
+    this.setData({ query: raw, searchHits: hits })
   },
 
   toggleIngredient(e) {

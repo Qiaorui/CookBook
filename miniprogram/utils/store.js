@@ -95,13 +95,23 @@ function _writeWishCache(list) {
   wx.setStorageSync(WISHES_KEY, list)
 }
 
+// 心愿单是否走云：仅「家人/管理员」+ 云环境。宾客的心愿单纯本机（不碰全家共享心愿，
+// 避免宾客清空/删改家人的云心愿）。
+function _wishCloud() {
+  if (!cloud.enabled()) return false
+  try {
+    const app = getApp()
+    return !!(app && app.canUseFamily && app.canUseFamily())
+  } catch (e) { return false }
+}
+
 function getWishes() {
   return _readWishCache()
 }
 
 // 启动时拉取云端全量 -> 覆盖本地缓存（以云端为准）
 async function syncWishesFromCloud() {
-  if (!cloud.enabled()) return
+  if (!_wishCloud()) return
   try {
     const coll = wx.cloud.database().collection(WISH_COLLECTION)
     const all = []
@@ -127,7 +137,7 @@ async function addWish(text, note) {
   if (!t) return null
   const data = { text: t, note: (note || '').trim(), done: false, createdAt: Date.now() }
 
-  if (cloud.enabled()) {
+  if (_wishCloud()) {
     const res = await wx.cloud.database().collection(WISH_COLLECTION).add({ data })
     const item = Object.assign({ id: res._id }, data)
     _writeWishCache([item].concat(_readWishCache()))
@@ -140,7 +150,7 @@ async function addWish(text, note) {
 }
 
 async function deleteWish(id) {
-  if (cloud.enabled()) {
+  if (_wishCloud()) {
     try { await wx.cloud.database().collection(WISH_COLLECTION).doc(id).remove() } catch (e) { /* 忽略 */ }
   }
   _writeWishCache(_readWishCache().filter(w => w.id !== id))
@@ -151,7 +161,7 @@ async function toggleWishDone(id) {
   const cur = list.find(w => w.id === id)
   if (!cur) return
   const next = !cur.done
-  if (cloud.enabled()) {
+  if (_wishCloud()) {
     try {
       await wx.cloud.database().collection(WISH_COLLECTION).doc(id).update({ data: { done: next } })
     } catch (e) { /* 忽略 */ }
@@ -160,7 +170,7 @@ async function toggleWishDone(id) {
 }
 
 async function clearWishes() {
-  if (cloud.enabled()) {
+  if (_wishCloud()) {
     const list = _readWishCache()
     // 家庭场景数据量小，逐个删即可（批量建议上云函数）
     await Promise.all(list.map(w =>

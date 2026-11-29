@@ -13,7 +13,7 @@ Page({
   },
 
   onLoad() {
-    // 整理成扁平可搜索的条目：[{groupKey, groupName, title, text}]
+    // 整理成扁平可搜索的条目：[{key, groupName, title, text, tables}]
     const flat = []
     app.globalData.references.forEach(r => {
       r.sections.forEach(s => {
@@ -21,7 +21,8 @@ Page({
           key: r.key,
           groupName: r.name,
           title: s.subtitle || s.title,
-          text: s.text,
+          text: s.text || '',
+          tables: s.tables || [],
         })
       })
     })
@@ -41,7 +42,13 @@ Page({
   apply() {
     const kw = this.data.keyword.trim()
     const items = kw
-      ? this._flat.filter(x => x.title.indexOf(kw) >= 0 || x.text.indexOf(kw) >= 0)
+      ? this._flat.filter(x =>
+          x.title.indexOf(kw) >= 0 ||
+          x.text.indexOf(kw) >= 0 ||
+          (x.tables || []).some(t =>
+            (t.caption || '').indexOf(kw) >= 0 ||
+            (t.headers || []).join(' ').indexOf(kw) >= 0 ||
+            (t.rows || []).some(r => r.join(' ').indexOf(kw) >= 0)))
       : this._flat
     // 按 groupName 分组回原结构
     const groups = []

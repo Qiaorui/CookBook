@@ -343,3 +343,17 @@
 .mat-group-card .mat-name {
   font-size: 28rpx;
 }
+
+/* 分享按钮（底部栏左侧） */
+.bar-share {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0 28rpx;
+  height: 76rpx;
+  line-height: 76rpx;
+  font-size: 26rpx;
+  color: var(--ink-2);
+  background: var(--card-sunken);
+  border-radius: var(--r-pill);
+}
+.bar-share::after { border: none; }

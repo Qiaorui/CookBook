@@ -75,7 +75,10 @@
         <text class="match-badge">命中 {{item.matchedCount}}/{{item.totalKws}}</text>
         <text class="muted">{{item.categoryName}}</text>
       </view>
-      <view wx:if="{{item.missing.length}}" class="missing">还差：{{item.missing}}</view>
+      <view wx:if="{{item.missing.length}}" class="missing {{item.missingOnlyPantry ? 'pantry-only' : ''}}">
+        <text wx:if="{{item.missingOnlyPantry}}">✔ 只差调料：{{item.missing}}</text>
+        <text wx:else>还差：{{item.missing}}</text>
+      </view>
     </view>
     <view class="arrow">›</view>
   </view>

@@ -98,9 +98,28 @@
   font-weight: 500;
 }
 .wish-note-text {
-  font-size: 24rpx;
-  color: var(--muted);
-  margin-top: 6rpx;
+  font-size: 25rpx;
+  color: var(--ink-2);
+  margin-top: 8rpx;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+}
+.wish-note-text.expand {
+  -webkit-line-clamp: 99;
+  white-space: pre-wrap;
+}
+.wish-note-label {
+  display: inline-block;
+  font-size: 20rpx;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 1rpx 10rpx;
+  border-radius: var(--r-pill);
+  margin-right: 10rpx;
+  vertical-align: 1rpx;
 }
 .wish-tip {
   text-align: center;
@@ -604,4 +623,15 @@
 }
 .dish-card.readonly .dish-name {
   color: var(--muted);
+}
+
+/* 本机桌徽章（宾客日常，仅本地可见） */
+.tc-local-badge {
+  font-size: 19rpx;
+  font-weight: 500;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.28);
+  padding: 2rpx 12rpx;
+  border-radius: var(--r-pill);
+  margin-left: 4rpx;
 }

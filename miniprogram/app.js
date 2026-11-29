@@ -62,7 +62,8 @@ App({
       })
   },
 
-  // 是否可以用「家庭日常」桌：管理员和家人可以，客人不行
+  // 是否为家人/管理员（决定「日常」是云端共享桌 还是 本机私桌）
+  // 家人/管理员：日常=云端共享；宾客：日常=本机（自己玩，不上云）
   canUseFamily() {
     const a = this.globalData.auth || {}
     return a.isAdmin || a.role === 'family' || a.role === 'admin'
@@ -87,6 +88,8 @@ App({
     categories: data.categories,
     ingredients: data.ingredients || {},
     ingredientCategories: data.ingredientCategories || {},
+    ingredientSynonyms: data.ingredientSynonyms || {},
+    materialCategories: data.materialCategories || {},
     auth: { status: 'approved', isAdmin: false, openid: '' },
   },
 
@@ -101,7 +104,14 @@ App({
   // 食材反查：给定我有的食材关键词列表，返回能做的菜（按命中食材数降序）
   findByIngredients(keywords) {
     const idx = this.globalData.ingredients
-    const kws = (keywords || []).filter(Boolean)
+    const syn = this.globalData.ingredientSynonyms || {}
+    // 用户选的可能是同义词变体（如"番茄"），先在索引里归一到主名，并用主名展示
+    const kws = []
+    const disp = {} // 主名 -> 展示名（用主名，索引里就是这个）
+    ;(keywords || []).filter(Boolean).forEach(kw => {
+      const canon = syn[kw] || kw
+      if (kws.indexOf(canon) < 0) { kws.push(canon); disp[canon] = canon }
+    })
     if (kws.length === 0) return []
 
     // 统计每道菜命中了几个所选食材
@@ -119,6 +129,7 @@ App({
     const recipes = this.globalData.recipes
     const byId = {}
     recipes.forEach(x => { byId[x.id] = x })
+    const idx2 = this.globalData.ingredients
     return Object.keys(hit).map(id => {
       const r = byId[id]
       if (!r) return null
@@ -127,9 +138,20 @@ App({
       d.matched = hit[id].matched
       d.totalKws = kws.length
       d.missing = kws.filter(k => hit[id].matched.indexOf(k) < 0)
+      // 缺的是不是「只剩基础调料」——这类基本等于能做，应排前面
+      d.missingOnlyPantry = d.missing.length > 0 && d.missing.every(k => {
+        const e = idx2[k]
+        return e && e.pantry
+      })
       return d
     }).filter(Boolean)
-      .sort((a, b) => b.matchedCount - a.matchedCount)
+      .sort((a, b) => {
+        // 1) 命中越多越靠前
+        if (b.matchedCount !== a.matchedCount) return b.matchedCount - a.matchedCount
+        // 2) 命中数相同：只差基础调料的排前面（基本能做）
+        if (a.missingOnlyPantry !== b.missingOnlyPantry) return a.missingOnlyPantry ? -1 : 1
+        return 0
+      })
   },
 
   // 封面优先级：app 内上传的照片 > assets/covers 手绘图 > emoji 兜底

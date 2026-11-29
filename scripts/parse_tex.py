@@ -345,6 +345,32 @@ def parse_recipe_chunk(chunk, prefer_text_materials=False):
     return materials, columns, steps, note
 
 
+# 同物异名词 -> 统一主名。仅做「完整词相等」映射（避免 五花肉/牛五花肉 误合并）。
+# 选任一变体都能命中全部；索引里统一用主名。
+SYNONYMS = {
+    "番茄": "西红柿",
+    "生姜": "姜",
+    "大蒜": "蒜", "蒜瓣": "蒜", "蒜头": "蒜",
+    "香葱": "小葱",
+    "马铃薯": "土豆",
+    # 碎变体合并（修饰词/量级不同，实际同物）
+    "大号鸡蛋": "鸡蛋", "L号鸡蛋": "鸡蛋", "全蛋": "鸡蛋", "全蛋液": "鸡蛋",
+    "全脂牛奶": "牛奶",
+    "绵白糖": "白糖",
+    # 葱：小葱/香葱 是同一物；大葱单独保留（不同食材，不合并）
+}
+
+# 香辛料（葱/姜/蒜/香草等增香类）：不算"主料"，找菜推荐里单独归组、垫底，
+# 避免霸占蔬菜组前面（用户找菜想的是土豆/西红柿，不是蒜）。
+AROMATICS = ("葱", "姜", "蒜", "香菜", "香草", "薄荷", "罗勒", "百里香", "牛至",
+             "欧芹", "迷迭香", "茴香", "白芷", "白蔻", "草果", "陈皮", "山奈", "甘草")
+
+
+def canonical(kw):
+    """同义词归一：变体 -> 主名（完整词匹配）。"""
+    return SYNONYMS.get(kw, kw)
+
+
 def normalize_ingredient(name):
     """把一个食材名拆成归一化的候选关键词集合（用于食材反查索引）。
 
@@ -354,7 +380,7 @@ def normalize_ingredient(name):
     "鸡蛋 + 水"        -> ["鸡蛋", "水"]
     "米醋或柠檬汁"      -> ["米醋", "柠檬汁"]
     "红薯粉条 / 粉丝"   -> ["红薯粉条", "粉丝"]
-    变体之间用 / ＋ + 、 或 分隔。
+    变体之间用 / ＋ + 、 或 分隔。同物异名统一到主名（见 SYNONYMS）。
     """
     if not name:
         return []
@@ -371,6 +397,7 @@ def normalize_ingredient(name):
         p = re.sub(r"\s+", "", p)
         if not p:
             continue
+        p = canonical(p)   # 同义词归一
         if p not in out:
             out.append(p)
     return out
@@ -392,9 +419,12 @@ CATEGORY_RULES = [
                  "墨鱼", "海米", "鳕", "鲈", "龙头"]),
     ("meat", ["牛", "猪", "羊", "鸡", "鸭", "鹅", "五花", "里脊", "排骨", "肉",
               "火腿", "腊肠", "培根", "牛腩", "牛腱", "蹄", "骨"]),
-    # 调料酱汁先于水果/主食/蔬菜：避免"白葡萄酒"被当"葡萄"、"辣椒粉"被当"粉"
+    # 调料酱汁先于水果/主食/蔬菜：避免"白葡萄酒"被当"葡萄"、"辣椒粉"被当"粉"、
+    # "花椒/胡椒"被当"椒"(蔬菜)、"小米辣"被当"米"(主食)
     ("seasoning", ["酱", "酒", "甘", "果胶", "藏红花", "香草", "可可", "抹茶", "色",
-                   "椒粉", "辣椒粉", "咖喱", "芷", "蔻", "百里香", "薄荷", "牛至", "罗勒", "迷迭香"]),
+                   "椒粉", "辣椒粉", "咖喱", "芷", "蔻", "百里香", "薄荷", "牛至", "罗勒", "迷迭香",
+                   "花椒", "胡椒", "孜然", "椒盐", "醋", "豆瓣", "小米辣", "小米椒",
+                   "芽菜", "豆豉", "泡椒", "鱼露", "南乳", "磨豉"]),
     ("fruit", ["苹果", "香蕉", "橙", "柠檬", "青柠", "莓", "葡萄", "栗子", "芒果",
                "菠萝", "草莓", "牛油果", "金桔", "桃", "枣"]),
     ("grain", ["面", "米", "粉", "饭", "面包", "吐司", "薯", "燕麦", "糯米", "意面", "粉条", "粉丝"]),
@@ -435,6 +465,9 @@ def build_ingredient_index(recipes):
     for kw, e in index.items():
         e["pantry"] = is_pantry(kw)
         e["cat"] = classify(kw)
+        # 香辛料（葱姜蒜/香草）标记：不算主料，找菜推荐里单独归组垫底。
+        # 注意：洋葱是主食材，不算香辛料
+        e["aromatic"] = any(w in kw for w in AROMATICS) and "洋葱" not in kw
     return index
 
 
@@ -443,6 +476,86 @@ CATEGORY_LABELS = {
     "grain": "主食", "veg": "蔬菜", "fruit": "水果",
     "seasoning": "调料酱汁", "other": "其他",
 }
+
+
+def build_material_categories(recipes):
+    """原始材料名 -> 分类（供采购清单按食材类别分组）。
+    与 ingredient 索引不同，这里保留原始材料名（如"五花肉/排骨"）。
+    基础调料也归类（盐/糖/酱油->seasoning，水->other）。
+    """
+    out = {}
+    for r in recipes:
+        for m in r["materials"]:
+            raw = m["name"]
+            if raw in out:
+                continue
+            # 用归一化后的首个关键词判断类别
+            kws = normalize_ingredient(raw)
+            cat = "other"
+            if kws:
+                k = kws[0]
+                # 先按食材类别规则判（黄油→蛋奶、酱油含"油"但应调料，见下）
+                cat = classify(k)
+                if cat == "other" and is_pantry(k):
+                    # 判不出具体类别的基础调料：水/冰归 other，其余归调料
+                    if any(w in k for w in ("水", "冰")):
+                        cat = "other"
+                    else:
+                        cat = "seasoning"
+            out[raw] = cat
+    return out
+
+
+def parse_reference_chunk(chunk):
+    """速查段落 -> 提取其中的表格为结构化数据，其余保留为纯文本。
+
+    返回 {'text': 纯文本, 'tables': [{'caption', 'headers', 'rows'}]}
+    """
+    work = chunk
+    tables = []
+    # 逐个抽取 table 环境
+    while True:
+        tb = work.find("\\begin{table}")
+        if tb == -1:
+            break
+        body, endi = find_env(work, "table", tb)
+        if body is None:
+            break
+        tab, _ = find_env(body, "tabular", 0)
+        if tab is not None:
+            # 列数
+            m = re.match(r"\s*\{([^}]*)\}", tab)
+            ncols = _col_count(m.group(1)) if m else 2
+            # 去列格式首部
+            tab2 = re.sub(r"^\s*\{[^}]*\}", "", tab, count=1)
+            # caption
+            cap = ""
+            cm = re.search(r"\\caption\{([^{}]*)\}", body)
+            if cm:
+                cap = clean(cm.group(1))
+            headers = []
+            rows = []
+            for raw in re.split(r"\\\\", tab2):
+                raw = raw.replace("\\hline", "").strip()
+                if not raw:
+                    continue
+                cells = _split_cells(raw)
+                vals = [clean(c) for c in cells]
+                # 表头行（含 \textbf 原始）——用原始判断
+                if "\\textbf" in raw and not headers:
+                    headers = vals
+                    continue
+                # 跳过可能的"材料/温度/作用"风格表头
+                if not headers and vals and vals[0] in ("材料", "温度", "作用", "份量"):
+                    headers = vals
+                    continue
+                rows.append(vals)
+            if headers or rows:
+                tables.append({"caption": cap, "headers": headers, "rows": rows, "ncols": ncols})
+        # 移除这段 table 继续
+        work = work[:tb] + work[endi:]
+    text = clean(work)
+    return {"text": text, "tables": tables}
 
 
 def main():
@@ -461,14 +574,18 @@ def main():
         chapter, secs = split_sections(text)
 
         if kind == "reference":
+            sections = []
+            for (s, sub, chunk) in secs:
+                pc = parse_reference_chunk(chunk)
+                sections.append({
+                    "title": s, "subtitle": sub,
+                    "text": pc["text"], "tables": pc["tables"],
+                })
             references.append({
                 "key": key,
                 "name": name,
                 "source": relpath,
-                "sections": [
-                    {"title": s, "subtitle": sub, "text": clean(chunk)}
-                    for (s, sub, chunk) in secs
-                ],
+                "sections": sections,
             })
             continue
 
@@ -512,6 +629,8 @@ def main():
         "references": references,
         "ingredients": build_ingredient_index(recipes),
         "ingredientCategories": CATEGORY_LABELS,
+        "ingredientSynonyms": SYNONYMS,
+        "materialCategories": build_material_categories(recipes),
     }
 
     os.makedirs(OUT_DIR, exist_ok=True)

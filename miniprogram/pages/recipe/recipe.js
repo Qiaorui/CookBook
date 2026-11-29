@@ -2,6 +2,7 @@ const app = getApp()
 const store = require('../../utils/store.js')
 const photo = require('../../utils/photo.js')
 const theme = require('../../utils/theme.js')
+const guard = require('../../utils/guard.js')
 
 Page({
   data: {
@@ -30,6 +31,7 @@ Page({
   },
 
   onShow() {
+    guard.ensureAuthorized() // 未授权者从分享链接进来也需拦截
     this.refresh()
     if (app.cloudReady) app.cloudReady.then(() => this.refresh())
   },
@@ -112,6 +114,16 @@ Page({
 
   goShopping() {
     wx.switchTab({ url: '/pages/shopping/shopping' })
+  },
+
+  // 分享这道菜
+  onShareAppMessage() {
+    const r = this.data.recipe
+    if (!r) return { title: '家庭食谱', path: '/pages/index/index' }
+    return {
+      title: '「' + r.name + '」的做法',
+      path: '/pages/recipe/recipe?id=' + r.id + '&from=share',
+    }
   },
 
   copyMaterials() {

@@ -49,10 +49,13 @@ Page({
           return tables.pullCurrent()
         }).then(() => { if (!this._visible) return; this.refresh(); this.startWatch() })
       }
-      return Promise.all([
-        tables.pullCurrent(),
-        store.syncWishesFromCloud(), // 每次进入都刷心愿单，别人加的你也能看到
-      ]).then(() => { if (!this._visible) return; this.refresh(); this.startWatch() })
+      // 先确保当前桌正确（家人重新解析到共享云日常，修复旧缓存导致的各看各的），再拉数据
+      return tables.ensureCurrent(app.canUseFamily())
+        .then(() => Promise.all([
+          tables.pullCurrent(),
+          store.syncWishesFromCloud(),
+        ]))
+        .then(() => { if (!this._visible) return; this.refresh(); this.startWatch() })
     }
     if (app.cloudReady) {
       app.cloudReady.then(afterCloud).catch(() => this.refresh())
@@ -88,15 +91,17 @@ Page({
     const items = ids.map(id => app.getRecipe(id)).filter(Boolean).map(r => app.decorate(r))
     const wishes = store.getWishes()
     const cur = tables.getCurrent()
+    const isParty = cur && cur.type === 'party'
     this.setData({
       items,
       wishes,
       wishCount: items.length,
       table: cur,
-      isParty: cur && cur.type === 'party',
+      isParty,
+      isLocal: !!(cur && cur.local),      // 本机桌（宾客日常）：不共享
       closed: !!(cur && cur.closed),       // 当前局已结束 -> 只读
-      noTable: !cur,                       // 客人且未加入任何聚餐局
-      allowFamily: app.canUseFamily(),     // 能否用家庭日常
+      noTable: !cur,                       // 理论上不会有（人人有日常）
+      allowFamily: app.canUseFamily(),     // 家人/管理员：日常=云端共享；宾客：本机
     })
     if (this.data.pickerOpen) this.buildPicker()
   },
@@ -167,9 +172,9 @@ Page({
 
   backToFamily() {
     const allow = app.canUseFamily()
-    tables.backToFamily(allow).then((p) => {
+    tables.backToDaily(allow).then((p) => {
       this.switchTableContext()
-      if (p) wx.showToast({ title: '已回到家庭日常', icon: 'none' })
+      if (p) wx.showToast({ title: '已回到日常', icon: 'none' })
     })
   },
 
@@ -213,22 +218,29 @@ Page({
   },
 
   // ---- 心愿单 ----
+  // 受控输入：value 绑 data，bindinput 回写。中文输入法在部分基础库下会被打断，
+  // 故同时把值存到实例变量兜底，提交时优先用 data、为空则用实例变量。
   onWishInput(e) {
+    this._newWish = e.detail.value
     this.setData({ newWish: e.detail.value })
   },
 
   onNoteInput(e) {
+    this._newNote = e.detail.value
     this.setData({ newNote: e.detail.value })
   },
 
   addWish() {
-    const text = this.data.newWish.trim()
+    const text = (this.data.newWish || this._newWish || '').trim()
     if (!text) {
       wx.showToast({ title: '写点想吃的吧', icon: 'none' })
       return
     }
-    store.addWish(text, this.data.newNote).then((item) => {
+    const note = (this.data.newNote || this._newNote || '').trim()
+    store.addWish(text, note).then((item) => {
       if (!item) return
+      this._newWish = ''
+      this._newNote = ''
       this.setData({ newWish: '', newNote: '' })
       this.refresh()
       wx.showToast({ title: '已加入心愿单', icon: 'none' })
@@ -239,6 +251,14 @@ Page({
 
   deleteWish(e) {
     store.deleteWish(e.currentTarget.dataset.id).then(() => this.refresh())
+  },
+
+  // 点击心愿正文：展开/收起长备注
+  toggleWishExpand(e) {
+    const id = e.currentTarget.dataset.id
+    const wishes = this.data.wishes.map(w =>
+      w.id === id ? Object.assign({}, w, { expanded: !w.expanded }) : w)
+    this.setData({ wishes })
   },
 
   toggleWishDone(e) {

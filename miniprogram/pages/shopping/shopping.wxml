@@ -34,12 +34,25 @@
 
     <view wx:if="{{!group.collapsed}}" class="card group-card">
       <view wx:for="{{group.items}}" wx:key="name" wx:for-item="it" wx:for-index="ii"
-            class="shop-row {{it.checked ? 'done' : ''}}"
-            data-group="{{gi}}" data-index="{{ii}}" bindtap="toggle">
-        <view class="check {{it.checked ? 'on' : ''}}">{{it.checked ? '✓' : ''}}</view>
-        <view class="shop-main">
+            class="shop-row {{it.checked ? 'done' : ''}}">
+        <!-- 勾选框：点勾选 -->
+        <view class="check {{it.checked ? 'on' : ''}}" data-group="{{gi}}" data-index="{{ii}}"
+              catchtap="toggle">{{it.checked ? '✓' : ''}}</view>
+        <!-- 文字区：短则直接全显；长才可点展开 -->
+        <view class="shop-main" data-group="{{gi}}" data-index="{{ii}}" bindtap="{{it.collapsible ? 'toggleFrom' : ''}}">
           <view class="shop-name">{{it.name}}</view>
-          <view class="shop-from">{{it.from.join('、')}}</view>
+          <view class="shop-from">
+            <!-- 能一行放下：直接全显示，不需要点 -->
+            <text wx:if="{{!it.collapsible}}">{{it.fromText}}</text>
+            <!-- 太长：折叠为「用于 N 道菜 ▾」，点开看 bullet 列表（不再重复 fromText） -->
+            <block wx:else>
+              <text>用于 {{it.fromCount}} 道菜</text>
+              <text class="from-caret {{it.expandedFrom ? 'open' : ''}}">▾</text>
+            </block>
+          </view>
+          <view wx:if="{{it.collapsible && it.expandedFrom}}" class="from-list">
+            <view class="from-item" wx:for="{{it.from}}" wx:for-item="fn" wx:key="*this">· {{fn}}</view>
+          </view>
         </view>
         <view class="shop-amount">{{it.amountText || '—'}}</view>
       </view>
