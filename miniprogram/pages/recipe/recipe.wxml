@@ -5,9 +5,9 @@
     <block wx:if="{{photos.length}}">
       <swiper class="cover-swiper" current="{{current}}" bindchange="onSwiper"
               circular="{{photos.length > 1}}">
-        <swiper-item wx:for="{{photoUrls}}" wx:key="*this">
+        <swiper-item wx:for="{{photoSrcs}}" wx:key="*this">
           <image class="cover-img" src="{{item}}" mode="aspectFill"
-                 data-fileid="{{item}}" bindlongpress="onPhotoLongPress" />
+                 data-fileid="{{photoUrls[index]}}" bindlongpress="onPhotoLongPress" />
         </swiper-item>
       </swiper>
       <!-- 封面角标：当前这张是封面时显示 -->

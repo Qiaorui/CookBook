@@ -106,6 +106,16 @@ Page({
     }
 
     this.setData({ list: matched, total: matched.length, activeCatName: catName })
+
+    // 异步预热封面本地缓存；有新缓存写入才重刷一次（第二次全部命中会返回 false 收敛）
+    if (app.isFullAccess()) {
+      const sig = matched.map(r => r.id).join(',')
+      this._listSig = sig
+      app.warmCovers(matched.map(r => r.id)).then((changed) => {
+        // 仅当列表未变化时才重刷，避免用户已切分类还刷旧结果
+        if (changed && this._listSig === sig) this.refreshList()
+      }).catch(() => {})
+    }
   },
 
   onSearch(e) {

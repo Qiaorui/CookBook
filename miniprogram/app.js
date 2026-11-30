@@ -2,6 +2,7 @@ const data = require('./data/recipes.js')
 const theme = require('./utils/theme.js')
 const photo = require('./utils/photo.js')
 const covers = require('./utils/covers.js')
+const imgcache = require('./utils/imgcache.js')
 const cloud = require('./utils/cloud.js')
 const store = require('./utils/store.js')
 const tables = require('./utils/tables.js')
@@ -195,9 +196,23 @@ App({
 
   // 封面优先级：app 内上传的云端照片 > 打包手绘图 > emoji 兜底。
   // 游客不读云端相册（不暴露全家照片）：跳过云端封面，只用打包 assets 或 emoji。
+  // 云封面若已本地缓存，直接返回本地路径（避免每次从云拉、隔天又被系统清缓存）。
   coverOf(id) {
     const cloudCover = this.isFullAccess() ? photo.getCover(id) : ''
-    return cloudCover || covers.assetFor(id) || ''
+    if (!cloudCover) return covers.assetFor(id) || ''
+    return imgcache.cached(cloudCover) || cloudCover
+  },
+
+  // 预热一批菜品封面的本地缓存：下载缺失的到 USER_DATA_PATH。
+  // 返回 Promise<boolean>：是否有新缓存写入（有则调用方应重刷列表以显示本地路径）。
+  warmCovers(recipeIds) {
+    if (!this.isFullAccess()) return Promise.resolve(false)
+    const fileIDs = []
+    ;(recipeIds || []).forEach(id => {
+      const c = photo.getCover(id)
+      if (c && c.indexOf('cloud://') === 0) fileIDs.push(c)
+    })
+    return imgcache.resolveMany(fileIDs)
   },
 
   // 给列表项补上封面所需字段：真实照片(如有) + 渐变主题 + emoji

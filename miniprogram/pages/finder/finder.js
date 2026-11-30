@@ -116,6 +116,15 @@ Page({
       results = results.filter(r => allowed.indexOf(r.id) >= 0)
     }
     this.setData({ results, hasSearched: true, total: results.length })
+
+    // 预热结果封面本地缓存（有新缓存才重算一次）
+    if (app.isFullAccess()) {
+      const sig = results.map(r => r.id).join(',')
+      this._resultSig = sig
+      app.warmCovers(results.map(r => r.id)).then((changed) => {
+        if (changed && this._resultSig === sig) this.compute()
+      }).catch(() => {})
+    }
   },
 
   goDetail(e) {

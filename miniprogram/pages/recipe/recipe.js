@@ -1,6 +1,7 @@
 const app = getApp()
 const store = require('../../utils/store.js')
 const photo = require('../../utils/photo.js')
+const imgcache = require('../../utils/imgcache.js')
 const theme = require('../../utils/theme.js')
 const guard = require('../../utils/guard.js')
 
@@ -10,7 +11,8 @@ Page({
     wished: false,
     from: '',
     photos: [],        // [{ fileID, by, createdAt }] 相册
-    photoUrls: [],     // swiper 用的 src 列表
+    photoUrls: [],     // swiper 用的 src 列表（fileID，用于设封面/删除比对）
+    photoSrcs: [],     // swiper 实际显示 src（本地缓存路径优先，否则 fileID）
     coverFileID: '',   // 当前封面 fileID
     current: 0,        // swiper 当前索引
     coverStyle: '',
@@ -91,17 +93,25 @@ Page({
   loadPhotos() {
     // 游客：不读云端相册（不暴露全家照片），无图可看，退回 emoji 占位
     if (!app.isFullAccess()) {
-      this.setData({ photos: [], photoUrls: [], coverFileID: '', current: 0 })
+      this.setData({ photos: [], photoUrls: [], photoSrcs: [], coverFileID: '', current: 0 })
       return
     }
     photo.getPhotos(this.recipeId).then((photos) => {
       const photoUrls = photos.map(p => p.fileID)
+      // 显示用 src：命中本地缓存用本地路径，否则先用 fileID 占位（<image> 会自己拉）
+      const photoSrcs = photoUrls.map(fid => imgcache.cached(fid) || fid)
       // 封面 fileID（可能来自缓存或第一张）
       const coverFileID = photo.getCover(this.recipeId) || (photos.length ? photos[photos.length - 1].fileID : '')
       // swiper 定位到封面那张
       let current = photoUrls.indexOf(coverFileID)
       if (current < 0) current = 0
-      this.setData({ photos, photoUrls, coverFileID, current })
+      this.setData({ photos, photoUrls, photoSrcs, coverFileID, current })
+      // 异步把未缓存的照片下载到本地，全部就绪后刷新 src（下次打开即秒开）
+      imgcache.resolveMany(photoUrls).then((changed) => {
+        if (!changed) return
+        const srcs = photoUrls.map(fid => imgcache.cached(fid) || fid)
+        this.setData({ photoSrcs: srcs })
+      }).catch(() => {})
     }).catch(() => {})
   },
 
@@ -237,7 +247,10 @@ Page({
         if (!res.confirm) return
         wx.showLoading({ title: '删除中', mask: true })
         photo.deletePhoto(this.recipeId, fileID)
-          .then(() => { wx.hideLoading(); this.loadPhotos(); wx.showToast({ title: '已删除', icon: 'none' }) })
+          .then(() => {
+            imgcache.drop(fileID) // 清掉这张的本地缓存文件
+            wx.hideLoading(); this.loadPhotos(); wx.showToast({ title: '已删除', icon: 'none' })
+          })
           .catch(() => { wx.hideLoading(); wx.showToast({ title: '删除失败', icon: 'none' }) })
       },
     })
