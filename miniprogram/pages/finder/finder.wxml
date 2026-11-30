@@ -1,4 +1,12 @@
 <view class="page">
+  <!-- 游客：找菜需授权（全库食材索引不外露） -->
+  <view wx:if="{{guest}}" class="empty">
+    <view class="empty-emoji">🔒</view>
+    <view>按食材找菜需授权</view>
+    <view class="empty-hint">先在「菜谱」页浏览；需要此功能请点「申请使用」</view>
+  </view>
+
+  <block wx:else>
   <!-- 已选食材 -->
   <view class="picked-bar">
     <view class="picked-head">
@@ -82,4 +90,5 @@
     </view>
     <view class="arrow">›</view>
   </view>
+  </block>
 </view>

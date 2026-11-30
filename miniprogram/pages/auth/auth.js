@@ -16,7 +16,7 @@ Page({
   recheck() {
     const a = app.globalData.auth || {}
     if (a.status === 'approved') {
-      wx.switchTab({ url: '/pages/index/index' })
+      this.goAfterAuth()
       return
     }
     // 云函数返回 none 表示还没申请过
@@ -32,6 +32,25 @@ Page({
 
   onName(e) { this._name = e.detail.value },
   onNote(e) { this._note = e.detail.value },
+
+  // 登录合规：用户可拒绝登录，先只读浏览。
+  // 涉及身份/云端写入的功能（上传照片、管理）仍需授权，届时会引导来此申请。
+  browse() {
+    app.enterGuestBrowse()
+    this.goAfterAuth()
+  },
+
+  // 授权通过后去哪：若之前点分享链接带了待加入的局，回到那局；否则首页
+  goAfterAuth() {
+    let pending = ''
+    try { pending = wx.getStorageSync('pending_join') || '' } catch (e) {}
+    if (pending) {
+      // wishlist 是 tab 页，switchTab 不能带参；用 storage 让 onShow 读取
+      wx.switchTab({ url: '/pages/wishlist/wishlist' })
+    } else {
+      wx.switchTab({ url: '/pages/index/index' })
+    }
+  },
 
   submitApply() {
     // 非受控输入：从实例字段读（避免 setData 回写打断中文输入法）
@@ -54,7 +73,7 @@ Page({
         wx.showToast({ title: '申请已提交', icon: 'none' })
       } else if (r.status === 'approved') {
         // 已是授权用户（如管理员）：刷新 authReady 再进，避免被 guard 回踢
-        app.refreshAuth().then(() => wx.switchTab({ url: '/pages/index/index' }))
+        app.refreshAuth().then(() => this.goAfterAuth())
       } else {
         wx.showToast({ title: '提交失败：' + (r.error || '未知'), icon: 'none' })
       }
@@ -71,7 +90,7 @@ Page({
     app.refreshAuth().then((a) => {
       wx.hideLoading()
       if (a.status === 'approved') {
-        wx.switchTab({ url: '/pages/index/index' })
+        this.goAfterAuth()
       } else {
         this.setData({ status: a.status || 'none', isAdmin: !!a.isAdmin, openid: a.openid || '' })
         wx.showToast({ title: a.status === 'pending' ? '还没通过，请稍后' : '尚未申请', icon: 'none' })

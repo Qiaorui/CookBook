@@ -37,6 +37,12 @@ Page({
   },
 
   refresh() {
+    // 游客：只允许白名单内的菜（旧分享链接指向其他菜也要挡住）
+    if (!app.isFullAccess() && app.GUEST_RECIPES.indexOf(this.recipeId) < 0) {
+      this.setData({ recipe: null })
+      wx.showToast({ title: '该菜谱需授权后查看', icon: 'none' })
+      return
+    }
     const recipe = app.getRecipe(this.recipeId)
     if (!recipe) {
       wx.showToast({ title: '未找到该菜谱', icon: 'none' })
@@ -83,6 +89,11 @@ Page({
 
   // 拉取该菜所有照片
   loadPhotos() {
+    // 游客：不读云端相册（不暴露全家照片），无图可看，退回 emoji 占位
+    if (!app.isFullAccess()) {
+      this.setData({ photos: [], photoUrls: [], coverFileID: '', current: 0 })
+      return
+    }
     photo.getPhotos(this.recipeId).then((photos) => {
       const photoUrls = photos.map(p => p.fileID)
       // 封面 fileID（可能来自缓存或第一张）
@@ -100,6 +111,27 @@ Page({
 
   toggleMaterials() {
     this.setData({ matCollapsed: !this.data.matCollapsed })
+  },
+
+  // 游客浏览态：仅「写入全家共享云数据」的操作（上传照片）需授权。
+  // 本地点菜/采购对游客安全（只写本机桌，不上云），保持可用，以符合
+  // 「拒绝登录后仍可使用基础功能」的合规要求。弹窗可取消，取消即继续浏览。
+  _needAuth() {
+    const a = app.globalData.auth || {}
+    if (a.status === 'approved') return false
+    wx.showModal({
+      title: '需要授权',
+      content: '上传照片会存到全家共享相册，需管理员通过后使用。现在去申请？',
+      confirmText: '去申请',
+      cancelText: '继续浏览',
+      success: (res) => {
+        if (res.confirm) {
+          app.exitGuestBrowse()
+          wx.reLaunch({ url: '/pages/auth/auth' })
+        }
+      },
+    })
+    return true
   },
 
   onWish() {
@@ -140,6 +172,7 @@ Page({
 
   // 点封面区 -> 添加照片菜单
   onAddPhoto() {
+    if (this._needAuth()) return
     wx.showActionSheet({
       itemList: ['拍照', '从相册选择'],
       success: (res) => this.pickPhoto(res.tapIndex === 0 ? 'camera' : 'album'),

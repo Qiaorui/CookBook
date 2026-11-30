@@ -4,6 +4,14 @@
     <view class="hero-sub">酱汁腌料 · 奶酪 · 厨房小技巧</view>
   </view>
 
+  <!-- 游客：速查不开放（酱汁/奶酪等属全家资料） -->
+  <view wx:if="{{guest}}" class="empty">
+    <view class="empty-emoji">🔒</view>
+    <view>速查需授权</view>
+    <view class="empty-hint">酱汁、奶酪、小技巧等资料请先「申请使用」</view>
+  </view>
+
+  <block wx:else>
   <view class="search">
     <input class="search-input" placeholder="搜酱汁 / 技巧，如「荷兰酱」「回锅」" value="{{keyword}}"
            bindinput="onSearch" confirm-type="search" />
@@ -34,4 +42,5 @@
       </view>
     </view>
   </view>
+  </block>
 </view>

@@ -26,10 +26,11 @@
         <!-- 回日常：始终显示（已结束的局也能回去，避免卡死） -->
         <button class="tc-btn {{closed ? 'solid' : 'ghost'}}" bindtap="backToFamily" hover-class="btn-hover">回日常</button>
         <button wx:if="{{allowFamily && !closed}}" class="tc-btn solid" bindtap="archiveParty" hover-class="btn-hover">结束</button>
-        <button wx:if="{{!closed && (closed || !allowFamily)}}" class="tc-btn ghost" bindtap="goHistory" hover-class="btn-hover">历史</button>
+        <button wx:if="{{allowFamily && !closed}}" class="tc-btn ghost" bindtap="goHistory" hover-class="btn-hover">历史</button>
       </block>
       <block wx:else>
-        <button class="tc-btn ghost" bindtap="goHistory" hover-class="btn-hover">历史</button>
+        <!-- 历史仅对已授权用户开放（游客点菜/采购只走本机） -->
+        <button wx:if="{{allowFamily}}" class="tc-btn ghost" bindtap="goHistory" hover-class="btn-hover">历史</button>
         <button wx:if="{{allowFamily}}" class="tc-btn solid" bindtap="openPartyPicker" hover-class="btn-hover">开一局聚餐</button>
       </block>
     </view>

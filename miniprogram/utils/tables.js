@@ -129,6 +129,12 @@ async function isPartyOpen(tableId) {
 // 若无当前桌：家人落云端日常，宾客落本机日常。
 async function ensureCurrent(allowFamily) {
   const cur = getCurrent()
+  // 游客（allowFamily===false）：永远只认本机日常桌。
+  // 若残留了之前授权时的云桌指针（家庭桌或聚餐局），一律丢弃，
+  // 避免游客经 pullCurrent 读到云端数据。
+  if (allowFamily === false) {
+    return ensureDaily(false)
+  }
   if (cur && cur.id) {
     // 聚餐局：校验状态，回写 closed 标记（保留当前桌，不踢人）
     if (cur.type === 'party') {
@@ -191,6 +197,12 @@ async function joinParty(tableId) {
     // 本机模式无真正的"分享加入"，忽略
     return null
   }
+  // 未授权（游客）不得加入聚餐：既不写云，也不读取家庭数据。
+  // 调用方（wishlist）会据 null 提示"需授权"。
+  try {
+    const app = getApp()
+    if (app && app.isFullAccess && !app.isFullAccess()) return null
+  } catch (e) { /* 取不到 app 时按正常流程 */ }
   try {
     const res = await _col(TABLES_COL).doc(tableId).get()
     const t = res.data

@@ -106,3 +106,10 @@
     <text wx:else>＋ 加入点菜清单</text>
   </button>
 </view>
+
+<!-- 游客访问非公开菜谱时的兜底提示（不白屏） -->
+<view class="empty" wx:if="{{!recipe}}">
+  <view class="empty-emoji">🔒</view>
+  <view>该菜谱需授权后查看</view>
+  <view class="empty-hint">请先在「菜谱」页浏览，或点「申请使用」</view>
+</view>

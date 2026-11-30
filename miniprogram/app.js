@@ -51,6 +51,10 @@ App({
           name: r.name || '',
         }
         this.globalData.auth = auth
+        // 已授权：清掉游客浏览标记，避免残留掩蔽后续的权限撤销
+        if (auth.status === 'approved') {
+          try { wx.removeStorageSync('guest_browse') } catch (e) {}
+        }
         return auth
       })
       .catch(e => {
@@ -67,6 +71,41 @@ App({
   canUseFamily() {
     const a = this.globalData.auth || {}
     return a.isAdmin || a.role === 'family' || a.role === 'admin'
+  },
+
+  // 游客浏览模式（登录合规）：未授权用户可在申请页选择「先随便逛逛」，
+  // 只读浏览菜谱/速查等；涉及身份或云端写入（上传照片、管理）仍需授权。
+  // 合规要求：不得强制登录，用户拒绝登录后应仍能使用小程序的基础功能。
+  isGuestBrowse() {
+    try { return !!wx.getStorageSync('guest_browse') } catch (e) { return false }
+  },
+  enterGuestBrowse() {
+    try { wx.setStorageSync('guest_browse', true) } catch (e) {}
+  },
+  exitGuestBrowse() {
+    try { wx.removeStorageSync('guest_browse') } catch (e) {}
+  },
+
+  // 游客可见的白名单：仅这两道菜（审核用样例）+ 空速查。
+  // 未登录游客能看到真实可用的内容，但全家菜谱库不暴露。
+  GUEST_RECIPES: ['asia-001', 'baking-001'],
+
+  // 当前用户能否看到完整内容（菜谱库 / 速查 / 云端功能）。
+  // 以真实授权状态为准：approved = 全部；其余（游客）= 白名单两菜 + 空速查。
+  isFullAccess() {
+    const a = this.globalData.auth || {}
+    return a.status === 'approved'
+  },
+
+  // 游客过滤：白名单内的菜谱子集
+  guestRecipes() {
+    const ids = this.GUEST_RECIPES
+    return this.globalData.recipes.filter(r => ids.indexOf(r.id) >= 0)
+  },
+
+  // 取当前可见的菜谱列表（游客走白名单，已授权走全量）
+  visibleRecipes() {
+    return this.isFullAccess() ? this.globalData.recipes : this.guestRecipes()
   },
 
   // 重新校验（管理页审批后、或申请后刷新用）。
@@ -154,9 +193,11 @@ App({
       })
   },
 
-  // 封面优先级：app 内上传的照片 > assets/covers 手绘图 > emoji 兜底
+  // 封面优先级：app 内上传的云端照片 > 打包手绘图 > emoji 兜底。
+  // 游客不读云端相册（不暴露全家照片）：跳过云端封面，只用打包 assets 或 emoji。
   coverOf(id) {
-    return photo.getCover(id) || covers.assetFor(id) || ''
+    const cloudCover = this.isFullAccess() ? photo.getCover(id) : ''
+    return cloudCover || covers.assetFor(id) || ''
   },
 
   // 给列表项补上封面所需字段：真实照片(如有) + 渐变主题 + emoji

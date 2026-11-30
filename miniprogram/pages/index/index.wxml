@@ -10,6 +10,7 @@
     <view class="hero-top">
       <view class="hero-title">今天吃点什么？</view>
       <text wx:if="{{isAdmin}}" class="admin-entry" bindtap="goAdmin">管理</text>
+      <text wx:elif="{{guest}}" class="admin-entry" bindtap="goApply">申请使用</text>
     </view>
     <view class="hero-sub">{{activeCatName}} {{total}} 道 · 点菜清单 {{wishCount}} 道</view>
   </view>

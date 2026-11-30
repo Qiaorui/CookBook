@@ -11,14 +11,28 @@ Page({
     hasSearched: false,
     total: 0,
     pickerOpen: false, // 加料面板展开时，常用食材区重新铺开
+    guest: false,      // 游客：找菜需授权（全库食材索引不外露）
   },
 
   onShow() {
-    guard.ensureAuthorized()
+    // 等 auth 解析后再判断可见范围（冷启动时默认 auth 会误判成已授权）
+    guard.ensureAuthorized().then((ok) => {
+      if (!ok) return // 已 reLaunch 到申请页，本页不再渲染
+      const guest = !app.isFullAccess()
+      this.setData({ guest })
+      if (guest) {
+        this.setData({ grouped: [] })
+        return
+      }
+      this.buildGrouped()
+    })
   },
 
-  onLoad() {
-    // 常用推荐：排除基础调料(pantry)，按分类分组；香辛料单独归"香辛料"组并垫底。
+  onLoad() {},
+
+  // 常用推荐：排除基础调料(pantry)，按分类分组；香辛料单独归"香辛料"组并垫底。
+  buildGrouped() {
+    if (this._groupedBuilt) return // 已建过就复用（食材索引是静态数据）
     const idx = app.globalData.ingredients
     const labels = app.globalData.ingredientCategories || {}
     const order = ['veg', 'meat', 'seafood', 'egg_dairy', 'grain', 'fruit', 'seasoning', 'aromatic', 'other']
@@ -42,6 +56,7 @@ Page({
       arr.sort((a, b) => idx[b].recipes.length - idx[a].recipes.length)
       grouped.push({ cat, label: cat === 'aromatic' ? '香辛料' : (labels[cat] || '其他'), items: arr.slice(0, 16) })
     })
+    this._groupedBuilt = true
     this.setData({ grouped })
   },
 
@@ -94,7 +109,12 @@ Page({
       this.setData({ results: [], hasSearched: false, total: 0 })
       return
     }
-    const results = app.findByIngredients(this.data.picked)
+    // 游客：仅在白名单菜谱范围内反查（结果不暴露其他菜）
+    let results = app.findByIngredients(this.data.picked)
+    if (!app.isFullAccess()) {
+      const allowed = app.GUEST_RECIPES
+      results = results.filter(r => allowed.indexOf(r.id) >= 0)
+    }
     this.setData({ results, hasSearched: true, total: results.length })
   },
 

@@ -14,27 +14,33 @@ Page({
     total: 0,             // 当前筛选结果数
     activeCatName: '全部', // 当前分类名，用于标题
     isAdmin: false,
+    guest: false,       // 游客浏览态（未登录、选择"先逛逛"）
   },
 
   onLoad() {
-    // 分类是本地数据，先备好；内容等校验通过再渲染
-    this.buildCategories()
+    // 分类计数依赖可见范围（游客 vs 全量），等 onShow 里 auth 解析后再构建，
+    // 避免冷启动用默认 auth 把游客算成全库。这里只初始化列表态。
+    this.setData({ list: [], recent: [] })
   },
 
   onShow() {
     // 启动门：等 authReady 再决定渲染还是拦截，避免"先闪主页再被踢走"
     guard.ensureAuthorized().then((ok) => {
       if (!ok) return // 已 reLaunch 到 auth 页，本页不再渲染
-      // 校验通过：渲染内容
+      const full = app.isFullAccess()
+      // 校验通过：渲染内容（先按可见范围构建分类，再刷新列表）
       this.setData({
         booting: false,
         wishCount: store.getWishlist().length,
         isAdmin: !!(app.globalData.auth && app.globalData.auth.isAdmin),
+        guest: !full, // 未授权=游客：顶部给个「申请使用」入口
       })
+      this.buildCategories()
       this.refreshList()
       this.buildRecent()
       // 云数据异步到达后再补一次
       if (app.cloudReady) app.cloudReady.then(() => {
+        this.buildCategories()
         this.refreshList()
         this.buildRecent()
       })
@@ -52,19 +58,25 @@ Page({
 
   // 分类 chips（带计数）
   buildCategories() {
-    const recipes = app.globalData.recipes
-    const cats = app.recipeCategories().map(c => ({
-      key: c.key,
-      name: c.name,
-      n: recipes.filter(r => r.category === c.key).length,
-    }))
+    const recipes = app.visibleRecipes()
+    // 游客只看到白名单里的分类；否则全部分类
+    const cats = app.recipeCategories()
+      .filter(c => recipes.some(r => r.category === c.key))
+      .map(c => ({
+        key: c.key,
+        name: c.name,
+        n: recipes.filter(r => r.category === c.key).length,
+      }))
     cats.unshift({ key: 'all', name: '全部', n: recipes.length })
     this.setData({ categories: cats })
   },
 
   // 最近浏览（最多 6 个，瘦身渲染）
   buildRecent() {
-    const ids = store.getRecent().slice(0, 6)
+    const visible = app.isFullAccess() ? null : app.GUEST_RECIPES
+    const ids = store.getRecent()
+      .filter(id => !visible || visible.indexOf(id) >= 0) // 游客只显示白名单内的
+      .slice(0, 6)
     const recent = ids.map(id => {
       const r = app.getRecipe(id)
       return r ? app.decorateSummary(r) : null
@@ -75,7 +87,7 @@ Page({
   refreshList() {
     const kw = this.data.keyword.trim()
     const active = this.data.activeCat
-    const matched = app.globalData.recipes
+    const matched = app.visibleRecipes()
       // 有搜索词时全局搜（忽略分类），否则按分类筛
       .filter(r => kw || active === 'all' || r.category === active)
       .filter(r => {
@@ -114,5 +126,10 @@ Page({
 
   goAdmin() {
     wx.navigateTo({ url: '/pages/admin/admin' })
+  },
+
+  // 游客浏览态：去申请使用（保留游客标记，返回首页仍可继续浏览）
+  goApply() {
+    wx.navigateTo({ url: '/pages/auth/auth' })
   },
 })

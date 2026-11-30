@@ -32,22 +32,65 @@ Page({
     // 经分享链接进入某一局：?joinTable=xxx
     if (query && query.joinTable) {
       this._joinId = query.joinTable
+      // 持久化：若未授权被 guard 拦到申请页，审批通过后可回来继续加入
+      try { wx.setStorageSync('pending_join', query.joinTable) } catch (e) {}
     }
   },
 
   onShow() {
     this._visible = true
-    guard.ensureAuthorized()
-    this.refresh()
+    // 从申请页经 switchTab 回来时，onLoad 不会再触发，需在此补读待加入标记
+    if (this._joinId === undefined) {
+      try { this._joinId = wx.getStorageSync('pending_join') || null } catch (e) { this._joinId = null }
+    }
+    // 等 auth 解析后再 refresh（否则首帧 isFullAccess/canUseFamily 会读到默认值）
+    guard.ensureAuthorized().then((ok) => {
+      if (!ok || !this._visible) return // 已 reLaunch 到申请页 / 页面已隐藏
+      this.refresh()
+    })
     const afterCloud = () => {
       // 若页面在异步完成前已隐藏/卸载，不再开 watch（避免泄漏）
       if (!this._visible) return Promise.resolve()
       if (this._joinId) {
-        return tables.joinParty(this._joinId).then((ptr) => {
-          this._joinId = null
-          if (ptr) wx.showToast({ title: '已加入「' + ptr.name + '」', icon: 'none' })
-          return tables.pullCurrent()
-        }).then(() => { if (!this._visible) return; this.refresh(); this.startWatch() })
+        const joinId = this._joinId
+        this._joinId = null // 本次已处理，避免重复触发
+        // 未授权：不调 joinParty 读云。游客弹窗引导申请；pending_join 保留，
+        // 审批通过后 goAfterAuth 会带回来继续加入。
+        if (!app.isFullAccess()) {
+          if (app.isGuestBrowse()) {
+            wx.showModal({
+              title: '需要授权',
+              content: '加入别人的聚餐需要管理员通过。现在去申请？',
+              confirmText: '去申请',
+              cancelText: '先逛逛',
+              success: (r) => {
+                if (r.confirm) {
+                  app.exitGuestBrowse()
+                  wx.reLaunch({ url: '/pages/auth/auth' }) // 保留 pending_join
+                } else {
+                  // 明确放弃加入：清掉待加入标记，避免每次进点菜都弹窗
+                  try { wx.removeStorageSync('pending_join') } catch (e) {}
+                }
+              },
+            })
+          }
+          // 非 guest_browse 的未授权：guard 已/将 reLaunch 到 auth，pending_join 自然保留
+          return
+        }
+        // 已授权：真正加入
+        return tables.joinParty(joinId).then((ptr) => {
+          if (ptr) {
+            try { wx.removeStorageSync('pending_join') } catch (e) {}
+            wx.showToast({ title: '已加入「' + ptr.name + '」', icon: 'none' })
+            return tables.pullCurrent()
+              .then(() => { if (!this._visible) return; this.refresh(); this.startWatch() })
+          }
+          // 加入失败（局已结束/不存在）：清标记并提示
+          try { wx.removeStorageSync('pending_join') } catch (e) {}
+          wx.showToast({ title: '该聚餐已结束或不存在', icon: 'none' })
+          if (!this._visible) return
+          this.refresh(); this.startWatch()
+        })
       }
       // 先确保当前桌正确（家人重新解析到共享云日常，修复旧缓存导致的各看各的），再拉数据
       return tables.ensureCurrent(app.canUseFamily())
@@ -88,7 +131,11 @@ Page({
 
   refresh() {
     const ids = store.getWishlist()
-    const items = ids.map(id => app.getRecipe(id)).filter(Boolean).map(r => app.decorate(r))
+    // 游客只解析白名单内的菜（防止本机缓存残留其他菜 id）
+    const allowed = app.isFullAccess() ? null : app.GUEST_RECIPES
+    const items = ids
+      .filter(id => !allowed || allowed.indexOf(id) >= 0)
+      .map(id => app.getRecipe(id)).filter(Boolean).map(r => app.decorate(r))
     const wishes = store.getWishes()
     const cur = tables.getCurrent()
     const isParty = cur && cur.type === 'party'
@@ -321,7 +368,11 @@ Page({
       wx.showToast({ title: '这桌已结束，只能查看', icon: 'none' })
       return
     }
-    const cats = [{ key: 'all', name: '全部' }].concat(app.recipeCategories())
+    // 只列当前可见菜谱里出现的分类（游客仅 asia/baking 中命中的）
+    const visible = app.visibleRecipes()
+    const cats = [{ key: 'all', name: '全部' }].concat(
+      app.recipeCategories().filter(c => visible.some(r => r.category === c.key))
+    )
     this.setData({ pickerOpen: true, cats }, () => this.buildPicker())
   },
 
@@ -333,7 +384,7 @@ Page({
     const kw = this.data.keyword.trim()
     const active = this.data.activeCat
     const wished = store.getWishlist()
-    const list = app.globalData.recipes
+    const list = app.visibleRecipes()
       .filter(r => active === 'all' || r.category === active)
       .filter(r => {
         if (!kw) return true

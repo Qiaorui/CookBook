@@ -4,7 +4,7 @@
     <block wx:if="{{status === 'none' || status === 'error'}}">
       <view class="auth-emoji">🔒</view>
       <view class="auth-title">申请使用</view>
-      <view class="auth-desc">这是家庭私用的小程序，需管理员授权才能进入。请填写信息后提交申请。</view>
+      <view class="auth-desc">这是家庭私用的小程序。浏览菜谱无需授权，上传照片、家庭点菜等需管理员通过。</view>
     </block>
     <block wx:elif="{{status === 'pending'}}">
       <view class="auth-emoji">⏳</view>
@@ -43,6 +43,10 @@
     <block wx:elif="{{status === 'pending'}}">
       <button class="btn primary" bindtap="refresh" hover-class="btn-hover">已通过？点此进入</button>
     </block>
+
+    <!-- 登录合规：允许「暂不申请，先随便逛逛」，只读浏览菜谱/速查 -->
+    <button class="btn ghost" bindtap="browse" hover-class="btn-hover">暂不申请，先随便逛逛</button>
+    <view class="auth-note">浏览菜谱无需授权；上传照片、家庭点菜等需管理员通过。</view>
 
     <view class="auth-id" wx:if="{{openid}}">ID：{{openid}}</view>
     <button wx:if="{{isAdmin}}" class="btn ghost" bindtap="goAdmin" hover-class="btn-hover">进入管理页</button>

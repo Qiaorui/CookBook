@@ -70,3 +70,11 @@
 .btn.disabled {
   opacity: 0.6;
 }
+
+/* 登录合规：游客浏览提示 */
+.auth-note {
+  margin-top: 16rpx;
+  font-size: 22rpx;
+  color: var(--faint);
+  line-height: 1.6;
+}

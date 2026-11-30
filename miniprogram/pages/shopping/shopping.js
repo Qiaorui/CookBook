@@ -16,12 +16,15 @@ Page({
   },
 
   onShow() {
-    guard.ensureAuthorized()
-    this.build()
-    // 切桌后采购也要跟着变：拉当前桌最新菜品再重建
-    const cur = tables.getCurrent()
-    this.setData({ tableName: cur ? cur.name : '' })
-    tables.pullCurrent().then(() => this.build()).catch(() => {})
+    // 等 auth 解析后再 build（否则首帧 isFullAccess 读到默认值，游客会看到全库采购项）
+    guard.ensureAuthorized().then((ok) => {
+      if (!ok) return // 已 reLaunch 到申请页
+      this.build()
+      // 切桌后采购也要跟着变：拉当前桌最新菜品再重建
+      const cur = tables.getCurrent()
+      this.setData({ tableName: cur ? cur.name : '' })
+      tables.pullCurrent().then(() => this.build()).catch(() => {})
+    })
   },
 
   onPullDownRefresh() {
@@ -30,7 +33,11 @@ Page({
   },
 
   build() {
-    const wish = store.getWishlist().map(id => app.getRecipe(id)).filter(Boolean)
+    // 游客：只解析白名单内的菜（防本机历史数据残留其他菜 id）
+    const allowed = app.isFullAccess() ? null : app.GUEST_RECIPES
+    const wish = store.getWishlist()
+      .filter(id => !allowed || allowed.indexOf(id) >= 0)
+      .map(id => app.getRecipe(id)).filter(Boolean)
     const raw = store.buildShopping(wish)
     const checked = store.getChecked()
     const collapsed = this.data.collapsed || {}

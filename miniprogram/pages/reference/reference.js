@@ -6,14 +6,29 @@ Page({
     refs: [],      // 过滤后用于显示
     keyword: '',
     total: 0,      // 全部条目数（搜索无结果时提示用）
+    guest: false,  // 游客：速查不开放（酱汁/奶酪等属全家资料）
   },
 
   onShow() {
-    guard.ensureAuthorized()
+    // 等 auth 解析后再判断（冷启动默认 auth 会误判成已授权）
+    guard.ensureAuthorized().then((ok) => {
+      if (!ok) return // 已 reLaunch 到申请页
+      const guest = !app.isFullAccess()
+      this.setData({ guest })
+      if (guest) {
+        this._flat = []
+        this.setData({ refs: [], total: 0 })
+        return
+      }
+      this.buildFlat()
+    })
   },
 
-  onLoad() {
-    // 整理成扁平可搜索的条目：[{key, groupName, title, text, tables}]
+  onLoad() {},
+
+  // 整理成扁平可搜索的条目：[{key, groupName, title, text, tables}]
+  buildFlat() {
+    if (this._flat) return // 静态数据，建一次即可
     const flat = []
     app.globalData.references.forEach(r => {
       r.sections.forEach(s => {
