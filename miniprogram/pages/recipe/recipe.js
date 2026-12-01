@@ -35,7 +35,8 @@ Page({
   onShow() {
     guard.ensureAuthorized() // 未授权者从分享链接进来也需拦截
     this.refresh()
-    if (app.cloudReady) app.cloudReady.then(() => this.refresh())
+    // 不用再 cloudReady.then(refresh)：loadPhotos 内部已「本地缓存秒出 + 云端刷新」，
+    // 重复 refresh 会多一次无谓的云 DB 查询。
   },
 
   refresh() {
@@ -89,30 +90,49 @@ Page({
     this.buildMatGroups(e.currentTarget.dataset.idx)
   },
 
-  // 拉取该菜所有照片
+  // 拉取该菜所有照片：先用本地缓存秒渲染，再云端刷新（避免每次进详情都等云 DB）
   loadPhotos() {
     // 游客：不读云端相册（不暴露全家照片），无图可看，退回 emoji 占位
     if (!app.isFullAccess()) {
       this.setData({ photos: [], photoUrls: [], photoSrcs: [], coverFileID: '', current: 0 })
       return
     }
+    // ① 本地优先：相册清单缓存（同步）+ 本地图片路径，立即出图
+    const cachedPhotos = photo.getPhotosCached(this.recipeId)
+    this._applyPhotos(cachedPhotos)
+    // ② 云端刷新：拿到最新相册后覆盖，并把未缓存的图下载压缩到本地
     photo.getPhotos(this.recipeId).then((photos) => {
-      const photoUrls = photos.map(p => p.fileID)
-      // 显示用 src：命中本地缓存用本地路径，否则先用 fileID 占位（<image> 会自己拉）
-      const photoSrcs = photoUrls.map(fid => imgcache.cached(fid) || fid)
-      // 封面 fileID（可能来自缓存或第一张）
-      const coverFileID = photo.getCover(this.recipeId) || (photos.length ? photos[photos.length - 1].fileID : '')
-      // swiper 定位到封面那张
-      let current = photoUrls.indexOf(coverFileID)
-      if (current < 0) current = 0
-      this.setData({ photos, photoUrls, photoSrcs, coverFileID, current })
-      // 异步把未缓存的照片下载到本地，全部就绪后刷新 src（下次打开即秒开）
-      imgcache.resolveMany(photoUrls).then((changed) => {
+      this._applyPhotos(photos, true)
+      const ids = photos.map(p => p.fileID)
+      imgcache.resolveMany(ids).then((changed) => {
         if (!changed) return
-        const srcs = photoUrls.map(fid => imgcache.cached(fid) || fid)
-        this.setData({ photoSrcs: srcs })
+        this._applyPhotos(photos, true)
       }).catch(() => {})
     }).catch(() => {})
+  },
+
+  // 把照片数组应用到 data（计算显示路径/封面/当前索引）
+  // keepCurrent: 刷新时不打断用户正在看的图（云端刷新场景传 true）
+  _applyPhotos(photos, keepCurrent) {
+    const photoUrls = photos.map(p => p.fileID)
+    // 显示用 src：命中本地缓存用本地路径，否则先用 fileID 占位（<image> 会自己拉）
+    const photoSrcs = photoUrls.map(fid => imgcache.cached(fid) || fid)
+    const coverFileID = photo.getCover(this.recipeId) || (photoUrls.length ? photoUrls[photoUrls.length - 1] : '')
+    let current
+    if (keepCurrent && this.data.photoUrls[this.data.current] &&
+        photoUrls.indexOf(this.data.photoUrls[this.data.current]) >= 0) {
+      // 保持在看的那张（按 fileID 重新定位，防止列表增删导致错位）
+      current = photoUrls.indexOf(this.data.photoUrls[this.data.current])
+    } else {
+      current = photoUrls.indexOf(coverFileID)
+      if (current < 0) current = 0
+    }
+    // 指纹比对：清单(fileID 序列)、显示路径、封面都没变 → 跳过 setData，避免无谓渲染。
+    // 这正是「fileID 一致就不刷新」的落点（云端有变时 fileID 必不同 → 指纹变 → 才刷）。
+    const sig = photoUrls.join('|') + '#' + photoSrcs.join('|') + '#' + coverFileID
+    if (sig === this._photoSig && current === this.data.current) return
+    this._photoSig = sig
+    this.setData({ photos, photoUrls, photoSrcs, coverFileID, current })
   },
 
   onSwiper(e) {

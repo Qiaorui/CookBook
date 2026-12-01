@@ -1,6 +1,7 @@
 const app = getApp()
 const store = require('../../utils/store.js')
 const guard = require('../../utils/guard.js')
+const photo = require('../../utils/photo.js')
 
 Page({
   data: {
@@ -107,13 +108,32 @@ Page({
 
     this.setData({ list: matched, total: matched.length, activeCatName: catName })
 
-    // 异步预热封面本地缓存；有新缓存写入才重刷一次（第二次全部命中会返回 false 收敛）
+    // 异步预热封面本地缓存：每缓存好一张就节流只刷新「那一张」的 cover，
+    // 边下边出图，不必等 131 张全部下完（否则手机首次长时间一片占位）。
     if (app.isFullAccess()) {
       const sig = matched.map(r => r.id).join(',')
       this._listSig = sig
-      app.warmCovers(matched.map(r => r.id)).then((changed) => {
-        // 仅当列表未变化时才重刷，避免用户已切分类还刷旧结果
-        if (changed && this._listSig === sig) this.refreshList()
+      // fileID -> 列表索引（同一张封面可能对应多个，取第一处即可）
+      const fidToIdx = {}
+      matched.forEach((it, i) => {
+        const c = photo.getCover(it.id)
+        if (c && fidToIdx[c] === undefined) fidToIdx[c] = i
+      })
+      let timer = null
+      const pending = {}
+      const flush = () => {
+        timer = null
+        if (this._listSig !== sig) return // 列表已变，丢弃
+        const patch = {}
+        Object.keys(pending).forEach(i => { patch['list[' + i + '].cover'] = pending[i] })
+        if (Object.keys(patch).length) this.setData(patch)
+      }
+      app.warmCovers(matched.map(r => r.id), {
+        onEach: (fileID, localPath) => {
+          const i = fidToIdx[fileID]
+          if (i !== undefined) pending[i] = localPath
+          if (!timer) timer = setTimeout(flush, 200)
+        },
       }).catch(() => {})
     }
   },

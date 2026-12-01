@@ -203,22 +203,32 @@ App({
     return imgcache.cached(cloudCover) || cloudCover
   },
 
+  // 列表缩略图专用：命中本地压缩图才返回路径，否则返回 ''（让 wxml 走 emoji 占位）。
+  // 关键：绝不回退到 cloud:// 原图 —— 否则快速滑动时一堆未缓存项同时拉 2.27MB 原图，
+  // 网络瞬间打满、看起来"全部重新下载、巨慢"。未缓存的后台压缩好后会重刷顶上来。
+  thumbCover(id) {
+    const cloudCover = this.isFullAccess() ? photo.getCover(id) : ''
+    if (cloudCover) return imgcache.cached(cloudCover) // 未缓存 -> ''
+    return covers.assetFor(id) || '' // 无云图：打包手绘或 emoji；游客也走这里
+  },
+
   // 预热一批菜品封面的本地缓存：下载缺失的到 USER_DATA_PATH。
+  // opts.onEach(fileID, localPath)：每缓存好一张回调一次，便于「边下边出图」。
   // 返回 Promise<boolean>：是否有新缓存写入（有则调用方应重刷列表以显示本地路径）。
-  warmCovers(recipeIds) {
+  warmCovers(recipeIds, opts) {
     if (!this.isFullAccess()) return Promise.resolve(false)
     const fileIDs = []
     ;(recipeIds || []).forEach(id => {
       const c = photo.getCover(id)
       if (c && c.indexOf('cloud://') === 0) fileIDs.push(c)
     })
-    return imgcache.resolveMany(fileIDs)
+    return imgcache.resolveMany(fileIDs, opts && opts.concurrency, opts && { onEach: opts.onEach })
   },
 
   // 给列表项补上封面所需字段：真实照片(如有) + 渐变主题 + emoji
   decorate(r) {
     return Object.assign({}, r, {
-      cover: this.coverOf(r.id),
+      cover: this.thumbCover(r.id),
       coverStyle: theme.coverStyle(r.category),
       emoji: theme.emojiFor(r.name),
     })
@@ -233,7 +243,7 @@ App({
       variant: r.variant,
       categoryName: r.categoryName,
       materialCount: r.materials.length,
-      cover: this.coverOf(r.id),
+      cover: this.thumbCover(r.id),
       coverStyle: theme.coverStyle(r.category),
       emoji: theme.emojiFor(r.name),
     }

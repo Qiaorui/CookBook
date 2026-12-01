@@ -151,6 +151,16 @@ function _evictTo(targetBytes) {
   }
 }
 
+// 撞配额时清理：先删旧本机模式遗留的 covers/ 目录（云模式用不到），再把自身降到 70%
+function _freeQuota() {
+  try {
+    const legacy = wx.env.USER_DATA_PATH + '/covers'
+    const fs = _fs()
+    try { fs.accessSync(legacy); fs.rmdirSync(legacy, true) } catch (e) {}
+  } catch (e) {}
+  _evictTo(MAX_BYTES * 0.7)
+}
+
 // 保存到本地；撞配额先清旧再重试一次
 async function _save(srcPath, destPath) {
   try {
@@ -158,7 +168,7 @@ async function _save(srcPath, destPath) {
     return true
   } catch (e) {
     if (_isQuotaErr(e)) {
-      _evictTo(MAX_BYTES * 0.7)
+      _freeQuota()
       try { await _copy(srcPath, destPath); return true } catch (e2) { return false }
     }
     return false
@@ -174,10 +184,13 @@ async function resolve(fileID) {
   if (!cloud.enabled()) return fileID
   try {
     _ensureDir()
-    const temp = await _download(fileID)
-    const small = await _compress(temp)
+    const temp = await _download(fileID)      // 原图（临时）
+    const small = await _compress(temp)        // 压缩→新的临时文件
     const dest = _dirPath() + '/' + _hash(fileID) + '.jpg'
     const ok = await _save(small, dest)
+    // 清理临时文件（原图 + 压缩产物），避免大批下载堆积占空间
+    _tryUnlink(temp)
+    if (small !== temp) _tryUnlink(small)
     if (!ok) return fileID // 存不下：这次先不缓存，<image> 兜底
     // 每存一张立即落盘：中途被杀也不丢进度（否则批量只末尾写一次，孤儿文件 + 白下载）
     const m = _map()
@@ -190,20 +203,32 @@ async function resolve(fileID) {
   }
 }
 
-// 批量解析（限并发）；返回「是否有新缓存」（调用方据此重刷一次，第二遍全命中→false 收敛）
-async function resolveMany(fileIDs, concurrency) {
+// 删除临时文件（不存在的忽略）
+function _tryUnlink(p) {
+  if (!p) return
+  try { _fs().unlinkSync(p) } catch (e) {}
+}
+
+// 批量解析（限并发）；返回「是否有新缓存」。
+// opts.onEach(fileID, localPath): 每成功缓存一张就回调一次——调用方可据此「边下边刷」，
+//   避免等全部下完才显示（131 张原图在手机上要几十秒，等全下完用户会看到长时间空白）。
+async function resolveMany(fileIDs, concurrency, opts) {
   const list = (fileIDs || []).filter((f) => f && f.indexOf('cloud://') === 0)
   const uniq = list.filter((v, i) => list.indexOf(v) === i)
   const todo = uniq.filter((f) => !cached(f))
   if (!todo.length) return false
   const LIMIT = concurrency || 4
+  const onEach = opts && opts.onEach
   let changed = false
   let i = 0
   async function worker() {
     while (i < todo.length) {
       const fid = todo[i++]
       const p = await resolve(fid) // 内部已逐张落盘
-      if (p && p !== fid) changed = true
+      if (p && p !== fid) {
+        changed = true
+        if (onEach) { try { onEach(fid, p) } catch (e) {} }
+      }
     }
   }
   const workers = []

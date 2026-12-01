@@ -15,6 +15,7 @@
 const cloud = require('./cloud.js')
 
 const KEY = 'recipe_covers'        // 本地缓存: { 菜谱id: coverFileID }  用于列表缩略图
+const ALBUM_KEY = 'recipe_albums'  // 本地缓存: { 菜谱id: [{fileID,by,createdAt}] } 详情页相册秒开
 const COLLECTION = 'covers'
 const CLOUD_ENV = cloud.CLOUD_ENV
 
@@ -54,6 +55,15 @@ function _pick(source) {
 }
 
 // ---------- 本机存储（仅本机单图模式用）----------
+// 清理旧本机模式遗留的 USER_DATA_PATH/covers/ 目录（云模式不再使用，占配额）。
+function _cleanLegacyLocalDir() {
+  try {
+    const dir = wx.env.USER_DATA_PATH + '/covers'
+    const fs = wx.getFileSystemManager()
+    try { fs.accessSync(dir) } catch (e) { return } // 不存在
+    try { fs.rmdirSync(dir, true) } catch (e) {}
+  } catch (e) {}
+}
 function _saveLocal(tempPath, id) {
   const fs = wx.getFileSystemManager()
   const dir = wx.env.USER_DATA_PATH + '/covers'
@@ -143,17 +153,42 @@ function _normalizeDoc(d) {
   return { photos, coverFileID: cover }
 }
 
+// ---------- 相册清单本地缓存（详情页秒开用）----------
+// 把「该菜有几张照片」也缓存本地：重复进同一道菜先读缓存立即出图，
+// 再后台问云端刷新。避免每次进详情都等一次云 DB 往返。
+function _albumAll() {
+  return wx.getStorageSync(ALBUM_KEY) || {}
+}
+function _albumSet(id, photos) {
+  const m = _albumAll()
+  if (photos && photos.length) m[id] = photos
+  else delete m[id]
+  try { wx.setStorageSync(ALBUM_KEY, m) } catch (e) {}
+}
+// 同步读相册缓存（本机模式 / 游客走这里也能拿到）
+function getPhotosCached(id) {
+  const c = _albumAll()[id]
+  if (c && c.length) return c
+  // 兜底：至少给出封面单图（即便相册清单还没缓存过）
+  const p = getCover(id)
+  return p ? [{ fileID: p, by: '', createdAt: 0 }] : []
+}
+
 // 读取某菜全部照片（云模式联网；本机模式返回本地单图构成的单元素数组）
 async function getPhotos(id) {
   if (!cloudEnabled()) {
     const p = getCover(id)
-    return p ? [{ fileID: p, by: '', createdAt: 0, local: true }] : []
+    const photos = p ? [{ fileID: p, by: '', createdAt: 0, local: true }] : []
+    _albumSet(id, photos)
+    return photos
   }
   try {
     const res = await _doc(id).get()
-    return _normalizeDoc(res.data).photos
+    const photos = _normalizeDoc(res.data).photos
+    _albumSet(id, photos) // 回写缓存：下次进详情秒开
+    return photos
   } catch (e) {
-    return [] // 文档不存在
+    return getPhotosCached(id) // 云端失败：退回缓存，别让相册变空
   }
 }
 
@@ -176,13 +211,16 @@ async function addPhoto(id, source, opts) {
     const coverFileID = cur.coverFileID || fileID // 若本来没封面，这张自动成为封面
     await _doc(id).set({ data: { photos, coverFileID, updateTime: Date.now() } })
     _cacheSetCover(id, coverFileID)
+    _albumSet(id, photos)
     return { fileID, photos, coverFileID }
   }
 
   // 本机单图模式
   const saved = _saveLocal(temp, id)
   _cacheSetCover(id, saved)
-  return { fileID: saved, photos: [{ fileID: saved, by, createdAt: Date.now(), local: true }], coverFileID: saved }
+  const localPhotos = [{ fileID: saved, by, createdAt: Date.now(), local: true }]
+  _albumSet(id, localPhotos)
+  return { fileID: saved, photos: localPhotos, coverFileID: saved }
 }
 
 // ---------- 对外：设为封面（家人/管理员）----------
@@ -199,6 +237,7 @@ async function deletePhoto(id, fileID) {
   if (!cloudEnabled()) {
     _unlinkLocal(getCover(id))
     _cacheSetCover(id, '')
+    _albumSet(id, [])
     return { photos: [], coverFileID: '' }
   }
   const cur = await _readDoc(id) // 读失败抛出 -> 中止，不误删
@@ -208,6 +247,7 @@ async function deletePhoto(id, fileID) {
   if (coverFileID === fileID) coverFileID = photos.length ? photos[photos.length - 1].fileID : ''
   await _doc(id).set({ data: { photos, coverFileID, updateTime: Date.now() } })
   _cacheSetCover(id, coverFileID)
+  _albumSet(id, photos)
   await _deleteCloudFiles([fileID])
   return { photos, coverFileID }
 }
@@ -217,18 +257,21 @@ async function remove(id) {
   if (!cloudEnabled()) {
     _unlinkLocal(getCover(id))
     _cacheSetCover(id, '')
+    _albumSet(id, [])
     return
   }
   const cur = await _readDoc(id) // 读失败抛出 -> 中止，不误删云文件
   const all = cur.photos.map(p => p.fileID)
   try { await _doc(id).remove() } catch (e) { /* 可能不存在 */ }
   _cacheSetCover(id, '')
+  _albumSet(id, [])
   await _deleteCloudFiles(all)
 }
 
 // 启动时把云端的「封面指针」拉进本地缓存（列表缩略图用）
 async function syncFromCloud() {
   if (!cloudEnabled()) return
+  _cleanLegacyLocalDir() // 云模式用不到 USER_DATA_PATH/covers（旧本机模式遗留），清掉省配额
   try {
     const coll = wx.cloud.database().collection(COLLECTION)
     const map = {}
@@ -259,6 +302,7 @@ module.exports = {
   getCover,
   getAll,
   getPhotos,
+  getPhotosCached,
   addPhoto,
   setCover,
   deletePhoto,
