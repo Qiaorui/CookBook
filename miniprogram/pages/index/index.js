@@ -158,6 +158,11 @@ Page({
     wx.navigateTo({ url: '/pages/admin/admin' })
   },
 
+  // 速查（已从 tabBar 移除，改为首页入口）
+  goReference() {
+    wx.navigateTo({ url: '/pages/reference/reference' })
+  },
+
   // 游客浏览态：去申请使用（保留游客标记，返回首页仍可继续浏览）
   goApply() {
     wx.navigateTo({ url: '/pages/auth/auth' })

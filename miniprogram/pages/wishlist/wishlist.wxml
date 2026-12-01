@@ -36,18 +36,8 @@
     </view>
   </view>
 
-  <!-- 分段切换 -->
-  <view class="seg">
-    <view class="seg-item {{tab === 'ordered' ? 'active' : ''}}" data-tab="ordered" bindtap="switchTab">
-      已点<text wx:if="{{items.length}}" class="seg-badge">{{items.length}}</text>
-    </view>
-    <view class="seg-item {{tab === 'wish' ? 'active' : ''}}" data-tab="wish" bindtap="switchTab">
-      心愿单<text wx:if="{{wishes.length}}" class="seg-badge">{{wishes.length}}</text>
-    </view>
-  </view>
-
   <!-- ================= 已点 ================= -->
-  <block wx:if="{{tab === 'ordered' && !noTable}}">
+  <block wx:if="{{!noTable}}">
     <view class="hero">
       <view class="hero-row">
         <view>
@@ -95,49 +85,6 @@
     </view>
   </block>
 
-  <!-- ================= 心愿单 ================= -->
-  <block wx:if="{{tab === 'wish'}}">
-    <view class="hero">
-      <view class="hero-row">
-        <view>
-          <view class="hero-title">心愿单</view>
-          <view class="hero-sub">想吃但菜单里没有的，写下来</view>
-        </view>
-        <view wx:if="{{wishes.length}}" class="clear" bindtap="clearWishes">清空</view>
-      </view>
-    </view>
-
-    <!-- 新增输入 -->
-    <view class="wish-form card">
-      <input class="wish-input" placeholder="想吃什么？比如：糖醋小排、火锅…" value="{{newWish}}"
-             bindinput="onWishInput" confirm-type="next" />
-      <input class="wish-note" placeholder="备注（可选）：少辣 / 周末做 / 买什么食材" value="{{newNote}}"
-             bindinput="onNoteInput" confirm-type="done" bindconfirm="addWish" />
-      <view class="wish-add" bindtap="addWish">加入心愿单</view>
-    </view>
-
-    <view wx:if="{{wishes.length === 0}}" class="empty">
-      <view class="empty-emoji">💭</view>
-      <view>心愿单是空的</view>
-      <view class="empty-hint">写下你想吃的，做饭的人就能看到</view>
-    </view>
-
-    <!-- 心愿列表 -->
-    <view wx:for="{{wishes}}" wx:key="id" class="card wish-card {{item.done ? 'done' : ''}}">
-      <view class="wish-check" data-id="{{item.id}}" catchtap="toggleWishDone">
-        <view class="check-box {{item.done ? 'on' : ''}}">{{item.done ? '✓' : ''}}</view>
-      </view>
-      <view class="wish-body" data-id="{{item.id}}" bindtap="toggleWishExpand">
-        <view class="wish-text">{{item.text}}</view>
-        <view wx:if="{{item.note}}" class="wish-note-text {{item.expanded ? 'expand' : ''}}">
-          <text class="wish-note-label">备注</text>{{item.note}}
-        </view>
-      </view>
-      <view class="remove" data-id="{{item.id}}" catchtap="deleteWish">✕</view>
-    </view>
-
-    <view wx:if="{{wishes.length}}" class="wish-tip">勾选 = 已经做啦 · 给做饭的人看的点单板</view>
-  </block>
 </view>
 
 <!-- 加菜选择器 -->

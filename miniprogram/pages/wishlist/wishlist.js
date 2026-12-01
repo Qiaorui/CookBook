@@ -5,9 +5,7 @@ const guard = require('../../utils/guard.js')
 
 Page({
   data: {
-    tab: 'ordered', // 'ordered' 已点 | 'wish' 心愿单
     items: [],
-    wishes: [],
     wishCount: 0,
     // 当前桌
     table: null,         // { id, name, type }
@@ -18,9 +16,6 @@ Page({
     activeCat: 'all',
     cats: [],
     pickerList: [],
-    // 心愿单输入
-    newWish: '',
-    newNote: '',
     // 聚餐选择弹层
     partyPickerOpen: false,
     partyListLoading: false,
@@ -136,12 +131,10 @@ Page({
     const items = ids
       .filter(id => !allowed || allowed.indexOf(id) >= 0)
       .map(id => app.getRecipe(id)).filter(Boolean).map(r => app.decorate(r))
-    const wishes = store.getWishes()
     const cur = tables.getCurrent()
     const isParty = cur && cur.type === 'party'
     this.setData({
       items,
-      wishes,
       wishCount: items.length,
       table: cur,
       isParty,
@@ -193,7 +186,7 @@ Page({
     const { id, name } = e.currentTarget.dataset
     this.setData({ partyPickerOpen: false })
     tables.switchTo({ id, name, type: 'party' }).then(() => {
-      this.setData({ tab: 'ordered' }, () => this.switchTableContext())
+      this.switchTableContext()
       wx.showToast({ title: '已进入「' + name + '」', icon: 'none' })
     })
   },
@@ -204,7 +197,7 @@ Page({
     wx.showLoading({ title: '创建中', mask: true })
     tables.createParty(name).then((ptr) => {
       wx.hideLoading()
-      this.setData({ partyPickerOpen: false, newPartyName: '', tab: 'ordered' }, () => this.switchTableContext())
+      this.setData({ partyPickerOpen: false, newPartyName: '' }, () => this.switchTableContext())
       if (ptr && ptr.localOnly) {
         wx.showToast({ title: '已开本机局（云未通，不可共享）', icon: 'none', duration: 3000 })
       } else {
@@ -259,71 +252,6 @@ Page({
     return { title: '家庭食谱 · 一起点菜', path: '/pages/index/index' }
   },
 
-  // 分段切换
-  switchTab(e) {
-    this.setData({ tab: e.currentTarget.dataset.tab })
-  },
-
-  // ---- 心愿单 ----
-  // 受控输入：value 绑 data，bindinput 回写。中文输入法在部分基础库下会被打断，
-  // 故同时把值存到实例变量兜底，提交时优先用 data、为空则用实例变量。
-  onWishInput(e) {
-    this._newWish = e.detail.value
-    this.setData({ newWish: e.detail.value })
-  },
-
-  onNoteInput(e) {
-    this._newNote = e.detail.value
-    this.setData({ newNote: e.detail.value })
-  },
-
-  addWish() {
-    const text = (this.data.newWish || this._newWish || '').trim()
-    if (!text) {
-      wx.showToast({ title: '写点想吃的吧', icon: 'none' })
-      return
-    }
-    const note = (this.data.newNote || this._newNote || '').trim()
-    store.addWish(text, note).then((item) => {
-      if (!item) return
-      this._newWish = ''
-      this._newNote = ''
-      this.setData({ newWish: '', newNote: '' })
-      this.refresh()
-      wx.showToast({ title: '已加入心愿单', icon: 'none' })
-    }).catch(() => {
-      wx.showToast({ title: '添加失败，请重试', icon: 'none' })
-    })
-  },
-
-  deleteWish(e) {
-    store.deleteWish(e.currentTarget.dataset.id).then(() => this.refresh())
-  },
-
-  // 点击心愿正文：展开/收起长备注
-  toggleWishExpand(e) {
-    const id = e.currentTarget.dataset.id
-    const wishes = this.data.wishes.map(w =>
-      w.id === id ? Object.assign({}, w, { expanded: !w.expanded }) : w)
-    this.setData({ wishes })
-  },
-
-  toggleWishDone(e) {
-    store.toggleWishDone(e.currentTarget.dataset.id).then(() => this.refresh())
-  },
-
-  clearWishes() {
-    if (this.data.wishes.length === 0) return
-    wx.showModal({
-      title: '清空心愿单',
-      content: '确定清空所有心愿吗？',
-      success: (res) => {
-        if (res.confirm) {
-          store.clearWishes().then(() => this.refresh())
-        }
-      },
-    })
-  },
 
   // 点开看做法（从点菜场景进入详情）
   goDetail(e) {

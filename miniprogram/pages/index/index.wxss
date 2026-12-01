@@ -6,6 +6,12 @@
   align-items: center;
   justify-content: space-between;
 }
+.hero-entries {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  flex-shrink: 0;
+}
 .admin-entry {
   font-size: 24rpx;
   color: var(--muted);

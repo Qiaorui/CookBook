@@ -1,0 +1,144 @@
+/* 顶部 */
+.hero {
+  padding: 12rpx 6rpx 20rpx;
+}
+.hero-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.hero-title {
+  font-size: 46rpx;
+  font-weight: 700;
+}
+.hero-sub {
+  font-size: 24rpx;
+  color: var(--muted);
+  margin-top: 8rpx;
+}
+.clear {
+  font-size: 26rpx;
+  color: var(--muted);
+  padding-top: 12rpx;
+}
+.remove {
+  width: 56rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  text-align: center;
+  color: var(--faint);
+  font-size: 32rpx;
+  border-radius: 50%;
+  margin-left: 16rpx;
+}
+
+/* 心愿单表单 */
+.wish-form {
+  padding: 22rpx 24rpx;
+}
+.wish-input {
+  font-size: 30rpx;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+.wish-note {
+  font-size: 26rpx;
+  color: var(--ink);
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+.wish-add {
+  margin-top: 22rpx;
+  text-align: center;
+  background: var(--primary);
+  color: #fff;
+  padding: 22rpx 0;
+  border-radius: 999rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+/* 心愿卡片 */
+.wish-card {
+  display: flex;
+  align-items: center;
+}
+.wish-card.done .wish-text {
+  text-decoration: line-through;
+  color: var(--faint);
+}
+.wish-check {
+  padding-right: 20rpx;
+}
+.check-box {
+  width: 44rpx;
+  height: 44rpx;
+  line-height: 44rpx;
+  text-align: center;
+  border: 2rpx solid var(--faint-2);
+  border-radius: 12rpx;
+  color: #fff;
+  font-size: 28rpx;
+}
+.check-box.on {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.wish-body {
+  flex: 1;
+  min-width: 0;
+}
+.wish-text {
+  font-size: 31rpx;
+  font-weight: 500;
+}
+.wish-note-text {
+  font-size: 25rpx;
+  color: var(--ink-2);
+  margin-top: 8rpx;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+}
+.wish-note-text.expand {
+  -webkit-line-clamp: 99;
+  white-space: pre-wrap;
+}
+.wish-note-label {
+  display: inline-block;
+  font-size: 20rpx;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 1rpx 10rpx;
+  border-radius: var(--r-pill);
+  margin-right: 10rpx;
+  vertical-align: 1rpx;
+}
+
+/* 来源标注 */
+.wish-by {
+  margin-top: 10rpx;
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+.wish-by-name {
+  font-size: 22rpx;
+  color: var(--muted);
+}
+.wish-role {
+  font-size: 19rpx;
+  color: var(--variant);
+  background: var(--variant-soft);
+  padding: 2rpx 12rpx;
+  border-radius: var(--r-pill);
+}
+
+.wish-tip {
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--faint);
+  padding: 24rpx 0 10rpx;
+}

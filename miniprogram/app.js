@@ -25,7 +25,8 @@ App({
         this.authReady = this.checkAuth()
         this.cloudReady = Promise.all([
           photo.syncFromCloud(),
-          store.syncWishesFromCloud(),
+          // 心愿单要按用户过滤（角色/管理员），必须等 auth 解析后再同步
+          this.authReady.then(() => store.syncWishesFromCloud()),
           this.authReady.then(() => tables.ensureCurrent(this.canUseFamily()))
             .then(() => { if (tables.getCurrent()) return tables.pullCurrent() }),
         ]).catch(e => { console.error('[cloud] 启动同步失败:', e) })

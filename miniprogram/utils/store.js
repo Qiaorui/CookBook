@@ -80,54 +80,158 @@ function setChecked(obj) {
 }
 
 // ---- 心愿单：自由填写的「想吃但菜单里没有的菜」 ----
-// 每条: { id, text, note, done, createdAt }
+// 每条: { id, text, note, done, createdAt, by, byName, role }
 //
-// 云模式（utils/cloud.js 开启）下，心愿单存云数据库集合 `winnings`，
-// 全家共享；本地 storage 只作缓存。本机模式下纯本地。
+// 云模式 + 已授权（含宾客）：存云数据库集合 `wishes`。
+// 可见性：管理员看全部；家人/宾客只看自己的（每个人的「点单板」，做饭的人统览）。
+//   实现上按 by(openid) 过滤 —— 集合权限是全员可读写，属 UI 级隔离（家用足够）。
+// 未授权（游客浏览态）/ 无云：走本机 storage。
 const cloud = require('./cloud.js')
-const WISHES_KEY = 'free_wishes'
 const WISH_COLLECTION = 'wishes'
 
-function _readWishCache() {
-  return wx.getStorageSync(WISHES_KEY) || []
+function _auth() {
+  try { return (getApp() && getApp().globalData && getApp().globalData.auth) || {} } catch (e) { return {} }
 }
-function _writeWishCache(list) {
-  wx.setStorageSync(WISHES_KEY, list)
+function _isApproved() { return _auth().status === 'approved' }
+function _isAdmin() { return !!_auth().isAdmin }
+function _openid() { return _auth().openid || '' }
+function _byName() { return _auth().name || '未署名' }
+function _role() {
+  const a = _auth()
+  return a.role || (a.isAdmin ? 'admin' : 'guest')
 }
 
-// 心愿单是否走云：仅「家人/管理员」+ 云环境。宾客的心愿单纯本机（不碰全家共享心愿，
-// 避免宾客清空/删改家人的云心愿）。
-function _wishCloud() {
-  if (!cloud.enabled()) return false
+// 心愿单是否走云：已授权 + 云环境（宾客也走；仅游客浏览态走本机）
+function _wishCloud() { return cloud.enabled() && _isApproved() }
+
+// 缓存按用户隔离：换账号不串数据
+function _wishKey() { return 'free_wishes:' + ((cloud.enabled() && _openid()) || 'local') }
+function _readWishCache() {
+  try { return wx.getStorageSync(_wishKey()) || [] } catch (e) { return [] }
+}
+function _writeWishCache(list) {
+  try { wx.setStorageSync(_wishKey(), list) } catch (e) {}
+}
+
+// ---------- 旧版本心愿单迁移 ----------
+// 旧版本：宾客心愿只存本机（全局 key 'free_wishes'）；家人/管理员上云（本机只是云端快照）。
+// 新版本：已授权用户一律上云，缓存 key 改为按用户隔离 free_wishes:<openid>。
+// 若不迁移，宾客在旧版写的心愿会「凭空消失」（数据还在旧 key，但新代码不读它）。
+const LEGACY_WISHES_KEY = 'free_wishes'
+const LEGACY_MARK_PREFIX = 'legacy_wish_migrated:'
+
+function _legacyList() {
   try {
-    const app = getApp()
-    return !!(app && app.canUseFamily && app.canUseFamily())
-  } catch (e) { return false }
+    const v = wx.getStorageSync(LEGACY_WISHES_KEY)
+    return Array.isArray(v) ? v : []
+  } catch (e) { return [] }
+}
+function _normLegacy(w) {
+  return Object.assign({}, w, {
+    by: w.by || '',
+    byName: w.byName || _byName(),
+    role: w.role || _role(),
+  })
+}
+
+// 未授权（游客浏览态）：把旧全局缓存合并进按用户隔离的新 key（不删旧 key，留给后续可能的云迁移）
+function _migrateLegacyLocal() {
+  const old = _legacyList()
+  if (!old.length) return
+  const seen = {}
+  const list = []
+  _readWishCache().concat(old.map(_normLegacy)).forEach((w) => {
+    if (w && w.id && !seen[w.id]) { seen[w.id] = 1; list.push(w) }
+  })
+  _writeWishCache(list)
+}
+
+// 已授权用户：宾客的老本机心愿迁移上云；家人/管理员的老本机数据只是云端快照，直接丢弃。
+// 逐条上传 + 本机标记，失败可安全重试、不重复。
+async function migrateLegacyWishes() {
+  const old = _legacyList()
+  if (!old.length) return
+  // 未授权或 openid 未就绪（冷启动 auth 未解析）：先只做本机合并，别误传云
+  if (!_wishCloud() || !_openid()) { _migrateLegacyLocal(); return }
+  const a = _auth()
+  const wasCloudBacked = a.isAdmin || a.role === 'family' || a.role === 'admin'
+  if (wasCloudBacked) {
+    try { wx.removeStorageSync(LEGACY_WISHES_KEY) } catch (e) {} // 云端快照，丢弃即可
+    return
+  }
+  // 宾客：旧版只在本机 -> 上传到云端（带 by/byName/role）
+  const markKey = LEGACY_MARK_PREFIX + (_openid() || 'local')
+  let done = {}
+  try { done = wx.getStorageSync(markKey) || {} } catch (e) { done = {} }
+  const coll = wx.cloud.database().collection(WISH_COLLECTION)
+  let ok = true
+  for (let i = 0; i < old.length; i++) {
+    const w = old[i] || {}
+    const text = (w.text || '').trim()
+    if (!text) continue
+    const lid = w.id || ((w.createdAt || 0) + '|' + text)
+    if (done[lid]) continue
+    try {
+      await coll.add({ data: {
+        text,
+        note: (w.note || '').trim(),
+        done: !!w.done,
+        createdAt: w.createdAt || Date.now(),
+        by: _openid(),
+        byName: _byName(),
+        role: _role(),
+      } })
+      done[lid] = 1
+      try { wx.setStorageSync(markKey, done) } catch (e) {}
+    } catch (e) { ok = false; break }
+  }
+  if (ok) {
+    try { wx.removeStorageSync(LEGACY_WISHES_KEY); wx.removeStorageSync(markKey) } catch (e) {}
+  }
 }
 
 function getWishes() {
+  // 游客浏览态等不走云的场景：先把旧全局缓存并进来
+  if (!_wishCloud()) _migrateLegacyLocal()
   return _readWishCache()
 }
 
-// 启动时拉取云端全量 -> 覆盖本地缓存（以云端为准）
+function _mapDoc(d) {
+  return {
+    id: d._id,
+    text: d.text,
+    note: d.note || '',
+    done: !!d.done,
+    createdAt: d.createdAt || 0,
+    by: d.by || d._openid || '',
+    byName: d.byName || d.name || '',
+    role: d.role || '',
+  }
+}
+
+// 启动/进页拉取：管理员取全部，其他人只取自己创建的 -> 覆盖本地缓存
 async function syncWishesFromCloud() {
+  await migrateLegacyWishes() // 先把旧版本本机心愿迁移上云（仅首次、幂等）
   if (!_wishCloud()) return
   try {
     const coll = wx.cloud.database().collection(WISH_COLLECTION)
-    const all = []
+    const PAGE = 20 // 客户端 limit 上限 20
+    const byId = {}
     let skip = 0
-    const PAGE = 20 // 客户端 limit 上限 20，超过会被静默截断
     for (;;) {
-      const res = await coll.orderBy('createdAt', 'desc').skip(skip).limit(PAGE).get()
+      let q = coll
+      // 按系统自带的 _openid 过滤：新老记录（老记录没有自定义 by）都能命中
+      if (!_isAdmin()) q = q.where({ _openid: _openid() })
+      const res = await q.skip(skip).limit(PAGE).get()
       const batch = res.data || []
-      all.push.apply(all, batch)
+      batch.forEach(d => { if (d._id) byId[d._id] = d }) // 去重（无 orderBy 分页可能重复）
       if (batch.length < PAGE) break
       skip += PAGE
       if (skip > 5000) break // 安全阀
     }
-    _writeWishCache(all.map(d => ({
-      id: d._id, text: d.text, note: d.note || '', done: !!d.done, createdAt: d.createdAt || 0,
-    })))
+    const all = Object.keys(byId).map(k => byId[k])
+    all.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+    _writeWishCache(all.map(_mapDoc))
   } catch (e) {
     // 集合不存在 / 无权限 / 离线：保留旧缓存
   }
@@ -136,22 +240,37 @@ async function syncWishesFromCloud() {
 async function addWish(text, note) {
   const t = (text || '').trim()
   if (!t) return null
-  const data = { text: t, note: (note || '').trim(), done: false, createdAt: Date.now() }
+  const data = {
+    text: t, note: (note || '').trim(), done: false, createdAt: Date.now(),
+    byName: _byName(), role: _role(),
+  }
 
   if (_wishCloud()) {
+    data.by = _openid()
     const res = await wx.cloud.database().collection(WISH_COLLECTION).add({ data })
     const item = Object.assign({ id: res._id }, data)
     _writeWishCache([item].concat(_readWishCache()))
     return item
   }
 
-  const item = Object.assign({ id: 'w' + Date.now() + '_' + Math.floor(Math.random() * 1000) }, data)
+  const item = Object.assign(
+    { id: 'w' + Date.now() + '_' + Math.floor(Math.random() * 1000), by: '' },
+    data
+  )
   _writeWishCache([item].concat(_readWishCache()))
   return item
 }
 
+// 是否可改某条：管理员全可改；其他人仅自己创建的（本机项 by 为空视为自己的）
+function _canEdit(item) {
+  if (_isAdmin()) return true
+  return !item.by || item.by === _openid()
+}
+
 async function deleteWish(id) {
-  if (_wishCloud()) {
+  const cur = _readWishCache().find(w => w.id === id)
+  if (cur && !_canEdit(cur)) return
+  if (_wishCloud() && cur && cur.by) {
     try { await wx.cloud.database().collection(WISH_COLLECTION).doc(id).remove() } catch (e) { /* 忽略 */ }
   }
   _writeWishCache(_readWishCache().filter(w => w.id !== id))
@@ -160,9 +279,9 @@ async function deleteWish(id) {
 async function toggleWishDone(id) {
   const list = _readWishCache()
   const cur = list.find(w => w.id === id)
-  if (!cur) return
+  if (!cur || !_canEdit(cur)) return
   const next = !cur.done
-  if (_wishCloud()) {
+  if (_wishCloud() && cur.by) {
     try {
       await wx.cloud.database().collection(WISH_COLLECTION).doc(id).update({ data: { done: next } })
     } catch (e) { /* 忽略 */ }
@@ -170,11 +289,11 @@ async function toggleWishDone(id) {
   _writeWishCache(list.map(w => (w.id === id ? Object.assign({}, w, { done: next }) : w)))
 }
 
+// 清空：清掉当前可见的全部（管理员=全部；其他人=自己的）
 async function clearWishes() {
+  const list = _readWishCache()
   if (_wishCloud()) {
-    const list = _readWishCache()
-    // 家庭场景数据量小，逐个删即可（批量建议上云函数）
-    await Promise.all(list.map(w =>
+    await Promise.all(list.filter(w => w.by).map(w =>
       wx.cloud.database().collection(WISH_COLLECTION).doc(w.id).remove().catch(() => {})))
   }
   _writeWishCache([])

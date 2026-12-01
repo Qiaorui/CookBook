@@ -2,9 +2,10 @@
   "pages": [
     "pages/index/index",
     "pages/finder/finder",
-    "pages/reference/reference",
     "pages/wishlist/wishlist",
+    "pages/wishes/wishes",
     "pages/shopping/shopping",
+    "pages/reference/reference",
     "pages/recipe/recipe",
     "pages/auth/auth",
     "pages/admin/admin",
@@ -24,8 +25,8 @@
     "list": [
       { "pagePath": "pages/index/index", "text": "菜谱", "iconPath": "assets/tabbar/menu.png", "selectedIconPath": "assets/tabbar/menu-active.png" },
       { "pagePath": "pages/finder/finder", "text": "找菜", "iconPath": "assets/tabbar/finder.png", "selectedIconPath": "assets/tabbar/finder-active.png" },
-      { "pagePath": "pages/reference/reference", "text": "速查", "iconPath": "assets/tabbar/ref.png", "selectedIconPath": "assets/tabbar/ref-active.png" },
       { "pagePath": "pages/wishlist/wishlist", "text": "点菜", "iconPath": "assets/tabbar/order.png", "selectedIconPath": "assets/tabbar/order-active.png" },
+      { "pagePath": "pages/wishes/wishes", "text": "心愿单", "iconPath": "assets/tabbar/wish.png", "selectedIconPath": "assets/tabbar/wish-active.png" },
       { "pagePath": "pages/shopping/shopping", "text": "采购", "iconPath": "assets/tabbar/cart.png", "selectedIconPath": "assets/tabbar/cart-active.png" }
     ]
   },

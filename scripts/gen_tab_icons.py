@@ -107,11 +107,25 @@ def icon_cart(d, c):
     circle_out(d, 68, 78, 7, c)
 
 
+def icon_wish(d, c):
+    """心愿单：心形"""
+    # 心形轮廓（顶部中间凹陷，两瓣，底部尖）
+    pts = [
+        (50, 32),   # 顶部凹陷
+        (40, 20), (27, 21), (19, 33),
+        (18, 45), (30, 58), (50, 79),
+        (70, 58), (82, 45), (81, 33),
+        (73, 21), (60, 20), (50, 32),
+    ]
+    line(d, pts, c)
+
+
 ICONS = {
     "menu": icon_dish,       # 菜谱
     "finder": icon_search,   # 找菜
-    "ref": icon_ref,         # 速查
+    "ref": icon_ref,         # 速查（不在 tabBar，保留备用）
     "order": icon_order,     # 点菜
+    "wish": icon_wish,       # 心愿单
     "cart": icon_cart,       # 采购
 }
 
